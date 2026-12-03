@@ -246,15 +246,15 @@ address{font-style:normal}
 @media (prefers-reduced-motion: reduce){.status.is-open i{animation:none}.scroll-cue i{animation:none}}/* ---------- Layout cevicheria ---------- */
 body{transition:none}
 .dz-six,.dz-statement,.dz-drinks,.dz-menu,.dz-visit,.dz-mq,.dz-gallery{background:transparent;color:inherit}
-.fx-off .dz-six{background:#A9D3E0}
-.fx-off .dz-statement{background:#2B3D70;color:#EEF6F9}
-.fx-off .dz-drinks{background:#F2D6C1}
+.fx-off .dz-six{background:var(--six-bg,#A9D3E0);color:var(--six-ink,inherit)}
+.fx-off .dz-statement{background:var(--st-bg,#2B3D70);color:var(--st-ink,#EEF6F9)}
+.fx-off .dz-drinks{background:var(--dr-bg,#F2D6C1);color:var(--dr-ink,inherit)}
 .dz-six{padding:clamp(4rem,8vw,6rem) 0}
 .dz-six-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:2px solid currentColor;padding-bottom:1rem}
 .dz-six-head h2{font-size:clamp(1.6rem,3vw,2.6rem);margin:0;font-weight:600}
 .dz-count{margin:0;font-size:clamp(1.4rem,2.6vw,2.2rem);font-weight:600;font-variant-numeric:tabular-nums}
 .cy-list{list-style:none;margin:0;padding:0}
-.cy-item{padding:2rem 0;border-bottom:1px solid rgba(29,42,79,.2)}
+.cy-item{padding:2rem 0;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}
 .cy-item h3{font-size:clamp(2.6rem,8.4vw,8.4rem);line-height:.95;margin:0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 .cy-meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1rem 3rem;margin-top:1.4rem}
 .cy-meta p{margin:0;max-width:40ch;font-size:clamp(1.05rem,1.5vw,1.25rem)}
@@ -268,7 +268,7 @@ body{transition:none}
 .mq-track{display:inline-flex;will-change:transform}
 .mq-track>span{display:inline-flex;align-items:center}
 .mq-track b{font-family:var(--display);font-weight:500;font-size:clamp(2.2rem,6vw,5.4rem);letter-spacing:-.01em;padding:0 .4em}
-.mq-track i{width:.5em;height:.5em;font-size:clamp(2.2rem,6vw,5.4rem);background:#9C3B2B;transform:rotate(45deg);flex:none}
+.mq-track i{width:.5em;height:.5em;font-size:clamp(2.2rem,6vw,5.4rem);background:var(--mark,#9C3B2B);transform:rotate(45deg);flex:none}
 .fx-off .mq-track{animation:tick 40s linear infinite}
 
 .dz-statement .statement{max-width:17ch}
@@ -281,7 +281,7 @@ body{transition:none}
 .dz-drink p{margin:0;opacity:.85}
 .dz-drink .pr{margin-top:auto;font-size:1.4rem;font-weight:600}
 .dz-tabs{margin-top:2.4rem}
-.dz-menu .tab-list button[aria-selected="true"]{background:#9C3B2B;border-color:#9C3B2B;color:#fff}
+.dz-menu .tab-list button[aria-selected="true"]{background:var(--mark,#9C3B2B);border-color:var(--mark,#9C3B2B);color:var(--mark-ink,#fff)}
 @media (max-width:900px){.dz-drink-grid{grid-template-columns:1fr}.dz-drink{min-height:auto}}
 
 .dz-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.8rem,2vw,1.6rem);margin-top:clamp(2.2rem,5vw,3.6rem);align-items:start}
@@ -330,6 +330,7 @@ body{transition:none}
 
 
 <main>
+<style>:root{--six-bg:#A9D3E0;--six-ink:#2B3D70;--st-bg:#2B3D70;--st-ink:#EEF6F9;--dr-bg:#F2D6C1;--dr-ink:#3A1D12}</style>
 
 <section class="dz-six" id="casa" data-fx="cycle" data-bg="#A9D3E0" data-ink="#2B3D70" aria-labelledby="dz-6">
   <div class="wrap dz-six-in">
@@ -687,7 +688,7 @@ body{transition:none}
     gsap.to(o, { v: end, duration: 1.6, ease: "power2.out", onUpdate: function () { el.textContent = Math.round(o.v); }, scrollTrigger: { trigger: el, start: "top 85%" } });
   });
 
-  /* Topo que começa com zoom e recua (Tasquinha) */
+  /* Topo que começa com zoom e recua */
   q('[data-fx="zoomout"]').forEach(function (hero) {
     var img = hero.querySelector(".hero-media img"), late = q("[data-zo-late]", hero), early = q("[data-zo-early]", hero);
     if (!img) return;
@@ -698,7 +699,7 @@ body{transition:none}
       .fromTo(late, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4, stagger: .08 }, .55);
   });
 
-  /* Galeria que corre na horizontal enquanto se desce (Way to India) */
+  /* Galeria que corre na horizontal enquanto se desce */
   mm.add("(min-width: 900px)", function () {
     q('[data-fx="hscroll"]').forEach(function (sec) {
       var track = sec.querySelector(".h-track");
@@ -708,7 +709,7 @@ body{transition:none}
     });
   });
 
-  /* Cartões que se empilham (Tasquinha) */
+  /* Cartões que se empilham */
   q('[data-fx="stack"]').forEach(function (box) {
     var cards = q(".stack-card", box);
     cards.forEach(function (c, i) {
@@ -717,7 +718,7 @@ body{transition:none}
     });
   });
 
-  /* Arco que abre até ao ecrã inteiro (Caçoila) */
+  /* Arco que abre até ao ecrã inteiro */
   q('[data-fx="arch"]').forEach(function (sec) {
     var m = sec.querySelector(".arch-media"), cap = q("[data-arch-late]", sec);
     var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top top", end: "+=120%", scrub: .6, pin: true, anticipatePin: 1 } });
@@ -726,7 +727,7 @@ body{transition:none}
       .fromTo(cap, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3 }, .7);
   });
 
-  /* Lista que passa um item de cada vez, com o ecrã preso (Dom Zé'viche) */
+  /* Lista que passa um item de cada vez, com o ecrã preso */
   q('[data-fx="cycle"]').forEach(function (sec) {
     var items = q(".cy-item", sec), num = sec.querySelector(".cy-num");
     if (!items.length) return;
@@ -761,7 +762,7 @@ body{transition:none}
     });
   });
 
-  /* Dia → fim de tarde → noite (Caçoila) */
+  /* Dia → fim de tarde → noite */
   q('[data-fx="daynight"]').forEach(function (sec) {
     var g = function (k) { return sec.getAttribute("data-" + k); };
     var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 30%", end: "bottom 80%", scrub: true } });
@@ -769,7 +770,7 @@ body{transition:none}
     if (g("dusk")) tl.to(sec, { backgroundColor: g("night"), color: g("night-ink"), ease: "none", duration: 1 });
   });
 
-  /* Imagem fixa ao lado que muda conforme o grupo da carta (O Faustino) */
+  /* Imagem fixa ao lado que muda conforme o grupo da carta */
   q('[data-fx="swap"]').forEach(function (box) {
     var imgs = q(".swap-img", box);
     imgs.forEach(function (img) {
@@ -778,7 +779,7 @@ body{transition:none}
         onToggle: function (self) { if (self.isActive) imgs.forEach(function (o) { o.classList.toggle("is-on", o === img); }); } });
     });
   });
-  /* Fotografias que sobem a velocidades diferentes (Dom Zé'viche) */
+  /* Fotografias que sobem a velocidades diferentes */
   q("[data-speed]").forEach(function (el) {
     var sp = +el.getAttribute("data-speed"), sec = el.closest("section") || el;
     gsap.fromTo(el, { y: sp * 70 }, { y: -sp * 70, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });

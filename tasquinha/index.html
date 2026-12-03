@@ -281,7 +281,12 @@ address{font-style:normal}
   .tq-share-head{position:static}
   .tq-family-list{grid-template-columns:1fr;gap:0}
   .stack-card{top:calc(12vh + var(--i) * .9rem);min-height:13rem}
-}.menu .pr{color:var(--accent);font-weight:600}.hero h1{color:#F7ECAE}.menu h3{color:var(--accent)}.intro h2,.sec-head h2,.visit h2{letter-spacing:.005em}
+}
+
+.tq-fav-grid.no-ph{grid-template-columns:1fr}
+.tq-fav-grid.no-ph .tq-fav-name{font-size:clamp(3.4rem,11vw,10rem);line-height:.92}
+.tq-card-ph{position:absolute;right:clamp(1.2rem,2.4vw,2rem);top:clamp(1.2rem,2.4vw,2rem);width:clamp(6.5rem,15vw,11rem);aspect-ratio:1;object-fit:cover;border-radius:clamp(.7rem,1.4vw,1rem)}
+.stack-card.has-ph h3{padding-right:clamp(7.5rem,17vw,12.5rem)}.menu .pr{color:var(--accent);font-weight:600}.hero h1{color:#F7ECAE}.menu h3{color:var(--accent)}.intro h2,.sec-head h2,.visit h2{letter-spacing:.005em}
 </style>
 </head>
 <body>
@@ -334,20 +339,16 @@ address{font-style:normal}
       <p class="lede"><span data-l="pt">Para pôr no meio da mesa.</span><span data-l="en">For the middle of the table.</span></p>
     </div>
     <div class="tq-stack" data-fx="stack">
-      <article class="stack-card" style="--i:0">
-        <h3 class="display"><span data-l="pt">Carpaccio de polvo com salada morna de batata</span><span data-l="en">Octopus carpaccio with warm potato salad</span></h3>
+      <article class="stack-card" style="--i:0">        <h3 class="display"><span data-l="pt">Carpaccio de polvo com salada morna de batata</span><span data-l="en">Octopus carpaccio with warm potato salad</span></h3>
         <span class="tq-card-price">15 €</span>
       </article>
-      <article class="stack-card" style="--i:1">
-        <h3 class="display"><span data-l="pt">Tábua mista</span><span data-l="en">Mixed board of cured meats and cheese</span></h3>
+      <article class="stack-card" style="--i:1">        <h3 class="display"><span data-l="pt">Tábua mista</span><span data-l="en">Mixed board of cured meats and cheese</span></h3>
         <span class="tq-card-price">14 €</span>
       </article>
-      <article class="stack-card" style="--i:2">
-        <h3 class="display"><span data-l="pt">Tosta aberta de salmão marinado com caviar de beringela</span><span data-l="en">Open toast with cured salmon and aubergine caviar</span></h3>
+      <article class="stack-card" style="--i:2">        <h3 class="display"><span data-l="pt">Tosta aberta de salmão marinado com caviar de beringela</span><span data-l="en">Open toast with cured salmon and aubergine caviar</span></h3>
         <span class="tq-card-price">13,50 €</span>
       </article>
-      <article class="stack-card" style="--i:3">
-        <h3 class="display"><span data-l="pt">Queijo de cabra com mel e uvas</span><span data-l="en">Goat&#39;s cheese with honey and grapes</span></h3>
+      <article class="stack-card" style="--i:3">        <h3 class="display"><span data-l="pt">Queijo de cabra com mel e uvas</span><span data-l="en">Goat&#39;s cheese with honey and grapes</span></h3>
         <span class="tq-card-price">3,50 €</span>
       </article>
     </div>
@@ -608,7 +609,7 @@ address{font-style:normal}
     gsap.to(o, { v: end, duration: 1.6, ease: "power2.out", onUpdate: function () { el.textContent = Math.round(o.v); }, scrollTrigger: { trigger: el, start: "top 85%" } });
   });
 
-  /* Topo que começa com zoom e recua (Tasquinha) */
+  /* Topo que começa com zoom e recua */
   q('[data-fx="zoomout"]').forEach(function (hero) {
     var img = hero.querySelector(".hero-media img"), late = q("[data-zo-late]", hero), early = q("[data-zo-early]", hero);
     if (!img) return;
@@ -619,7 +620,7 @@ address{font-style:normal}
       .fromTo(late, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4, stagger: .08 }, .55);
   });
 
-  /* Galeria que corre na horizontal enquanto se desce (Way to India) */
+  /* Galeria que corre na horizontal enquanto se desce */
   mm.add("(min-width: 900px)", function () {
     q('[data-fx="hscroll"]').forEach(function (sec) {
       var track = sec.querySelector(".h-track");
@@ -629,7 +630,7 @@ address{font-style:normal}
     });
   });
 
-  /* Cartões que se empilham (Tasquinha) */
+  /* Cartões que se empilham */
   q('[data-fx="stack"]').forEach(function (box) {
     var cards = q(".stack-card", box);
     cards.forEach(function (c, i) {
@@ -638,7 +639,7 @@ address{font-style:normal}
     });
   });
 
-  /* Arco que abre até ao ecrã inteiro (Caçoila) */
+  /* Arco que abre até ao ecrã inteiro */
   q('[data-fx="arch"]').forEach(function (sec) {
     var m = sec.querySelector(".arch-media"), cap = q("[data-arch-late]", sec);
     var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top top", end: "+=120%", scrub: .6, pin: true, anticipatePin: 1 } });
@@ -647,7 +648,7 @@ address{font-style:normal}
       .fromTo(cap, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3 }, .7);
   });
 
-  /* Lista que passa um item de cada vez, com o ecrã preso (Dom Zé'viche) */
+  /* Lista que passa um item de cada vez, com o ecrã preso */
   q('[data-fx="cycle"]').forEach(function (sec) {
     var items = q(".cy-item", sec), num = sec.querySelector(".cy-num");
     if (!items.length) return;
@@ -682,7 +683,7 @@ address{font-style:normal}
     });
   });
 
-  /* Dia → fim de tarde → noite (Caçoila) */
+  /* Dia → fim de tarde → noite */
   q('[data-fx="daynight"]').forEach(function (sec) {
     var g = function (k) { return sec.getAttribute("data-" + k); };
     var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 30%", end: "bottom 80%", scrub: true } });
@@ -690,7 +691,7 @@ address{font-style:normal}
     if (g("dusk")) tl.to(sec, { backgroundColor: g("night"), color: g("night-ink"), ease: "none", duration: 1 });
   });
 
-  /* Imagem fixa ao lado que muda conforme o grupo da carta (O Faustino) */
+  /* Imagem fixa ao lado que muda conforme o grupo da carta */
   q('[data-fx="swap"]').forEach(function (box) {
     var imgs = q(".swap-img", box);
     imgs.forEach(function (img) {
@@ -699,7 +700,7 @@ address{font-style:normal}
         onToggle: function (self) { if (self.isActive) imgs.forEach(function (o) { o.classList.toggle("is-on", o === img); }); } });
     });
   });
-  /* Fotografias que sobem a velocidades diferentes (Dom Zé'viche) */
+  /* Fotografias que sobem a velocidades diferentes */
   q("[data-speed]").forEach(function (el) {
     var sp = +el.getAttribute("data-speed"), sec = el.closest("section") || el;
     gsap.fromTo(el, { y: sp * 70 }, { y: -sp * 70, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });

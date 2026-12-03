@@ -259,8 +259,8 @@ address{font-style:normal}
 .fx-on .ca-arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
 
 /* Faixa de azulejo, tirada da barra azul da sala */
-.ca-tiles{height:28px;background-color:#F7F8F4;
-  background-image:radial-gradient(circle at 50% 50%,#1F4FA0 0 3px,transparent 3.5px),conic-gradient(from 45deg,#1F4FA0 0 25%,transparent 0 50%,#1F4FA0 0 75%,transparent 0);
+.ca-tiles{height:28px;background-color:var(--tile-bg,#F7F8F4);
+  background-image:radial-gradient(circle at 50% 50%,var(--tile,#1F4FA0) 0 3px,transparent 3.5px),conic-gradient(from 45deg,var(--tile,#1F4FA0) 0 25%,transparent 0 50%,var(--tile,#1F4FA0) 0 75%,transparent 0);
   background-size:28px 28px,14px 14px;background-position:0 0,7px 7px;opacity:.9}
 
 .ca-dn{padding:clamp(6rem,14vw,11rem) 0;min-height:170svh;display:flex}
@@ -271,10 +271,10 @@ address{font-style:normal}
 .ca-dinner .sec-title{margin-left:auto}
 .ca-grill{list-style:none;padding:0;margin:2rem 0 0;display:flex;flex-direction:column;gap:.2rem}
 .ca-grill li{font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.15}
-.fx-off .ca-dn{background:#16233F;color:#EEE6D2}
+.fx-off .ca-dn{background:var(--dn-night,#16233F);color:var(--dn-night-ink,#EEE6D2)}
 
 .ca-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem clamp(2rem,5vw,4.5rem);margin-top:clamp(2rem,5vw,3.5rem)}
-.ca-cols h3{font-size:.95rem;font-weight:700;color:var(--accent);margin:0 0 .8rem;padding-bottom:.7rem;border-bottom:3px solid #E0A32E}
+.ca-cols h3{font-size:.95rem;font-weight:700;color:var(--accent);margin:0 0 .8rem;padding-bottom:.7rem;border-bottom:3px solid var(--rule,#E0A32E)}
 .ca-cols ul{list-style:none;margin:0;padding:0}
 .ca-cols li{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;padding:.55rem 0;border-bottom:1px solid var(--line)}
 @media (max-width:900px){
@@ -282,7 +282,15 @@ address{font-style:normal}
   .ca-dn{min-height:125svh}
   .ca-dn>.wrap{gap:14svh}
   .arch-cap h2{font-size:clamp(2.2rem,9vw,3rem)}
-}.ticker{box-shadow:inset 0 4px 0 #E0A32E}.menu h3{border-bottom:3px solid #E0A32E}
+}
+
+/* Fotografias no dia e na noite */
+.ca-row{display:flex;gap:clamp(.8rem,2vw,1.4rem);margin-top:2.4rem}
+.ca-row figure{margin:0;flex:0 1 clamp(9rem,18vw,15.5rem)}
+.ca-row img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius)}
+.ca-row figcaption{font-size:.95rem;line-height:1.3;margin-top:.6rem;opacity:.78}
+.ca-dinner .ca-row{justify-content:flex-end}
+@media (max-width:900px){.ca-row{overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scrollbar-width:none}.ca-row figure{flex:0 0 44vw;scroll-snap-align:start}.ca-dinner .ca-row{justify-content:flex-start}.ca-dinner{text-align:left;align-self:stretch}}.ticker{box-shadow:inset 0 4px 0 #E0A32E}.menu h3{border-bottom:3px solid #E0A32E}
 </style>
 </head>
 <body>
@@ -329,7 +337,7 @@ address{font-style:normal}
 
 <div class="ca-tiles" aria-hidden="true"></div>
 
-<section class="ca-dn" data-fx="daynight" data-day="#F6EFD9" data-day-ink="#2A241D" data-dusk="#C8743F" data-dusk-ink="#FFF4E6" data-night="#16233F" data-night-ink="#EEE6D2" aria-label="Almoço e jantarLunch and dinner">
+<section class="ca-dn" style="--dn-night:#16233F;--dn-night-ink:#EEE6D2" data-fx="daynight" data-day="#F6EFD9" data-day-ink="#2A241D" data-dusk="#C8743F" data-dusk-ink="#FFF4E6" data-night="#16233F" data-night-ink="#EEE6D2" aria-label="Almoço e jantarLunch and dinner">
   <div class="wrap">
     <div class="ca-part ca-lunch">
       <p class="kicker"><span data-l="pt">Ao almoço</span><span data-l="en">At lunch</span></p>
@@ -575,7 +583,7 @@ address{font-style:normal}
     gsap.to(o, { v: end, duration: 1.6, ease: "power2.out", onUpdate: function () { el.textContent = Math.round(o.v); }, scrollTrigger: { trigger: el, start: "top 85%" } });
   });
 
-  /* Topo que começa com zoom e recua (Tasquinha) */
+  /* Topo que começa com zoom e recua */
   q('[data-fx="zoomout"]').forEach(function (hero) {
     var img = hero.querySelector(".hero-media img"), late = q("[data-zo-late]", hero), early = q("[data-zo-early]", hero);
     if (!img) return;
@@ -586,7 +594,7 @@ address{font-style:normal}
       .fromTo(late, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4, stagger: .08 }, .55);
   });
 
-  /* Galeria que corre na horizontal enquanto se desce (Way to India) */
+  /* Galeria que corre na horizontal enquanto se desce */
   mm.add("(min-width: 900px)", function () {
     q('[data-fx="hscroll"]').forEach(function (sec) {
       var track = sec.querySelector(".h-track");
@@ -596,7 +604,7 @@ address{font-style:normal}
     });
   });
 
-  /* Cartões que se empilham (Tasquinha) */
+  /* Cartões que se empilham */
   q('[data-fx="stack"]').forEach(function (box) {
     var cards = q(".stack-card", box);
     cards.forEach(function (c, i) {
@@ -605,7 +613,7 @@ address{font-style:normal}
     });
   });
 
-  /* Arco que abre até ao ecrã inteiro (Caçoila) */
+  /* Arco que abre até ao ecrã inteiro */
   q('[data-fx="arch"]').forEach(function (sec) {
     var m = sec.querySelector(".arch-media"), cap = q("[data-arch-late]", sec);
     var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top top", end: "+=120%", scrub: .6, pin: true, anticipatePin: 1 } });
@@ -614,7 +622,7 @@ address{font-style:normal}
       .fromTo(cap, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3 }, .7);
   });
 
-  /* Lista que passa um item de cada vez, com o ecrã preso (Dom Zé'viche) */
+  /* Lista que passa um item de cada vez, com o ecrã preso */
   q('[data-fx="cycle"]').forEach(function (sec) {
     var items = q(".cy-item", sec), num = sec.querySelector(".cy-num");
     if (!items.length) return;
@@ -649,7 +657,7 @@ address{font-style:normal}
     });
   });
 
-  /* Dia → fim de tarde → noite (Caçoila) */
+  /* Dia → fim de tarde → noite */
   q('[data-fx="daynight"]').forEach(function (sec) {
     var g = function (k) { return sec.getAttribute("data-" + k); };
     var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 30%", end: "bottom 80%", scrub: true } });
@@ -657,7 +665,7 @@ address{font-style:normal}
     if (g("dusk")) tl.to(sec, { backgroundColor: g("night"), color: g("night-ink"), ease: "none", duration: 1 });
   });
 
-  /* Imagem fixa ao lado que muda conforme o grupo da carta (O Faustino) */
+  /* Imagem fixa ao lado que muda conforme o grupo da carta */
   q('[data-fx="swap"]').forEach(function (box) {
     var imgs = q(".swap-img", box);
     imgs.forEach(function (img) {
@@ -666,7 +674,7 @@ address{font-style:normal}
         onToggle: function (self) { if (self.isActive) imgs.forEach(function (o) { o.classList.toggle("is-on", o === img); }); } });
     });
   });
-  /* Fotografias que sobem a velocidades diferentes (Dom Zé'viche) */
+  /* Fotografias que sobem a velocidades diferentes */
   q("[data-speed]").forEach(function (el) {
     var sp = +el.getAttribute("data-speed"), sec = el.closest("section") || el;
     gsap.fromTo(el, { y: sp * 70 }, { y: -sp * 70, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });

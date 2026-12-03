@@ -257,7 +257,7 @@ address{font-style:normal}
 .pj-card{width:clamp(18rem,36vw,32rem);flex:none}
 .pj-card .ph{aspect-ratio:4/5;border-radius:var(--radius);background:rgba(255,255,255,.06)}
 .pj-card h3{font-family:var(--display);font-weight:var(--dw);font-size:1.5rem;margin:1rem 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;text-transform:inherit}
-.pj-card h3 small{font-family:var(--body);font-size:1rem;font-weight:600;white-space:nowrap;color:#E9B48F}
+.pj-card h3 small{font-family:var(--body);font-size:1rem;font-weight:600;white-space:nowrap;color:var(--pj-price,#E9B48F)}
 .pj-card p{margin:.35rem 0 0;opacity:.75;font-size:.98rem;max-width:34ch}
 .pj-end{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.8rem;padding:clamp(1.6rem,3vw,2.6rem);border:1px solid rgba(242,228,199,.25);border-radius:var(--radius)}
 .pj-end .display{font-size:clamp(2rem,3.2vw,3rem);line-height:1.08;margin:0}
@@ -594,7 +594,7 @@ address{font-style:normal}
     gsap.to(o, { v: end, duration: 1.6, ease: "power2.out", onUpdate: function () { el.textContent = Math.round(o.v); }, scrollTrigger: { trigger: el, start: "top 85%" } });
   });
 
-  /* Topo que começa com zoom e recua (Tasquinha) */
+  /* Topo que começa com zoom e recua */
   q('[data-fx="zoomout"]').forEach(function (hero) {
     var img = hero.querySelector(".hero-media img"), late = q("[data-zo-late]", hero), early = q("[data-zo-early]", hero);
     if (!img) return;
@@ -605,7 +605,7 @@ address{font-style:normal}
       .fromTo(late, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4, stagger: .08 }, .55);
   });
 
-  /* Galeria que corre na horizontal enquanto se desce (Way to India) */
+  /* Galeria que corre na horizontal enquanto se desce */
   mm.add("(min-width: 900px)", function () {
     q('[data-fx="hscroll"]').forEach(function (sec) {
       var track = sec.querySelector(".h-track");
@@ -615,7 +615,7 @@ address{font-style:normal}
     });
   });
 
-  /* Cartões que se empilham (Tasquinha) */
+  /* Cartões que se empilham */
   q('[data-fx="stack"]').forEach(function (box) {
     var cards = q(".stack-card", box);
     cards.forEach(function (c, i) {
@@ -624,7 +624,7 @@ address{font-style:normal}
     });
   });
 
-  /* Arco que abre até ao ecrã inteiro (Caçoila) */
+  /* Arco que abre até ao ecrã inteiro */
   q('[data-fx="arch"]').forEach(function (sec) {
     var m = sec.querySelector(".arch-media"), cap = q("[data-arch-late]", sec);
     var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top top", end: "+=120%", scrub: .6, pin: true, anticipatePin: 1 } });
@@ -633,7 +633,7 @@ address{font-style:normal}
       .fromTo(cap, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3 }, .7);
   });
 
-  /* Lista que passa um item de cada vez, com o ecrã preso (Dom Zé'viche) */
+  /* Lista que passa um item de cada vez, com o ecrã preso */
   q('[data-fx="cycle"]').forEach(function (sec) {
     var items = q(".cy-item", sec), num = sec.querySelector(".cy-num");
     if (!items.length) return;
@@ -668,7 +668,7 @@ address{font-style:normal}
     });
   });
 
-  /* Dia → fim de tarde → noite (Caçoila) */
+  /* Dia → fim de tarde → noite */
   q('[data-fx="daynight"]').forEach(function (sec) {
     var g = function (k) { return sec.getAttribute("data-" + k); };
     var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 30%", end: "bottom 80%", scrub: true } });
@@ -676,7 +676,7 @@ address{font-style:normal}
     if (g("dusk")) tl.to(sec, { backgroundColor: g("night"), color: g("night-ink"), ease: "none", duration: 1 });
   });
 
-  /* Imagem fixa ao lado que muda conforme o grupo da carta (O Faustino) */
+  /* Imagem fixa ao lado que muda conforme o grupo da carta */
   q('[data-fx="swap"]').forEach(function (box) {
     var imgs = q(".swap-img", box);
     imgs.forEach(function (img) {
@@ -685,7 +685,7 @@ address{font-style:normal}
         onToggle: function (self) { if (self.isActive) imgs.forEach(function (o) { o.classList.toggle("is-on", o === img); }); } });
     });
   });
-  /* Fotografias que sobem a velocidades diferentes (Dom Zé'viche) */
+  /* Fotografias que sobem a velocidades diferentes */
   q("[data-speed]").forEach(function (el) {
     var sp = +el.getAttribute("data-speed"), sec = el.closest("section") || el;
     gsap.fromTo(el, { y: sp * 70 }, { y: -sp * 70, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });
