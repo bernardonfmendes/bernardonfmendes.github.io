@@ -12,5 +12,13 @@ põe as imagens fora do primeiro ecrã a carregar só quando são precisas, e cr
 pré-visualização para o WhatsApp/Instagram (`og.jpg` + meta tags `og:`). Pode correr-se
 várias vezes. Se mudares o topo da página, apaga o `og.jpg` dessa pasta para ser refeito.
 
+## Skills a usar
+
+- Ao criar ou mudar animações ao scroll (GSAP / ScrollTrigger): segue o skill `gsap-scrolltrigger`.
+- Antes de publicar uma proposta nova ou muito mudada: revê-a com o skill
+  `web-design-guidelines` e corrige o que encontrares, antes de correr o `otimizar.py`.
+
+## robots.txt
+
 O `robots.txt` deixa as propostas fora do Google mas permite as pré-visualizações nas
 redes sociais. Não o abras a todos os robôs.
