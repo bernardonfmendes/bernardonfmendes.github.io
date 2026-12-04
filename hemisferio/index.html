@@ -36,7 +36,7 @@ img,svg{display:block;max-width:100%}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Hemisfério", "servesCuisine": "Brunch", "priceRange": "€€", "telephone": "+351939531502", "address": {"@type": "PostalAddress", "streetAddress": "Rua Desembargador Faria 31", "postalCode": "2780-231", "addressLocality": "Oeiras", "addressCountry": "PT"}, "openingHours": ["Tu-Th 09:00-18:00", "Su 09:00-18:00", "Fr-Sa 09:00-24:00"], "acceptsReservations": "https://reservation.dish.co/widget/hydra-9776de8a-c884-4e5e-b737-9d0689673036", "sameAs": ["https://www.instagram.com/hemisferio.oeiras/"]}</script>
 
 <style>
-:root{--bg:#ECEEE3;--bg-2:#E0E4D5;--ink:#1C2A22;--muted:#4D5A4F;--line:rgba(28,42,34,.16);--accent:#1F4A36;--accent-ink:#EEF0E4;--hero-ink:#fff;
+:root{--bg:#F5EBD0;--bg-2:#EADFC1;--ink:#1C2A22;--muted:#4D5A4F;--line:rgba(28,42,34,.16);--accent:#1F4A36;--accent-ink:#EEF0E4;--hero-ink:#fff;
   --display:"Young",Georgia,serif;--foot-bg:#152820;--foot-ink:#EEF0E4;--ticker-bg:#E8A93C;--ticker-ink:#1C2A22;--body:"Bricolage",system-ui,sans-serif;--radius:14px;--dw:400;--wrap:80rem;--gut:clamp(1.25rem,4.5vw,3.5rem)}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -48,9 +48,9 @@ a{color:inherit}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;min-height:max(36rem,calc(100svh - 2rem));color:var(--hero-ink);display:flex;flex-direction:column;isolation:isolate;overflow:hidden;background:#ECEEE3}
+.hero{position:relative;min-height:max(36rem,calc(100svh - 2rem));color:var(--hero-ink);display:flex;flex-direction:column;isolation:isolate;overflow:hidden;background:#F5EBD0}
 .hero>.wrap{width:100%}
-.brand .logo{display:block;height:48px;width:auto;max-width:min(14rem,46vw);object-fit:contain}
+.brand .logo{display:block;height:24px;width:auto;max-width:min(14rem,46vw);object-fit:contain}
 .hero-media{position:absolute;inset:0;z-index:-2}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:60% 40%;animation:drift 9s cubic-bezier(.2,.6,.2,1) both}
 @keyframes drift{from{transform:scale(1.12)}to{transform:scale(1.0)}}
@@ -304,7 +304,7 @@ html[data-mode="night"] .hm-globe::after{left:26%}
 /* Palhinha: o material das cadeiras, à volta da casa */
 .hm-cane{padding:clamp(3.5rem,9vw,7rem) 0;background-color:#D3B47B;
   background-image:repeating-linear-gradient(0deg,transparent 0 11px,rgba(112,78,36,.32) 11px 13px),repeating-linear-gradient(90deg,transparent 0 11px,rgba(112,78,36,.32) 11px 13px),repeating-linear-gradient(45deg,transparent 0 14px,rgba(255,243,214,.5) 14px 16px),repeating-linear-gradient(-45deg,transparent 0 14px,rgba(255,243,214,.5) 14px 16px)}
-.hm-card{display:grid;grid-template-columns:1fr 1fr;max-width:70rem;margin:0 auto;border-radius:22px;overflow:hidden;background:#EDEEE4;color:#1C2A22;box-shadow:0 30px 60px -30px rgba(60,40,10,.45)}
+.hm-card{display:grid;grid-template-columns:1fr 1fr;max-width:70rem;margin:0 auto;border-radius:22px;overflow:hidden;background:#F5EBD0;color:#1C2A22;box-shadow:0 30px 60px -30px rgba(60,40,10,.45)}
 .hm-card img{display:block;width:100%;height:100%;min-height:24rem;object-fit:cover}
 .hm-card-txt{padding:clamp(1.8rem,4.5vw,3.8rem);align-self:center}
 .hm-card h2{font-size:clamp(2rem,3.6vw,3.3rem);line-height:1.05;margin:0}
@@ -340,7 +340,7 @@ html:not([data-mode="night"]) .hm-col[data-col="night"],html[data-mode="night"] 
 .hm-visit h2{font-size:clamp(2.4rem,5.6vw,4.6rem);line-height:1;margin:0}
 .hm-halves{display:grid;grid-template-columns:1fr 1fr;margin:clamp(2rem,5vw,3.5rem) 0}
 .hm-half{padding:clamp(2rem,5vw,4rem) max(var(--gut),calc((100vw - 80rem) / 2 + var(--gut)))}
-.hm-half-day{background:#EDEEE4;color:#1C2A22}
+.hm-half-day{background:#F5EBD0;color:#1C2A22}
 .hm-half-night{background:#13251D;color:#EEF0E4;text-align:right}
 .hm-half-k{font-weight:600;margin:0;opacity:.75}
 .hm-half-h{font-family:var(--body);font-weight:700;font-stretch:90%;font-variant-numeric:lining-nums;font-size:clamp(3rem,9vw,7.5rem);line-height:.95;margin:.6rem 0 .4rem;letter-spacing:-.04em}
@@ -365,6 +365,15 @@ html:not([data-mode="night"]) .hm-col[data-col="night"],html[data-mode="night"] 
 .end-links a:hover{border-bottom-width:2px}.end-links a:focus-visible,.sb-v-phones a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #visitar h2{text-wrap:balance}
 .hm-half-h{font-variant-numeric:tabular-nums lining-nums}
+
+.hm-foot .foot-logo{display:block;width:auto;height:auto;max-width:min(64vw,18rem);max-height:10rem;margin:0 auto}
+
+/* Logótipo verdadeiro (preto); à noite fica claro */
+.hero .hm-name img{display:block;width:min(100%,32rem);height:auto}
+.brand .logo,.hm-name img,.hm-foot .foot-logo{transition:filter .6s ease}
+html[data-mode="night"] .brand .logo,html[data-mode="night"] .hm-name img,html[data-mode="night"] .hm-foot .foot-logo{filter:invert(1) sepia(.15)}
+.hm-foot .foot-logo{max-width:min(80vw,30rem);max-height:none}
+@media (max-width:900px){.hero .hm-name img{width:min(84vw,21rem);margin:0 auto}}
 </style>
 </head>
 <body>
@@ -374,7 +383,7 @@ html:not([data-mode="night"]) .hm-col[data-col="night"],html[data-mode="night"] 
 <header class="hero custom">
   <div class="hero-media"></div>
   <div class="wrap nav">
-<a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 3.5a16.5 16.5 0 0 1 0 33Z" fill="currentColor"/></svg></span><span>Hemisfério</span></a>    <nav aria-label="Secções">
+<a class="brand" href="#top"><img style="--ar:636/116" class="logo" src="img/dc23cb4c58.webp" alt="Hemisfério"></a>    <nav aria-label="Secções">
       <a href="#casa"><span data-l="pt">A casa</span><span data-l="en">The house</span></a>
       <a href="#menu"><span data-l="pt">Carta</span><span data-l="en">Menu</span></a>
       <a href="#visitar"><span data-l="pt">Horário</span><span data-l="en">Hours</span></a>
@@ -393,7 +402,7 @@ html:not([data-mode="night"]) .hm-col[data-col="night"],html[data-mode="night"] 
       <button type="button" data-mode-set="day" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-l="pt">De dia · brunch</span><span data-l="en">By day · brunch</span></button>
       <button type="button" data-mode-set="night" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="currentColor"/></svg><span data-l="pt">À noite · bar</span><span data-l="en">By night · bar</span></button>
     </div>
-    <h1 class="display hm-name">Hemisfério</h1>
+    <h1 class="display hm-name"><img style="--ar:636/116" src="img/dc23cb4c58.webp" alt="Hemisfério"></h1>
     <p class="hm-tag" data-show="day"><span data-l="pt">Brunch o dia todo, de terça a domingo, a partir das 9h.</span><span data-l="en">All-day brunch, Tuesday to Sunday, from 9am.</span></p>
     <p class="hm-tag" data-show="night"><span data-l="pt">Cocktails de autor à sexta e ao sábado, até à meia-noite.</span><span data-l="en">Signature cocktails on Fridays and Saturdays, until midnight.</span></p>
     <p class="status" data-hours='["Tu-Th 09:00-18:00", "Su 09:00-18:00", "Fr-Sa 09:00-24:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
@@ -504,9 +513,7 @@ html:not([data-mode="night"]) .hm-col[data-col="night"],html[data-mode="night"] 
 
 <footer class="hm-foot">
   <div class="wrap">
-    <svg class="hm-foot-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 2a18 18 0 0 1 0 36Z" fill="currentColor"/></svg>
-    <p class="display hm-foot-name" translate="no">Hemisfério</p>
-    <p class="hm-foot-motto">half brunch <span aria-hidden="true">|</span> half bar</p>
+<img decoding="async" loading="lazy" style="--ar:636/116" class="foot-logo" src="img/dc23cb4c58.webp" alt="Hemisfério">    <p class="hm-foot-motto">half brunch <span aria-hidden="true">|</span> half bar</p>
     <p class="hm-foot-meta">Rua Desembargador Faria 31, 2780-231 Oeiras</p>
   </div>
 </footer><div class="mbar">

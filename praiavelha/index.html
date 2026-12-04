@@ -21,6 +21,7 @@
 <link rel="preload" as="image" href="img/14dc8579a2.webp" fetchpriority="high">
 <style>:where(img){aspect-ratio:var(--ar,auto)}</style>
 <style>
+@font-face{font-family:"Oswald";src:url(fonts/3ed849aed5.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Archivo";src:url(fonts/258a93fe93.woff2) format("woff2");font-weight:100 900;font-style:normal;font-stretch:62% 125%;font-display:swap}
 html[data-lang="pt"] [data-l="en"],html[data-lang="en"] [data-l="pt"]{display:none}
 *{box-sizing:border-box}
@@ -35,21 +36,21 @@ img,svg{display:block;max-width:100%}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Praia Velha", "servesCuisine": "Seafood", "priceRange": "€€", "telephone": "+351936434217", "address": {"@type": "PostalAddress", "streetAddress": "Avenida Marquês de Pombal 7", "postalCode": "2770-121", "addressLocality": "Paço de Arcos", "addressCountry": "PT"}, "openingHours": ["Tu-Sa 12:00-16:00", "Tu-Sa 19:00-23:00", "Su 12:00-16:00"], "acceptsReservations": "https://www.thefork.pt/restaurante/praia-velha-r553423", "sameAs": ["https://www.facebook.com/praiavelhamarisqueira/"]}</script>
 
 <style>
-:root{--bg:#FFFFFF;--bg-2:#EEF2F8;--ink:#14233F;--muted:#4A5872;--line:rgba(20,35,63,.14);--accent:#1C3F86;--accent-ink:#FFFFFF;--hero-ink:#fff;
-  --display:"Archivo",system-ui,sans-serif;--foot-bg:#14233F;--foot-ink:#E8EEF7;--ticker-bg:#14233F;--ticker-ink:#E8EEF7;--body:"Archivo",system-ui,sans-serif;--radius:6px;--dw:800;--wrap:80rem;--gut:clamp(1.25rem,4.5vw,3.5rem)}
+:root{--bg:#FFFFFF;--bg-2:#EEF2F8;--ink:#1B1846;--muted:#4E4C78;--line:rgba(20,35,63,.14);--accent:#29266B;--accent-ink:#FFFFFF;--hero-ink:#fff;
+  --display:"Oswald","Arial Narrow",sans-serif;--foot-bg:#1B1846;--foot-ink:#E8EEF7;--ticker-bg:#1B1846;--ticker-ink:#E8EEF7;--body:"Archivo",system-ui,sans-serif;--radius:6px;--dw:500;--wrap:80rem;--gut:clamp(1.25rem,4.5vw,3.5rem)}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
-.display{font-family:var(--display);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-0.005em;line-height:1}
+.display{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:0.02em;line-height:1}
 .demo-note{position:relative;z-index:6;background:#000;color:rgba(255,255,255,.82);font-size:.8rem;line-height:1.4;padding:.45rem var(--gut);text-align:center}
 .ph{background:var(--bg-2);overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;min-height:max(36rem,calc(100svh - 2rem));color:var(--hero-ink);display:flex;flex-direction:column;isolation:isolate;overflow:hidden;background:#1C3F86}
+.hero{position:relative;min-height:max(36rem,calc(100svh - 2rem));color:var(--hero-ink);display:flex;flex-direction:column;isolation:isolate;overflow:hidden;background:#29266B}
 .hero>.wrap{width:100%}
-.brand .logo{display:block;height:48px;width:auto;max-width:min(14rem,46vw);object-fit:contain}
+.brand .logo{display:block;height:46px;width:auto;max-width:min(14rem,46vw);object-fit:contain}
 .hero-media{position:absolute;inset:0;z-index:-2}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:60% 40%;animation:drift 9s cubic-bezier(.2,.6,.2,1) both}
 @keyframes drift{from{transform:scale(1.12)}to{transform:scale(1.0)}}
@@ -57,7 +58,7 @@ a{color:inherit}
 .nav{display:flex;align-items:center;gap:2rem;padding-top:1.4rem;padding-bottom:1.4rem}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
 .brand .mark{width:34px;height:auto;flex:none}
-.brand span{font-family:var(--display);font-size:1.15rem;font-stretch:125%;text-transform:uppercase;font-weight:800;letter-spacing:-0.005em}
+.brand span{font-family:var(--display);font-size:1.15rem;text-transform:uppercase;font-weight:500;letter-spacing:0.02em}
 .nav nav{display:flex;gap:1.8rem;margin-left:auto}
 .nav nav a{text-decoration:none;font-size:.95rem;opacity:.86}
 .nav nav a:hover{opacity:1}
@@ -79,7 +80,7 @@ a{color:inherit}
 
 /* ---------- Faixa ---------- */
 .ticker{background:var(--ticker-bg,var(--accent));color:var(--ticker-ink,var(--accent-ink));overflow:hidden;white-space:nowrap;border-block:1px solid rgba(0,0,0,.08)}
-.ticker .track{display:inline-flex;gap:2.2rem;padding:1rem 0;animation:tick 38s linear infinite;font-family:var(--display);font-size:clamp(1.05rem,1.8vw,1.45rem);text-transform:uppercase;font-stretch:125%;font-weight:800;letter-spacing:-0.005em}
+.ticker .track{display:inline-flex;gap:2.2rem;padding:1rem 0;animation:tick 38s linear infinite;font-family:var(--display);font-size:clamp(1.05rem,1.8vw,1.45rem);text-transform:uppercase;font-weight:500;letter-spacing:0.02em}
 .ticker .track>span{display:inline-flex;align-items:center;gap:2.2rem}
 .ticker .track svg{width:14px;height:14px;flex:none}
 @keyframes tick{to{transform:translateX(-50%)}}
@@ -104,7 +105,7 @@ a{color:inherit}
 .card .ph{aspect-ratio:4/5;border-radius:var(--radius)}
 .card .ph img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .card:hover .ph img{transform:scale(1.04)}
-.card h3{font-family:var(--display);font-weight:800;font-stretch:125%;font-size:1.45rem;line-height:1.15;margin:1rem 0 0;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.card h3{font-family:var(--display);font-weight:500;font-size:1.45rem;line-height:1.15;margin:1rem 0 0;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
 .card h3 small{font-family:var(--body);font-size:1rem;font-weight:600;color:var(--accent-strong,var(--ink));white-space:nowrap}
 .card p{margin:.35rem 0 0;color:var(--muted);font-size:.98rem}
 
@@ -113,7 +114,7 @@ a{color:inherit}
 .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .band::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.42);z-index:-1}
 .band blockquote{margin:0;padding:0 var(--gut);max-width:56rem}
-.band p{font-family:var(--display);font-weight:800;font-stretch:125%;font-size:clamp(1.9rem,4.4vw,3.8rem);line-height:1.12;margin:0;text-wrap:balance}
+.band p{font-family:var(--display);font-weight:500;font-size:clamp(1.9rem,4.4vw,3.8rem);line-height:1.12;margin:0;text-wrap:balance}
 .band cite{display:block;margin-top:1.4rem;font-style:normal;opacity:.85}
 .band.flat{min-height:clamp(20rem,52vh,34rem);background:var(--band-bg,var(--accent));color:var(--band-ink,var(--accent-ink))}
 .band.flat::after{display:none}
@@ -121,7 +122,7 @@ a{color:inherit}
 /* ---------- Carta ---------- */
 .menu{padding:clamp(5rem,11vw,9rem) 0;background:var(--bg-2)}
 .menu-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:3rem clamp(2.5rem,6vw,6rem)}
-.menu h3{font-family:var(--display);font-weight:800;font-stretch:125%;font-size:1.6rem;margin:0 0 .6rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
+.menu h3{font-family:var(--display);font-weight:500;font-size:1.6rem;margin:0 0 .6rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
 .menu ul{list-style:none;margin:0;padding:0}
 .menu li{padding:.95rem 0;border-bottom:1px solid var(--line)}
 .menu .row{display:flex;gap:1rem;align-items:baseline}
@@ -188,7 +189,7 @@ address{font-style:normal}
 .hero.type::after,.hero.type .hero-media{display:none}
 .hero.custom{min-height:0}.hero.custom::after,.hero.custom .hero-media{display:none}
 .hero.type h1{line-height:.86;letter-spacing:-.015em}
-.hero-lead{margin-top:clamp(1.5rem,6vh,4rem);margin-bottom:0;font-family:var(--display);font-weight:800;font-stretch:125%;font-size:clamp(1.6rem,3.2vw,2.9rem);line-height:1.08;text-wrap:balance}
+.hero-lead{margin-top:clamp(1.5rem,6vh,4rem);margin-bottom:0;font-family:var(--display);font-weight:500;font-size:clamp(1.6rem,3.2vw,2.9rem);line-height:1.08;text-wrap:balance}
 .hero.type .hero-lead{padding-right:max(var(--gut),40%)}
 @media(max-width:760px){.hero.type .hero-lead{padding-right:var(--gut)}}
 .hero.type .sub p{color:inherit;opacity:.8}
@@ -259,7 +260,7 @@ address{font-style:normal}
 /* Sem animação: tudo visível e normal */
 .fx-off [data-zo-late]{opacity:1}
 @media (prefers-reduced-motion: reduce){.status.is-open i{animation:none}.scroll-cue i{animation:none}}/* ---------- Praia Velha: toldo azul, azulejo branco, quadro de letras ---------- */
-.hero.custom{background:#1C3F86;color:#fff;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 3px,transparent 3px 46px,rgba(0,0,0,.05) 46px 49px,transparent 49px 92px)}
+.hero.custom{background:#29266B;color:#fff;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 3px,transparent 3px 46px,rgba(0,0,0,.05) 46px 49px,transparent 49px 92px)}
 .hero.custom .nav .book{border-color:rgba(255,255,255,.45)}
 .cv-hero{position:relative;padding-top:clamp(1rem,4vh,3rem);padding-bottom:clamp(2rem,5vh,3.4rem)}
 .cv-side{position:absolute;right:var(--gut);top:50%;width:min(36vw,30rem);transform:translateY(-46%) rotate(2deg);border:10px solid #fff;box-shadow:0 30px 50px -20px rgba(0,0,0,.45)}
@@ -270,14 +271,14 @@ address{font-style:normal}
 @media (min-width:901px){.cv-hero{padding-right:calc(min(36vw,30rem) + 4rem)}}
 .cv-tag{max-width:38ch;margin:1.2rem 0 0;font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.45;color:rgba(255,255,255,.88)}
 .cv-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
-.cv-actions .btn-accent{background:#fff;color:#1C3F86;border-color:#fff}
+.cv-actions .btn-accent{background:#fff;color:#29266B;border-color:#fff}
 .cv-actions .btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
 /* Sanefa do toldo: recortes azuis com o debrum branco */
-.cv-valance{height:30px;background:radial-gradient(circle at 50% 0,#1C3F86 24px,#fff 25px 27px,transparent 28px) 0 0/54px 30px repeat-x,#F4F6F8}
+.cv-valance{height:30px;background:radial-gradient(circle at 50% 0,#29266B 24px,#fff 25px 27px,transparent 28px) 0 0/54px 30px repeat-x,#F4F6F8}
 
 /* Parede de azulejo branco de cervejaria */
-.cv-tiles{background-color:#F4F6F8;background-image:linear-gradient(90deg,rgba(20,35,63,.07) 1px,transparent 1px),linear-gradient(rgba(20,35,63,.07) 1px,transparent 1px);background-size:3.4rem 1.7rem}
-.cv-board{margin-top:clamp(2rem,5vw,3rem);max-width:52rem;background:#17191D;color:#F2F2EE;padding:clamp(1.4rem,4vw,2.6rem) clamp(1.1rem,4vw,2.8rem);border:clamp(8px,1.2vw,12px) solid #B9C0C8;border-image:linear-gradient(160deg,#DDE2E7,#9AA3AD 40%,#C9CFD6 60%,#8E97A1) 1;box-shadow:0 30px 50px -30px rgba(20,35,63,.6);background-image:repeating-linear-gradient(transparent 0 calc(2.2rem - 2px),rgba(255,255,255,.05) calc(2.2rem - 2px) 2.2rem)}
+.cv-tiles{background-color:#F4F6F8;background-image:linear-gradient(90deg,rgba(27,24,70,.07) 1px,transparent 1px),linear-gradient(rgba(27,24,70,.07) 1px,transparent 1px);background-size:3.4rem 1.7rem}
+.cv-board{margin-top:clamp(2rem,5vw,3rem);max-width:52rem;background:#17191D;color:#F2F2EE;padding:clamp(1.4rem,4vw,2.6rem) clamp(1.1rem,4vw,2.8rem);border:clamp(8px,1.2vw,12px) solid #B9C0C8;border-image:linear-gradient(160deg,#DDE2E7,#9AA3AD 40%,#C9CFD6 60%,#8E97A1) 1;box-shadow:0 30px 50px -30px rgba(27,24,70,.6);background-image:repeating-linear-gradient(transparent 0 calc(2.2rem - 2px),rgba(255,255,255,.05) calc(2.2rem - 2px) 2.2rem)}
 .cv-row{display:flex;justify-content:space-between;gap:1rem;margin:0;min-height:2.2rem;align-items:center;font-weight:700;font-stretch:75%;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(.95rem,2.2vw,1.3rem);line-height:1.1}
 .cv-row span:last-child{text-align:right;color:#E9E4C9}
 .cv-row:nth-child(3n){transform:translateY(1px) rotate(-.25deg)}
@@ -289,18 +290,18 @@ address{font-style:normal}
 .cv-ice{background-color:#E9F0F6;background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px),radial-gradient(circle at 40% 80%,rgba(190,210,228,.7) 0 2px,transparent 3px);background-size:22px 22px,31px 31px,27px 27px}
 .cv-catch{list-style:none;margin:clamp(2.5rem,6vw,4rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,3vw,2.4rem)}
 .cv-catch li{position:relative;transform:rotate(var(--r,0deg))}
-.cv-catch img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 16px 26px -16px rgba(20,35,63,.55)}
-.cv-flag{position:absolute;left:.8rem;top:-.9rem;background:#fff;color:#14233F;font-weight:700;font-stretch:90%;font-size:.9rem;padding:.35rem .7rem;border:1px solid rgba(20,35,63,.15);box-shadow:0 2px 6px rgba(20,35,63,.15)}
+.cv-catch img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 16px 26px -16px rgba(27,24,70,.55)}
+.cv-flag{position:absolute;left:.8rem;top:-.9rem;background:#fff;color:#1B1846;font-weight:700;font-stretch:90%;font-size:.9rem;padding:.35rem .7rem;border:1px solid rgba(27,24,70,.15);box-shadow:0 2px 6px rgba(27,24,70,.15)}
 .cv-flag::after{content:"";position:absolute;left:.7rem;top:100%;width:2px;height:2.2rem;background:#C9A46A}
 
 /* A história */
-.cv-story{background:#14233F;color:#E8EEF7}
+.cv-story{background:#1B1846;color:#E8EEF7}
 .cv-story-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,6rem);align-items:center}
 .cv-story .statement{font-size:clamp(2rem,4.4vw,3.8rem);color:#fff}
 .cv-story .lede{color:rgba(232,238,247,.75)}
 .cv-story img{display:block;width:100%;height:auto;border-radius:6px}
 .cv-badge{display:inline-flex;align-items:center;gap:.9rem;margin:2rem 0 0;padding:.8rem 1.2rem .8rem .8rem;border:1px solid rgba(232,238,247,.25);border-radius:999px}
-.cv-badge b{display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:50%;background:#F5C842;color:#14233F;font-size:1.15rem}
+.cv-badge b{display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:50%;background:#F5C842;color:#1B1846;font-size:1.15rem}
 .cv-badge span{font-size:.92rem;line-height:1.3}
 .cv-visit h2{font-stretch:125%}
 
@@ -312,37 +313,46 @@ address{font-style:normal}
 }
 
 /* ---------- Fim: uma bolacha de cerveja com a morada e o toldo outra vez no rodapé ---------- */
-.cv-visit{background-color:#F4F6F8;background-image:linear-gradient(90deg,rgba(20,35,63,.07) 1px,transparent 1px),linear-gradient(rgba(20,35,63,.07) 1px,transparent 1px);background-size:3.4rem 1.7rem}
+.cv-visit{background-color:#F4F6F8;background-image:linear-gradient(90deg,rgba(27,24,70,.07) 1px,transparent 1px),linear-gradient(rgba(27,24,70,.07) 1px,transparent 1px);background-size:3.4rem 1.7rem}
 .cv-visit-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2.5rem,7vw,6rem);align-items:center}
-.cv-coaster{width:min(100%,24rem);height:auto;justify-self:center;transform:rotate(-8deg);filter:drop-shadow(0 22px 28px rgba(20,35,63,.35))}
-.cv-coaster .c1{fill:#1C3F86}
+.cv-coaster{width:min(100%,24rem);height:auto;justify-self:center;transform:rotate(-8deg);filter:drop-shadow(0 22px 28px rgba(27,24,70,.35))}
+.cv-coaster .c1{fill:#29266B}
 .cv-coaster .c2{fill:none;stroke:#fff;stroke-width:2.5}
 .cv-coaster .c3{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.5}
 .cv-coaster .ring{fill:#fff;font-family:var(--body);font-weight:700;font-stretch:110%;font-size:15px;letter-spacing:2px}
 .cv-coaster .mid{fill:#fff;font-family:var(--display);font-weight:800;font-stretch:125%;font-size:34px;text-anchor:middle}
 .cv-coaster .small{fill:#F5C842;font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:3px;text-anchor:middle}
-.cv-visit h2{font-size:clamp(2.2rem,5vw,4rem);line-height:1;margin:0;color:#14233F}
-.cv-v-city{margin:.6rem 0 0;color:#4A5872;font-weight:600}
+.cv-visit h2{font-size:clamp(2.2rem,5vw,4rem);line-height:1;margin:0;color:#1B1846}
+.cv-v-city{margin:.6rem 0 0;color:#4E4C78;font-weight:600}
 .cv-visit .status{margin-top:1.2rem}
-.cv-v-hours{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.6rem;margin:1.6rem 0 0;padding:1.2rem 0;border-top:2px solid #14233F;border-bottom:2px solid #14233F;font-stretch:90%;text-transform:uppercase;font-weight:700;letter-spacing:.04em}
-.cv-v-hours dd{margin:0;color:#1C3F86}
+.cv-v-hours{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.6rem;margin:1.6rem 0 0;padding:1.2rem 0;border-top:2px solid #1B1846;border-bottom:2px solid #1B1846;font-stretch:90%;text-transform:uppercase;font-weight:700;letter-spacing:.04em}
+.cv-v-hours dd{margin:0;color:#29266B}
 .cv-visit .cv-actions{margin-top:1.6rem}
-.cv-visit .cv-actions .btn-accent{background:#1C3F86;color:#fff;border-color:#1C3F86}
-.cv-visit .cv-actions .btn-ghost{border-color:rgba(20,35,63,.3);color:#14233F}
+.cv-visit .cv-actions .btn-accent{background:#29266B;color:#fff;border-color:#29266B}
+.cv-visit .cv-actions .btn-ghost{border-color:rgba(27,24,70,.3);color:#1B1846}
 .cv-visit .end-links{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:1.4rem 0 0;padding:0}
 .end-links a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
-.cv-foot{background:#1C3F86;color:#fff;padding:0 0 calc(clamp(2.5rem,6vw,4rem) + 4.5rem)}
+.cv-foot{background:#29266B;color:#fff;padding:0 0 calc(clamp(2.5rem,6vw,4rem) + 4.5rem)}
 .cv-foot-valance{height:30px;background:radial-gradient(circle at 50% 0,#F4F6F8 24px,#fff 25px 27px,transparent 28px) 0 0/54px 30px repeat-x;margin-bottom:clamp(3rem,8vw,5rem)}
 .cv-foot-name{font-size:clamp(3rem,11vw,8.5rem);line-height:.9;margin:0}
 .cv-foot-meta{margin:1.2rem 0 0;font-weight:600;font-stretch:115%;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;opacity:.85}
-.mbar{background:#14233F;border-top-color:#14233F}
-.mbar .mb-primary{background:#fff;color:#1C3F86}
+.mbar{background:#1B1846;border-top-color:#1B1846}
+.mbar .mb-primary{background:#fff;color:#29266B}
 .mbar .mb-secondary{color:#fff;border-color:rgba(255,255,255,.45);background:transparent}
 @media (max-width:820px){.cv-visit-grid{grid-template-columns:1fr}.cv-coaster{width:min(80%,18rem)}}
 
 .end-links a:hover{border-bottom-width:2px}.end-links a:focus-visible,.sb-v-phones a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #visitar h2{text-wrap:balance}
 .cv-v-hours dd{font-variant-numeric:tabular-nums}
+
+.cv-foot .foot-logo{display:block;width:auto;height:auto;max-width:min(64vw,18rem);max-height:10rem;margin:0 auto}
+.cv-foot .foot-logo{margin:0}
+
+/* Logótipo verdadeiro (âncora), branco sobre o azul da marca */
+.cv-logo{margin:0}
+.cv-logo img{display:block;width:min(100%,30rem);height:auto}
+.cv-hero .cv-tag{margin-top:1.6rem}
+@media (max-width:900px){.cv-logo img{width:min(86vw,22rem)}}
 </style>
 </head>
 <body>
@@ -352,7 +362,7 @@ address{font-style:normal}
 <header class="hero custom">
   <div class="hero-media"></div>
   <div class="wrap nav">
-<a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M3 9h34v11a4.25 4.25 0 0 1-8.5 0 4.25 4.25 0 0 1-8.5 0 4.25 4.25 0 0 1-8.5 0A4.25 4.25 0 0 1 3 20Z" fill="currentColor"/><path d="M8 30c4 0 4 3 8 3s4-3 8-3 4 3 8 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>Praia Velha</span></a>    <nav aria-label="Secções">
+<a class="brand" href="#top"><img style="--ar:1017/603" class="logo" src="img/9567c2f5bc.webp" alt="Praia Velha"></a>    <nav aria-label="Secções">
       <a href="#casa"><span data-l="pt">A casa</span><span data-l="en">The house</span></a>
       <a href="#menu"><span data-l="pt">Carta</span><span data-l="en">Menu</span></a>
       <a href="#visitar"><span data-l="pt">Horário</span><span data-l="en">Hours</span></a>
@@ -366,9 +376,7 @@ address{font-style:normal}
 
   </div>
 <div class="wrap cv-hero" id="top">
-<img style="--ar:522/392" class="cv-side" src="img/14dc8579a2.webp" alt="A fachada com os toldos azuis" fetchpriority="high" onerror="this.remove()">  <p class="cv-over"><span data-l="pt">Cervejaria · Marisqueira</span><span data-l="en">Beer hall · Seafood</span></p>
-  <h1 class="display cv-name">Praia Velha</h1>
-  <p class="cv-tag"><span data-l="pt">Marisqueira e cervejaria em Paço de Arcos. Marisco ao quilo, peixe grelhado e arroz de marisco.</span><span data-l="en">Seafood house and beer hall in Paço de Arcos. Shellfish by the kilo, grilled fish and seafood rice.</span></p>
+<img style="--ar:522/392" class="cv-side" src="img/14dc8579a2.webp" alt="A fachada com os toldos azuis" fetchpriority="high" onerror="this.remove()"><h1 class="cv-logo"><img style="--ar:1017/603" src="img/9567c2f5bc.webp" alt="Praia Velha, Cervejaria · Marisqueira"></h1>  <p class="cv-tag"><span data-l="pt">Marisqueira e cervejaria em Paço de Arcos. Marisco ao quilo, peixe grelhado e arroz de marisco.</span><span data-l="en">Seafood house and beer hall in Paço de Arcos. Shellfish by the kilo, grilled fish and seafood rice.</span></p>
   <p class="status" data-hours='["Tu-Sa 12:00-16:00", "Tu-Sa 19:00-23:00", "Su 12:00-16:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
   <div class="cv-actions"><a class="btn btn-accent" href="https://www.thefork.pt/restaurante/praia-velha-r553423" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17.5h2"/></svg><span data-l="pt">Reservar no TheFork</span><span data-l="en">Book on TheFork</span></a>
 <a class="btn btn-ghost" href="#menu"><span data-l="pt">Ver o quadro</span><span data-l="en">See the board</span></a></div>
@@ -413,9 +421,7 @@ address{font-style:normal}
       <defs><path id="cv-ring" d="M150 150m-112 0a112 112 0 1 1 224 0a112 112 0 1 1-224 0"/></defs>
       <circle cx="150" cy="150" r="146" class="c1"/><circle cx="150" cy="150" r="136" class="c2"/><circle cx="150" cy="150" r="94" class="c3"/>
       <text class="ring"><textPath href="#cv-ring" startOffset="0">CERVEJARIA · MARISQUEIRA · PAÇO DE ARCOS · MARISCO AO QUILO · </textPath></text>
-      <text x="150" y="140" class="mid">PRAIA</text><text x="150" y="176" class="mid">VELHA</text>
-      <text x="150" y="203" class="small">PAÇO DE ARCOS</text>
-    </svg>
+<image href="img/9567c2f5bc.webp" x="78" y="107" width="144" height="86" preserveAspectRatio="xMidYMid meet"/>    </svg>
     <div>
       <h2 class="display" id="visit-title"><span data-l="pt">Avenida Marquês de Pombal, 7</span><span data-l="en">Avenida Marquês de Pombal, 7</span></h2>
       <p class="cv-v-city">2770-121 Paço de Arcos</p>
@@ -432,8 +438,7 @@ address{font-style:normal}
 <footer class="cv-foot">
   <div class="cv-foot-valance" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="display cv-foot-name" translate="no">Praia Velha</p>
-    <p class="cv-foot-meta"><span data-l="pt">Cervejaria · Marisqueira</span><span data-l="en">Beer hall · Seafood</span> · Avenida Marquês de Pombal 7, Paço de Arcos · 9,0 <span data-l="pt">no TheFork</span><span data-l="en">on TheFork</span></p>
+<img decoding="async" loading="lazy" style="--ar:1017/603" class="foot-logo" src="img/9567c2f5bc.webp" alt="Praia Velha">    <p class="cv-foot-meta"><span data-l="pt">Cervejaria · Marisqueira</span><span data-l="en">Beer hall · Seafood</span> · Avenida Marquês de Pombal 7, Paço de Arcos · 9,0 <span data-l="pt">no TheFork</span><span data-l="en">on TheFork</span></p>
   </div>
 </footer><div class="mbar">
 <a class="mb-primary" href="https://www.thefork.pt/restaurante/praia-velha-r553423" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17.5h2"/></svg><span data-l="pt">Reservar</span><span data-l="en">Book</span></a>

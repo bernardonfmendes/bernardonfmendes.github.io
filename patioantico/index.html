@@ -296,7 +296,7 @@ address{font-style:normal}
 .pa-photos{position:relative;padding-bottom:4.5rem}
 .pa-big{display:block;width:88%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius)}
 .pa-small{position:absolute;right:0;bottom:0;width:46%;margin:0;padding:.55rem .55rem 0;background:#fff;box-shadow:0 18px 40px -18px rgba(29,42,36,.45);transform:rotate(3deg)}
-.pa-small img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.pa-small img{display:block;width:100%;height:auto}
 .pa-small figcaption{font-family:var(--display);font-style:italic;font-size:.98rem;padding:.45rem .2rem .6rem;color:#55605A}
 .pa-story .statement{font-style:italic;font-size:clamp(2rem,4.2vw,3.8rem)}
 .pa-chef{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15;margin:2.2rem 0 0;padding-top:1.6rem;border-top:1px solid var(--line)}
@@ -368,6 +368,10 @@ address{font-style:normal}
 .end-links a:hover{border-bottom-width:2px}.end-links a:focus-visible,.sb-v-phones a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #visitar h2{text-wrap:balance}
 .pa-plate-hours b{font-variant-numeric:tabular-nums}
+
+.pa-foot .foot-logo{display:block;width:auto;height:auto;max-width:min(64vw,18rem);max-height:10rem;margin:0 auto}
+
+.hero .brand span{font-variant:small-caps;letter-spacing:.06em;font-weight:600}
 </style>
 </head>
 <body>
@@ -395,7 +399,7 @@ address{font-style:normal}
     <div class="pa-bracket" aria-hidden="true"><i></i></div>
     <div class="pa-swing">
       <div class="pa-sign">
-        <h1 class="pa-name">Pátio Antico</h1>
+        <h1 class="pa-name" aria-label="Pátio Antico">PátiO AnticO</h1>
         <p class="pa-sub"><span data-l="pt">Cozinha italiana</span><span data-l="en">Italian kitchen</span></p>
       </div>
       <div class="pa-rings" aria-hidden="true"><i></i><i></i></div>
@@ -416,7 +420,7 @@ address{font-style:normal}
   <div class="wrap pa-story-grid">
     <div class="pa-photos">
       <img style="--ar:1024/1278" class="pa-big" src="img/706c091284.webp" alt="A esplanada do Pátio Antico" loading="lazy" onerror="this.remove()">
-      <figure class="pa-small"><img decoding="async" style="--ar:980/980" src="img/c4a0121b69.webp" alt="A placa, à porta" loading="lazy" onerror="this.remove()"><figcaption><span data-l="pt">A placa, à porta</span><span data-l="en">The sign by the door</span></figcaption></figure>
+      <figure class="pa-small"><img decoding="async" style="--ar:1074/1162" src="img/5ffd4b84c9.webp" alt="A placa, à porta" loading="lazy" onerror="this.remove()"><figcaption><span data-l="pt">A placa, à porta</span><span data-l="en">The sign by the door</span></figcaption></figure>
     </div>
     <div>
       <p class="statement" id="pa-st" data-fx="words"><span data-l="pt"><span class="w">Desde</span> <span class="w">1996</span> <span class="w">no</span> <span class="w">pátio</span> <span class="w">de</span> <span class="w">um</span> <span class="w">prédio</span> <span class="w">pombalino,</span> <span class="w">na</span> <span class="w">Praça</span> <span class="w">da</span> <span class="w">República.</span></span><span data-l="en"><span class="w">Since</span> <span class="w">1996</span> <span class="w">in</span> <span class="w">the</span> <span class="w">courtyard</span> <span class="w">of</span> <span class="w">an</span> <span class="w">18th-century</span> <span class="w">building</span> <span class="w">on</span> <span class="w">Praça</span> <span class="w">da</span> <span class="w">República.</span></span></p>
@@ -534,8 +538,7 @@ address{font-style:normal}
 
 <footer class="pa-foot">
   <div class="wrap">
-    <p class="pa-foot-name" translate="no">Pátio Antico</p>
-    <p class="pa-foot-sub"><span data-l="pt">Cozinha italiana desde 1996</span><span data-l="en">Italian kitchen since 1996</span></p>
+<p class="pa-foot-name" translate="no">PátiO AnticO</p>    <p class="pa-foot-sub"><span data-l="pt">Cozinha italiana desde 1996</span><span data-l="en">Italian kitchen since 1996</span></p>
     <p class="pa-foot-meta">Praça da República 6 · 2770-150 Paço de Arcos</p>
   </div>
 </footer><div class="mbar">
