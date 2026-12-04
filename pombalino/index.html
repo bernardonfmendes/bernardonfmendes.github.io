@@ -317,6 +317,38 @@ address{font-style:normal}
   .tc-frame{width:calc(50% - 1rem)}
   .tc-frame:nth-child(even){margin-top:1.4rem}
 }
+
+/* ---------- Fim: a placa da rua e o horário colado na porta ---------- */
+.tc-visit{background:#F4EADF;padding:clamp(4.5rem,11vw,8rem) 0}
+.tc-visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,7vw,7rem);align-items:center}
+.tc-plaque-lg{display:inline-block}
+.tc-plaque-lg span{font-size:clamp(1.25rem,3.4vw,2.1rem);letter-spacing:.06em;line-height:1.25;padding:.9rem 1.4rem}
+.tc-v-city{margin:1.2rem 0 0;font-size:1.05rem;color:#5E4D45}
+.tc-visit .status{margin-top:1.4rem}
+.tc-visit .tc-actions{justify-content:flex-start}
+.tc-visit .tc-actions .btn-accent{background:#A8232A;color:#fff;border-color:#A8232A}
+.tc-visit .tc-actions .btn-ghost{border-color:rgba(35,24,21,.3);color:#231815}
+.tc-visit .end-links{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:1.4rem 0 0;padding:0}
+.end-links a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.tc-door{position:relative;padding-bottom:3rem}
+.tc-door img{display:block;width:88%;height:auto;border:12px solid #A8232A;box-shadow:0 24px 40px -24px rgba(60,20,10,.5)}
+.tc-hours-paper{position:absolute;right:0;bottom:0;width:min(62%,19rem);background:#FFFDF8;padding:1.4rem 1.2rem 1rem;transform:rotate(2.5deg);box-shadow:0 18px 30px -18px rgba(60,20,10,.55);background-image:repeating-linear-gradient(transparent 0 1.9rem,rgba(31,63,140,.14) 1.9rem calc(1.9rem + 1px))}
+.tc-hours-paper .tape{position:absolute;top:-.8rem;left:50%;width:5.5rem;height:1.6rem;margin-left:-2.75rem;background:rgba(240,226,190,.8);transform:rotate(-4deg)}
+.tc-hours-paper p{margin:0;font-size:1.3rem;line-height:1.45;color:#1F3F8C}
+.tc-hours-paper p span{color:#231815}
+.tc-hp-t{font-size:1.8rem!important;color:#A8232A!important}
+.tc-foot{background:#A8232A;color:#fff;text-align:center;padding:0 0 calc(clamp(2.5rem,6vw,4rem) + 4.5rem)}
+.tc-foot .tc-tiles{border-top:0;border-bottom:6px solid #1F3F8C;margin-bottom:clamp(3rem,8vw,5rem)}
+.tc-foot-name{font-size:clamp(3rem,10vw,7rem);line-height:1;margin:0}
+.tc-foot-since{font-size:2rem;margin:.2rem 0 0;color:#FBE3DF;transform:rotate(-2deg)}
+.tc-foot-meta{margin:1.4rem 0 0;opacity:.85;font-size:.95rem}
+.mbar{background:#A8232A;border-top-color:#8E1D23}
+.mbar .mb-primary{background:#fff;color:#A8232A}
+.mbar .mb-secondary{color:#fff;border-color:rgba(255,255,255,.5);background:transparent}
+@media (max-width:820px){.tc-visit-grid{grid-template-columns:1fr}.tc-door{margin-top:1rem}}
+
+.end-links a:hover{border-bottom-width:2px}.end-links a:focus-visible,.sb-v-phones a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#visitar h2{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -383,42 +415,34 @@ address{font-style:normal}
   </div>
 </section>
 
-<section class="visit tc-visit" id="visitar" aria-labelledby="visit-title" >
-  <div class="wrap visit-grid">
-<div class="ph" data-fx="clip"><img decoding="async" loading="lazy" style="--ar:1044/588" src="img/1d0a6dbc30.webp" alt="A fachada vermelha d&#39;O Pombalino" onerror="this.remove()"></div>    <div>
-      <h2 class="display" id="visit-title" data-fx="words"><span data-l="pt"><span class="w">Rua</span> <span class="w">7</span> <span class="w">de</span> <span class="w">Junho</span> <span class="w">de</span> <span class="w">1759,</span> <span class="w">n.º</span> <span class="w">6</span></span><span data-l="en"><span class="w">Rua</span> <span class="w">7</span> <span class="w">de</span> <span class="w">Junho</span> <span class="w">de</span> <span class="w">1759,</span> <span class="w">no.</span> <span class="w">6</span></span></h2>
+<section class="tc-visit" id="visitar" aria-labelledby="visit-title">
+  <div class="wrap tc-visit-grid">
+    <div>
+      <p class="tc-plaque tc-plaque-lg"><span id="visit-title">Rua 7 de Junho de 1759, n.º 6</span></p>
+      <p class="tc-v-city">2780-214 Oeiras · <span data-l="pt">perto da Câmara Municipal</span><span data-l="en">near the Town Hall</span></p>
       <p class="status status-lg" data-hours='["Tu-Th 12:00-15:00", "Fr-Sa 12:00-15:00", "Fr-Sa 19:00-22:00", "Su 12:00-16:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
-      <div class="info">
-        <div><h3><span data-l="pt">Horário</span><span data-l="en">Opening hours</span></h3><dl class="hours">
-  <dt><span data-l="pt">Terça a quinta</span><span data-l="en">Tuesday to Thursday</span></dt>
-  <dd><span class="slot">12:00–15:00</span></dd>
-  <dt><span data-l="pt">Sexta e sábado</span><span data-l="en">Friday and Saturday</span></dt>
-  <dd><span class="slot">12:00–15:00</span><span class="slot">19:00–22:00</span></dd>
-  <dt><span data-l="pt">Domingo</span><span data-l="en">Sunday</span></dt>
-  <dd><span class="slot">12:00–16:00</span></dd>
-  <dt><span data-l="pt">Segunda</span><span data-l="en">Monday</span></dt>
-  <dd class="closed"><span data-l="pt">Encerrado</span><span data-l="en">Closed</span></dd>
-</dl>
-</div>
-        <div><h3><span data-l="pt">Morada</span><span data-l="en">Address</span></h3><address>Rua 7 de Junho de 1759, 6<br>2780-214 Oeiras</address></div>
-        <div><h3><span data-l="pt">Contactos</span><span data-l="en">Contact</span></h3><ul class="contacts">
-<li><span class="k"><span data-l="pt">Telemóvel</span><span data-l="en">Mobile</span></span><a href="tel:+351915804952">915 804 952</a></li><li><span class="k">Instagram</span><a href="https://www.instagram.com/restauranteopombalino/" target="_blank" rel="noopener">@restauranteopombalino</a></li><li><span class="k">Facebook</span><a href="https://www.facebook.com/OPombalino/" target="_blank" rel="noopener">O Pombalino</a></li></ul>
-</div>
-        <div class="actions">
-          <a class="btn btn-accent" href="tel:+351915804952"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></svg><span data-l="pt">Ligar para reservar</span><span data-l="en">Call to book</span> 915 804 952</a>
-          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=O+Pombalino%2C+Rua+7+de+Junho+de+1759+6%2C+Oeiras" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-l="pt">Como chegar</span><span data-l="en">Directions</span></a>
-        </div>
-      </div>
+      <div class="tc-actions"><a class="btn btn-accent" href="tel:+351915804952"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></svg><span data-l="pt">Ligar para reservar</span><span data-l="en">Call to book</span> 915 804 952</a><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=O+Pombalino%2C+Rua+7+de+Junho+de+1759+6%2C+Oeiras" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-l="pt">Como chegar</span><span data-l="en">Directions</span></a></div>
+      <ul class="end-links">
+<li><a href="tel:+351915804952"><span data-l="pt">Telemóvel</span><span data-l="en">Mobile</span> 915 804 952</a></li><li><a href="tel:+351214430144"><span data-l="pt">Telefone</span><span data-l="en">Phone</span> 214 430 144</a></li><li><a href="https://www.instagram.com/restauranteopombalino/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/OPombalino" target="_blank" rel="noopener">Facebook</a></li></ul>
+    </div>
+    <div class="tc-door">
+      <img decoding="async" style="--ar:1044/588" src="img/1d0a6dbc30.webp" alt="A fachada vermelha d&#39;O Pombalino" loading="lazy" onerror="this.remove()">
+      <div class="tc-hours-paper">
+        <i class="tape a" aria-hidden="true"></i>
+        <p class="hand tc-hp-t"><span data-l="pt">Horário</span><span data-l="en">Opening hours</span></p>
+<p class="hand"><span><span data-l="pt">Terça a quinta</span><span data-l="en">Tuesday to Thursday</span></span> 12h–15h</p><p class="hand"><span><span data-l="pt">Sexta e sábado</span><span data-l="en">Friday and Saturday</span></span> 12h–15h e 19h–22h</p><p class="hand"><span><span data-l="pt">Domingo</span><span data-l="en">Sunday</span></span> 12h–16h</p><p class="hand"><span><span data-l="pt">Segunda</span><span data-l="en">Monday</span></span> <span data-l="pt">Fechado</span><span data-l="en">Closed</span></p>      </div>
     </div>
   </div>
 </section></main>
 
-<footer class="foot">
+<footer class="tc-foot">
+  <div class="tc-tiles" aria-hidden="true"></div>
   <div class="wrap">
-<p class="big display" aria-hidden="true">O Pombalino</p>    <div class="meta"><span>Rua 7 de Junho de 1759, 6, 2780-214 Oeiras</span></div>
+    <p class="display tc-foot-name" translate="no">O Pombalino</p>
+    <p class="hand tc-foot-since"><span data-l="pt">desde 1990</span><span data-l="en">since 1990</span></p>
+    <p class="tc-foot-meta">Rua 7 de Junho de 1759, 6, 2780-214 Oeiras</p>
   </div>
-</footer>
-<div class="mbar">
+</footer><div class="mbar">
 <a class="mb-primary" href="tel:+351915804952"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></svg><span data-l="pt">Ligar</span><span data-l="en">Call</span></a>
   <a class="mb-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=O+Pombalino%2C+Rua+7+de+Junho+de+1759+6%2C+Oeiras" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-l="pt">Como chegar</span><span data-l="en">Directions</span></a></div>
 

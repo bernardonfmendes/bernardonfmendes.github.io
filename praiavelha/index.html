@@ -310,6 +310,39 @@ address{font-style:normal}
   .cv-story-grid{grid-template-columns:1fr}
   .cv-row{font-size:.95rem;letter-spacing:.05em}
 }
+
+/* ---------- Fim: uma bolacha de cerveja com a morada e o toldo outra vez no rodapé ---------- */
+.cv-visit{background-color:#F4F6F8;background-image:linear-gradient(90deg,rgba(20,35,63,.07) 1px,transparent 1px),linear-gradient(rgba(20,35,63,.07) 1px,transparent 1px);background-size:3.4rem 1.7rem}
+.cv-visit-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2.5rem,7vw,6rem);align-items:center}
+.cv-coaster{width:min(100%,24rem);height:auto;justify-self:center;transform:rotate(-8deg);filter:drop-shadow(0 22px 28px rgba(20,35,63,.35))}
+.cv-coaster .c1{fill:#1C3F86}
+.cv-coaster .c2{fill:none;stroke:#fff;stroke-width:2.5}
+.cv-coaster .c3{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.5}
+.cv-coaster .ring{fill:#fff;font-family:var(--body);font-weight:700;font-stretch:110%;font-size:15px;letter-spacing:2px}
+.cv-coaster .mid{fill:#fff;font-family:var(--display);font-weight:800;font-stretch:125%;font-size:34px;text-anchor:middle}
+.cv-coaster .small{fill:#F5C842;font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:3px;text-anchor:middle}
+.cv-visit h2{font-size:clamp(2.2rem,5vw,4rem);line-height:1;margin:0;color:#14233F}
+.cv-v-city{margin:.6rem 0 0;color:#4A5872;font-weight:600}
+.cv-visit .status{margin-top:1.2rem}
+.cv-v-hours{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.6rem;margin:1.6rem 0 0;padding:1.2rem 0;border-top:2px solid #14233F;border-bottom:2px solid #14233F;font-stretch:90%;text-transform:uppercase;font-weight:700;letter-spacing:.04em}
+.cv-v-hours dd{margin:0;color:#1C3F86}
+.cv-visit .cv-actions{margin-top:1.6rem}
+.cv-visit .cv-actions .btn-accent{background:#1C3F86;color:#fff;border-color:#1C3F86}
+.cv-visit .cv-actions .btn-ghost{border-color:rgba(20,35,63,.3);color:#14233F}
+.cv-visit .end-links{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:1.4rem 0 0;padding:0}
+.end-links a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.cv-foot{background:#1C3F86;color:#fff;padding:0 0 calc(clamp(2.5rem,6vw,4rem) + 4.5rem)}
+.cv-foot-valance{height:30px;background:radial-gradient(circle at 50% 0,#F4F6F8 24px,#fff 25px 27px,transparent 28px) 0 0/54px 30px repeat-x;margin-bottom:clamp(3rem,8vw,5rem)}
+.cv-foot-name{font-size:clamp(3rem,11vw,8.5rem);line-height:.9;margin:0}
+.cv-foot-meta{margin:1.2rem 0 0;font-weight:600;font-stretch:115%;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;opacity:.85}
+.mbar{background:#14233F;border-top-color:#14233F}
+.mbar .mb-primary{background:#fff;color:#1C3F86}
+.mbar .mb-secondary{color:#fff;border-color:rgba(255,255,255,.45);background:transparent}
+@media (max-width:820px){.cv-visit-grid{grid-template-columns:1fr}.cv-coaster{width:min(80%,18rem)}}
+
+.end-links a:hover{border-bottom-width:2px}.end-links a:focus-visible,.sb-v-phones a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#visitar h2{text-wrap:balance}
+.cv-v-hours dd{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -374,41 +407,35 @@ address{font-style:normal}
   </div>
 </section>
 
-<section class="visit cv-visit" id="visitar" aria-labelledby="visit-title" >
-  <div class="wrap visit-grid solo">
+<section class="sec cv-visit" id="visitar" aria-labelledby="visit-title">
+  <div class="wrap cv-visit-grid">
+    <svg class="cv-coaster" translate="no" viewBox="0 0 300 300" role="img" aria-label="Praia Velha, Avenida Marquês de Pombal 7">
+      <defs><path id="cv-ring" d="M150 150m-112 0a112 112 0 1 1 224 0a112 112 0 1 1-224 0"/></defs>
+      <circle cx="150" cy="150" r="146" class="c1"/><circle cx="150" cy="150" r="136" class="c2"/><circle cx="150" cy="150" r="94" class="c3"/>
+      <text class="ring"><textPath href="#cv-ring" startOffset="0">CERVEJARIA · MARISQUEIRA · PAÇO DE ARCOS · MARISCO AO QUILO · </textPath></text>
+      <text x="150" y="140" class="mid">PRAIA</text><text x="150" y="176" class="mid">VELHA</text>
+      <text x="150" y="203" class="small">PAÇO DE ARCOS</text>
+    </svg>
     <div>
-      <h2 class="display" id="visit-title" data-fx="words"><span data-l="pt"><span class="w">Avenida</span> <span class="w">Marquês</span> <span class="w">de</span> <span class="w">Pombal,</span> <span class="w">7</span></span><span data-l="en"><span class="w">Avenida</span> <span class="w">Marquês</span> <span class="w">de</span> <span class="w">Pombal,</span> <span class="w">7</span></span></h2>
+      <h2 class="display" id="visit-title"><span data-l="pt">Avenida Marquês de Pombal, 7</span><span data-l="en">Avenida Marquês de Pombal, 7</span></h2>
+      <p class="cv-v-city">2770-121 Paço de Arcos</p>
       <p class="status status-lg" data-hours='["Tu-Sa 12:00-16:00", "Tu-Sa 19:00-23:00", "Su 12:00-16:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
-      <div class="info">
-        <div><h3><span data-l="pt">Horário</span><span data-l="en">Opening hours</span></h3><dl class="hours">
-  <dt><span data-l="pt">Terça a sábado</span><span data-l="en">Tuesday to Saturday</span></dt>
-  <dd><span class="slot">12:00–16:00</span><span class="slot">19:00–23:00</span></dd>
-  <dt><span data-l="pt">Domingo</span><span data-l="en">Sunday</span></dt>
-  <dd><span class="slot">12:00–16:00</span></dd>
-  <dt><span data-l="pt">Segunda</span><span data-l="en">Monday</span></dt>
-  <dd class="closed"><span data-l="pt">Encerrado</span><span data-l="en">Closed</span></dd>
-</dl>
-</div>
-        <div><h3><span data-l="pt">Morada</span><span data-l="en">Address</span></h3><address>Avenida Marquês de Pombal 7<br>2770-121 Paço de Arcos</address></div>
-        <div><h3><span data-l="pt">Contactos</span><span data-l="en">Contact</span></h3><ul class="contacts">
-<li><span class="k"><span data-l="pt">Reservas online</span><span data-l="en">Online booking</span></span><a href="https://www.thefork.pt/restaurante/praia-velha-r553423" target="_blank" rel="noopener">TheFork</a></li><li><span class="k"><span data-l="pt">Telemóvel</span><span data-l="en">Mobile</span></span><a href="tel:+351936434217">936 434 217</a></li><li><span class="k">Facebook</span><a href="https://www.facebook.com/praiavelhamarisqueira/" target="_blank" rel="noopener">Praia Velha</a></li></ul>
-</div>
-        <div class="actions">
-          <a class="btn btn-accent" href="https://www.thefork.pt/restaurante/praia-velha-r553423" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17.5h2"/></svg><span data-l="pt">Reservar no TheFork</span><span data-l="en">Book on TheFork</span></a>
-
-          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Praia+Velha%2C+Avenida+Marqu%C3%AAs+de+Pombal+7%2C+Pa%C3%A7o+de+Arcos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-l="pt">Como chegar</span><span data-l="en">Directions</span></a>
-        </div>
-      </div>
+      <dl class="cv-v-hours"><dt><span data-l="pt">Terça a sábado</span><span data-l="en">Tuesday to Saturday</span></dt><dd>12h–16h · 19h–23h</dd><dt><span data-l="pt">Domingo</span><span data-l="en">Sunday</span></dt><dd>12h–16h</dd><dt><span data-l="pt">Segunda</span><span data-l="en">Monday</span></dt><dd><span data-l="pt">Fechado</span><span data-l="en">Closed</span></dd></dl>
+      <div class="cv-actions"><a class="btn btn-accent" href="https://www.thefork.pt/restaurante/praia-velha-r553423" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17.5h2"/></svg><span data-l="pt">Reservar no TheFork</span><span data-l="en">Book on TheFork</span></a>
+<a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Praia+Velha%2C+Avenida+Marqu%C3%AAs+de+Pombal+7%2C+Pa%C3%A7o+de+Arcos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-l="pt">Como chegar</span><span data-l="en">Directions</span></a></div>
+      <ul class="end-links">
+<li><a href="tel:+351936434217"><span data-l="pt">Telemóvel</span><span data-l="en">Mobile</span> 936 434 217</a></li><li><a href="https://www.facebook.com/praiavelhamarisqueira" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.thefork.pt/restaurante/praia-velha-r553423" target="_blank" rel="noopener">TheFork</a></li></ul>
     </div>
   </div>
 </section></main>
 
-<footer class="foot">
+<footer class="cv-foot">
+  <div class="cv-foot-valance" aria-hidden="true"></div>
   <div class="wrap">
-<p class="big display" aria-hidden="true">Praia Velha</p>    <div class="meta"><span>Avenida Marquês de Pombal 7, 2770-121 Paço de Arcos</span><span>9,0 <span data-l="pt">no TheFork (910 avaliações)</span><span data-l="en">on TheFork (910 reviews)</span></span></div>
+    <p class="display cv-foot-name" translate="no">Praia Velha</p>
+    <p class="cv-foot-meta"><span data-l="pt">Cervejaria · Marisqueira</span><span data-l="en">Beer hall · Seafood</span> · Avenida Marquês de Pombal 7, Paço de Arcos · 9,0 <span data-l="pt">no TheFork</span><span data-l="en">on TheFork</span></p>
   </div>
-</footer>
-<div class="mbar">
+</footer><div class="mbar">
 <a class="mb-primary" href="https://www.thefork.pt/restaurante/praia-velha-r553423" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17.5h2"/></svg><span data-l="pt">Reservar</span><span data-l="en">Book</span></a>
 <a class="mb-secondary" href="tel:+351936434217"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></svg><span data-l="pt">Ligar</span><span data-l="en">Call</span></a></div>
 
