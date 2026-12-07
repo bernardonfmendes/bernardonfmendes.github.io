@@ -130,10 +130,11 @@ h2{font-size:clamp(46px,6.4vw,84px);color:var(--ink)}
 .svc-top p{color:var(--mut);max-width:46ch}
 .cols{display:grid;grid-template-columns:30px minmax(0,1.2fr) minmax(0,1fr) 84px;column-gap:20px;align-items:center}
 .ruler{margin-top:34px;padding:0 14px 10px;color:var(--mut);font-size:13px}
-.ticks{grid-column:3;display:flex;justify-content:space-between;margin-right:64px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.ticks{grid-column:3;position:relative;display:flex;justify-content:space-between;margin-right:64px;border-bottom:1px solid var(--line);padding-bottom:6px}
 .ticks span{width:0;display:flex;justify-content:center;white-space:nowrap}
-.ticks span:first-child{justify-content:flex-start}.ticks span:last-child{justify-content:flex-end}
-.ticks span:last-child{color:var(--ink)}
+.ticks span:first-child{justify-content:flex-start}
+/* o 60 fica centrado no seu traço como os outros; o "min" vai para fora da régua, no espaço à direita */
+.ticks::after{content:"min";position:absolute;left:100%;top:0;margin-left:14px;color:var(--mut)}
 .grp{margin:34px 0 6px;font-size:30px;color:var(--yel);padding-left:14px}
 .row{position:relative;padding:15px 14px;border-top:1px solid var(--line);cursor:pointer;row-gap:3px;border-radius:3px;transition:background-color .15s}
 .row:hover{background:rgba(15,44,66,.6)}
@@ -185,7 +186,7 @@ h2{font-size:clamp(46px,6.4vw,84px);color:var(--ink)}
       <h2 id="h-svc">O que vai ser hoje?</h2>
       <p>Toca num serviço e sai o teu talão para a marcação. A barra mostra quanto tempo ficas na cadeira, numa régua de uma hora.</p>
     </div>
-    <div class="ruler cols" aria-hidden="true"><div class="ticks"><span>0</span><span>15</span><span>30</span><span>45</span><span>60 min</span></div></div>
+    <div class="ruler cols" aria-hidden="true"><div class="ticks"><span>0</span><span>15</span><span>30</span><span>45</span><span>60</span></div></div>
     <fieldset style="border:0;margin:0;padding:0">
       <legend class="sr">Escolhe um serviço</legend>
       <div id="lista"></div>
