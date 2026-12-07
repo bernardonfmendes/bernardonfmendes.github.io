@@ -1,0 +1,259 @@
+// Ecrã Agenda: a semana em cima, o dia em colunas (uma por barbeiro) ou em lista.
+import { rpc } from '../../agenda/js/api.js';
+import {
+  html, useState, useEffect, useRef, useMemo, useApp, Icone, Carregar, Barra, Demo, Seg,
+  hojeISO, somaDias, dowISO, diaISO, minutosDoDia, hhmm, tituloDia, hora, euros, TZ, ORIGENS,
+} from './ui.js';
+import { DetalheMarcacao, NovaMarcacao, Bloquear, DetalheBloqueio, AcoesRapidas } from './folhas.js';
+
+const PPM = 1.6;                    // píxeis por minuto (1 h = 96 px)
+const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const lerS = (k, d) => { try { return sessionStorage.getItem(k) ?? d; } catch { return d; } };
+const guardarS = (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* nada */ } };
+const segundaDe = (iso) => somaDias(iso, -((dowISO(iso) + 6) % 7));
+
+const CSS = `
+.sem{display:flex;align-items:center;gap:2px;padding:8px 6px;background:#fff;border-bottom:1px solid var(--l)}
+.sem-d{flex:1;display:grid;justify-items:center;gap:1px;padding:6px 0 5px;border:0;border-radius:10px;background:transparent;position:relative}
+.sem-d small{font-size:12px;color:var(--m);font-weight:600}
+.sem-d b{font:800 24px/1 var(--disp)}
+.sem-d i{font-style:normal;font-size:11px;color:var(--m);min-height:14px}
+.sem-d[aria-pressed=true]{background:var(--n);color:var(--y)}
+.sem-d[aria-pressed=true] small,.sem-d[aria-pressed=true] i{color:#B9C9D6}
+.sem-d.hoje b{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:4px}
+.sem-d.fechado{opacity:.45}
+.res{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px;font-size:14px;color:var(--m)}
+.res b{color:var(--n)}
+.res .chips{margin-left:auto}
+.ag{display:flex;flex-direction:column;overflow:hidden}
+.ag-rolo{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.gr{position:relative;display:grid;margin:0 0 90px}
+.gr-cab{position:sticky;top:0;z-index:5;display:grid;background:var(--bg);border-bottom:1px solid var(--l)}
+.gr-cab div{display:flex;align-items:center;gap:8px;padding:8px 8px;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden}
+.gr-cab span.n{font-size:12px;color:var(--m);font-weight:600;margin-left:auto}
+.gr-horas{position:relative}
+.gr-horas span{position:absolute;right:6px;transform:translateY(-50%);font-size:12px;color:var(--m);font-variant-numeric:tabular-nums}
+.gr-col{position:relative;border-left:1px solid var(--l);cursor:copy}
+.gr-fora{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,#E7ECF0 0 6px,#EEF2F5 6px 12px)}
+.gr-trab{position:absolute;left:0;right:0;background:#fff}
+.gr-linhas{position:absolute;inset:0;pointer-events:none}
+.gr-b{position:absolute;left:3px;right:3px;border-radius:6px;padding:4px 8px;overflow:hidden;font-size:13px;line-height:1.25;cursor:pointer;
+  background:repeating-linear-gradient(135deg,#DCE3E8 0 7px,#E9EEF1 7px 14px);color:#3C5466;border:1px dashed #9FB0BD;text-align:left}
+.gr-b b{font-weight:600}
+.gr-m{position:absolute;left:3px;right:3px;z-index:2;display:block;padding:4px 7px 4px 9px;border:0;border-radius:6px;background:#fff;text-align:left;overflow:hidden;
+  box-shadow:0 1px 2px rgba(10,33,49,.18),inset 4px 0 0 var(--c);font-size:13px;line-height:1.25;cursor:pointer}
+.gr-m:hover{box-shadow:0 3px 10px rgba(10,33,49,.25),inset 4px 0 0 var(--c)}
+.gr-m .t{display:flex;gap:6px;align-items:center;color:var(--m);font-size:12px;font-variant-numeric:tabular-nums}
+.gr-m .t svg{width:13px;height:13px}
+.gr-m .c{display:block;font-weight:600;font-size:14px;color:var(--n);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr-m .s{display:block;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr-m.curta{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.gr-m.curta .c{display:inline;font-size:13px}
+.gr-m.concluida{background:#F1F8F3}
+.gr-m.faltou{background:#FCEFEE}
+.gr-m.faltou .c{text-decoration:line-through;color:#8C1D18}
+.gr-m.cancelada{background:transparent;box-shadow:inset 0 0 0 1px #C9D3DB;opacity:.75;z-index:1}
+.gr-m.cancelada .c{text-decoration:line-through}
+.gr-m.cobrar{box-shadow:0 0 0 2px var(--y),inset 4px 0 0 var(--c)}
+.gr-m.passada:not(.cobrar){opacity:.72}
+.gr-agora{position:absolute;left:-6px;right:0;height:2px;background:#E8590C;z-index:3;pointer-events:none}
+.gr-agora::before{content:"";position:absolute;left:0;top:-4px;width:10px;height:10px;border-radius:50%;background:#E8590C}
+.gr-fechado{position:absolute;left:50%;top:40px;transform:translateX(-50%);z-index:4;padding:8px 14px;border-radius:999px;background:#fff;color:var(--m);font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.08);white-space:nowrap}
+.li{display:grid;gap:8px;padding:4px 12px 90px}
+.li-m{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;padding:12px;border:1px solid var(--l);border-radius:10px;background:#fff;text-align:left;box-shadow:inset 4px 0 0 var(--c)}
+.li-m .h{font:800 22px/1 var(--disp);font-variant-numeric:tabular-nums}
+.li-m .h small{display:block;font:600 12px/1.3 var(--body);color:var(--m)}
+.li-m .c{font-weight:600}
+.li-m .s{font-size:14px;color:var(--m)}
+.li-m .e{grid-column:3;grid-row:1/span 2;display:grid;justify-items:end;gap:4px}
+`;
+let cssPosto = false;
+function porCss() { if (!cssPosto) { cssPosto = true; const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); } }
+
+export function Agenda({ titulo }) {
+  porCss();
+  const app = useApp();
+  const { cat, versao, abrir, eu } = app;
+  const [dia, setDiaRaw] = useState(() => lerS('agenda-dia', hojeISO()));
+  const [vista, setVistaRaw] = useState(() => lerS('agenda-vista', innerWidth < 380 ? 'lista' : 'grelha'));
+  const [filtro, setFiltro] = useState(() => lerS('agenda-filtro', 'todos'));
+  const [canceladas, setCanceladas] = useState(false);
+  const [dados, setDados] = useState(null);
+  const [erro, setErro] = useState(null);
+  const [agora, setAgora] = useState(Date.now());
+  const rolou = useRef(null);
+  const dataInput = useRef(null);
+  const seg = segundaDe(dia);
+
+  const setDia = (d) => { setDiaRaw(d); guardarS('agenda-dia', d); };
+  const setVista = (v) => { setVistaRaw(v); guardarS('agenda-vista', v); };
+  const mudarFiltro = (f) => { setFiltro(f); guardarS('agenda-filtro', f); };
+
+  useEffect(() => {
+    let vivo = true;
+    setErro(null);
+    rpc('gestao_agenda', { p_de: seg, p_ate: somaDias(seg, 6) })
+      .then((r) => vivo && setDados({ ...r, seg }))
+      .catch((e) => vivo && setErro(e.message));
+    return () => { vivo = false; };
+  }, [seg, versao]);
+  useEffect(() => { const t = setInterval(() => setAgora(Date.now()), 60000); return () => clearInterval(t); }, []);
+
+  const membros = useMemo(() => (dados?.equipa || []).filter((e) => e.faz_cortes), [dados]);
+  const visiveis = filtro === 'todos' ? membros : membros.filter((e) => e.id === filtro);
+  const porDia = useMemo(() => {
+    const m = {};
+    for (const x of dados?.marcacoes || []) (m[diaISO(x.inicio)] ??= []).push(x);
+    return m;
+  }, [dados]);
+  const doDia = (porDia[dia] || []).filter((x) => (canceladas || x.estado !== 'cancelada') && visiveis.some((e) => e.id === x.equipa_id));
+  const bloqDia = (dados?.bloqueios || []).filter((b) => diaISO(b.inicio) <= dia && diaISO(new Date(new Date(b.fim) - 1).toISOString()) >= dia);
+  const ativas = doDia.filter((x) => x.estado !== 'cancelada' && x.estado !== 'faltou');
+  const porCobrar = doDia.filter((x) => (x.estado === 'marcada' && new Date(x.inicio) < agora) || (x.estado === 'concluida' && !x.cobrada));
+  const previsto = ativas.reduce((s, x) => s + x.preco_cent, 0);
+  const hoje = hojeISO();
+
+  // limites do dia: do primeiro turno ao último, a horas certas
+  const turnos = (dados?.horarios || []).filter((h) => h.dia_semana === dowISO(dia) && visiveis.some((e) => e.id === h.equipa_id));
+  const minDe = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+  let ini = turnos.length ? Math.min(...turnos.map((t) => minDe(t.inicio))) : 9 * 60;
+  let fim = turnos.length ? Math.max(...turnos.map((t) => minDe(t.fim))) : 19 * 60;
+  for (const x of doDia) { ini = Math.min(ini, minutosDoDia(x.inicio)); fim = Math.max(fim, minutosDoDia(x.inicio) + x.duracao_min); }
+  ini = Math.floor(ini / 60) * 60;
+  fim = Math.min(24 * 60, Math.ceil(fim / 60) * 60);
+  const altura = (fim - ini) * PPM;
+  const agoraMin = minutosDoDia(new Date(agora).toISOString());
+
+  // ao abrir hoje, rola até perto da hora atual
+  useEffect(() => {
+    if (!dados || vista !== 'grelha' || rolou.current === dia) return;
+    rolou.current = dia;
+    const c = document.querySelector('.ag-rolo');
+    if (c && dia === hoje && agoraMin > ini) c.scrollTop = Math.max(0, (agoraMin - ini - 60) * PPM);
+    else if (c) c.scrollTop = 0;
+  }, [dados, dia, vista]);
+
+  const clicarColuna = (e, membro) => {
+    if (e.target !== e.currentTarget && !e.target.classList.contains('gr-trab') && !e.target.classList.contains('gr-fora')) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const min = ini + Math.floor((e.clientY - r.top) / PPM / (eu.passo_min || 15)) * (eu.passo_min || 15);
+    abrir(AcoesRapidas, { dia, minutos: min, equipa_id: membro.id });
+  };
+
+  const mostrarMarcacao = (x, curta) => {
+    const cor = membros.find((e) => e.id === x.equipa_id)?.cor || '#FECC17';
+    const passada = new Date(x.fim) < agora;
+    const cobrar = (x.estado === 'marcada' && new Date(x.inicio) < agora) || (x.estado === 'concluida' && !x.cobrada);
+    const cls = `gr-m ${x.estado}${curta ? ' curta' : ''}${passada ? ' passada' : ''}${cobrar ? ' cobrar' : ''}`;
+    const rot = `${hora(x.inicio, TZ)}, ${x.nome}, ${x.servico}${x.estado !== 'marcada' ? ', ' + x.estado : ''}${cobrar ? ', por cobrar' : ''}`;
+    const top = (minutosDoDia(x.inicio) - ini) * PPM;
+    const h = Math.max(22, x.duracao_min * PPM - 2);
+    return html`<button type="button" class=${cls} style=${`top:${top}px;height:${h}px;--c:${cor}`} aria-label=${rot}
+        onClick=${() => abrir(DetalheMarcacao, { m: x })}>
+      ${curta
+        ? html`<span class="t">${hora(x.inicio, TZ)}</span><span class="c">${x.nome}</span>`
+        : html`<span class="t">${hora(x.inicio, TZ)}–${hora(x.fim, TZ)}
+            ${x.origem === 'online' ? html`<${Icone} n="online" title="Marcada online" />` : null}
+            ${x.notas_cliente || x.cliente_notas || x.notas_internas ? html`<${Icone} n="nota" />` : null}
+            ${x.estado === 'concluida' && x.cobrada ? html`<${Icone} n="ok" style="color:var(--ok)" />` : null}</span>
+          <span class="c">${x.nome}</span>${h >= 52 ? html`<span class="s">${x.servico}</span>` : null}`}
+    </button>`;
+  };
+
+  const tira = html`<div class="sem" role="group" aria-label="Dias da semana">
+    <button class="ib" onClick=${() => setDia(somaDias(dia, -7))} aria-label="Semana anterior"><${Icone} n="esq" /></button>
+    ${[0, 1, 2, 3, 4, 5, 6].map((i) => {
+      const d = somaDias(seg, i);
+      const n = (porDia[d] || []).filter((x) => x.estado !== 'cancelada' && visiveis.some((e) => e.id === x.equipa_id)).length;
+      const fechado = !(dados?.horarios || []).some((h) => h.dia_semana === dowISO(d));
+      return html`<button class=${`sem-d${d === hoje ? ' hoje' : ''}${fechado ? ' fechado' : ''}`} aria-pressed=${d === dia} onClick=${() => setDia(d)}
+        aria-label=${`${tituloDia(d)}, ${n} marcações`}><small>${SEMANA[dowISO(d)]}</small><b>${+d.slice(8)}</b><i>${dados ? (n || '') : ''}</i></button>`;
+    })}
+    <button class="ib" onClick=${() => setDia(somaDias(dia, 7))} aria-label="Semana seguinte"><${Icone} n="dir" /></button>
+  </div>`;
+
+  let corpo;
+  if (erro) corpo = html`<div class="pad"><p class="erro" role="alert">${erro}</p></div>`;
+  else if (!dados || dados.seg !== seg) corpo = html`<${Carregar} />`;
+  else if (vista === 'lista') {
+    corpo = html`<div class="li">
+      ${doDia.length === 0 ? html`<p class="vazio">Sem marcações neste dia.</p>` : null}
+      ${[...doDia].sort((a, b) => a.inicio.localeCompare(b.inicio)).map((x) => {
+        const e = membros.find((m) => m.id === x.equipa_id);
+        const cobrar = (x.estado === 'marcada' && new Date(x.inicio) < agora) || (x.estado === 'concluida' && !x.cobrada);
+        return html`<button class="li-m" style=${`--c:${e?.cor || '#ccc'}`} onClick=${() => abrir(DetalheMarcacao, { m: x })}>
+          <span class="h">${hora(x.inicio, TZ)}<small>${x.duracao_min} min</small></span>
+          <span><span class="c">${x.nome}</span><br /><span class="s">${x.servico} · ${e?.nome.split(' ')[0] || ''}</span></span>
+          <span class="e">
+            ${x.estado === 'concluida' ? html`<span class="selo ok">${x.cobrada ? 'Cobrada' : 'Concluída'}</span>` : null}
+            ${x.estado === 'faltou' ? html`<span class="selo err">Faltou</span>` : null}
+            ${x.estado === 'cancelada' ? html`<span class="selo cinza">Cancelada</span>` : null}
+            ${cobrar && x.estado === 'marcada' ? html`<span class="selo warn">Por cobrar</span>` : null}
+            ${x.origem === 'online' ? html`<span class="selo info">Online</span>` : null}
+          </span></button>`;
+      })}
+      ${bloqDia.filter((b) => !b.equipa_id || visiveis.some((e) => e.id === b.equipa_id)).map((b) => html`
+        <button class="li-m" style="--c:#9FB0BD;background:#F4F6F8" onClick=${() => abrir(DetalheBloqueio, { b })}>
+          <span class="h"><${Icone} n="cadeado" /></span>
+          <span><span class="c">${b.motivo || 'Bloqueado'}</span><br /><span class="s">${diaISO(b.inicio) === dia ? hora(b.inicio, TZ) : 'dia todo'} – ${diaISO(b.fim) === dia ? hora(b.fim, TZ) : '…'} · ${b.equipa_id ? membros.find((e) => e.id === b.equipa_id)?.nome.split(' ')[0] : 'Barbearia toda'}</span></span>
+          <span></span></button>`)}
+    </div>`;
+  } else {
+    const colunas = `48px repeat(${visiveis.length}, minmax(${visiveis.length > 2 ? 110 : 140}px, 1fr))`;
+    corpo = html`<div class="gr" style=${`grid-template-columns:${colunas};min-width:${48 + visiveis.length * 110}px`}>
+      <div class="gr-cab" style=${`grid-column:1/-1;grid-template-columns:${colunas}`}>
+        <div></div>
+        ${visiveis.map((e) => html`<div><span class="bola" style=${`width:10px;height:10px;border-radius:50%;background:${e.cor};flex:none`}></span>${e.nome.split(' ')[0]}
+          <span class="n">${(porDia[dia] || []).filter((x) => x.equipa_id === e.id && x.estado !== 'cancelada').length}</span></div>`)}
+      </div>
+      <div class="gr-horas" style=${`height:${altura}px`}>
+        ${Array.from({ length: (fim - ini) / 60 + 1 }, (_, i) => html`<span style=${`top:${i * 60 * PPM}px`}>${(ini / 60 + i)}h</span>`)}
+      </div>
+      ${visiveis.map((e) => {
+        const tr = turnos.filter((t) => t.equipa_id === e.id);
+        return html`<div class="gr-col" style=${`height:${altura}px`} onClick=${(ev) => clicarColuna(ev, e)} aria-label=${`Coluna de ${e.nome}`}>
+          <div class="gr-fora" style=${`top:0;height:${altura}px`}></div>
+          ${tr.map((t) => html`<div class="gr-trab" style=${`top:${(minDe(t.inicio) - ini) * PPM}px;height:${(minDe(t.fim) - minDe(t.inicio)) * PPM}px`}></div>`)}
+          <div class="gr-linhas" style=${`background:repeating-linear-gradient(to bottom,#C9D3DB 0 1px,transparent 1px ${60 * PPM}px),repeating-linear-gradient(to bottom,#EEF1F4 0 1px,transparent 1px ${15 * PPM}px)`}></div>
+          ${tr.length === 0 ? html`<span class="gr-fechado">Não trabalha</span>` : null}
+          ${bloqDia.filter((b) => !b.equipa_id || b.equipa_id === e.id).map((b) => {
+            const a = Math.max(ini, diaISO(b.inicio) < dia ? 0 : minutosDoDia(b.inicio));
+            const z = Math.min(fim, diaISO(b.fim) > dia ? 24 * 60 : minutosDoDia(b.fim) || 24 * 60);
+            if (z <= a) return null;
+            return html`<button type="button" class="gr-b" style=${`top:${(a - ini) * PPM}px;height:${(z - a) * PPM - 2}px`}
+              onClick=${(ev) => { ev.stopPropagation(); abrir(DetalheBloqueio, { b }); }}><${Icone} n="cadeado" t="13" /> <b>${b.motivo || 'Bloqueado'}</b></button>`;
+          })}
+          ${doDia.filter((x) => x.equipa_id === e.id).map((x) => mostrarMarcacao(x, x.duracao_min * PPM < 34))}
+          ${dia === hoje && agoraMin >= ini && agoraMin <= fim ? html`<div class="gr-agora" style=${`top:${(agoraMin - ini) * PPM}px`}></div>` : null}
+        </div>`;
+      })}
+    </div>`;
+  }
+
+  return html`
+    <${Barra} titulo=${tituloDia(dia)}>
+      ${dia !== hoje ? html`<button class="ib" onClick=${() => setDia(hoje)} aria-label="Voltar a hoje"><${Icone} n="calendario_hoje" /></button>` : null}
+      <span style="position:relative;display:inline-grid">
+        <button class="ib" aria-label="Escolher data" onClick=${() => { try { dataInput.current.showPicker(); } catch { dataInput.current.focus(); } }}><${Icone} n="agenda" /></button>
+        <input ref=${dataInput} type="date" value=${dia} onChange=${(e) => e.currentTarget.value && setDia(e.currentTarget.value)}
+          style="position:absolute;inset:0;opacity:0;pointer-events:none" tabindex="-1" aria-hidden="true" />
+      </span>
+      <button class="ib" onClick=${() => setVista(vista === 'grelha' ? 'lista' : 'grelha')} aria-label=${vista === 'grelha' ? 'Ver em lista' : 'Ver em grelha'}>
+        <${Icone} n=${vista === 'grelha' ? 'lista' : 'grelha'} /></button>
+    <//>
+    <div class="conteudo ag">
+      <${Demo} />
+      ${tira}
+      <div class="res">
+        <span><b>${ativas.length}</b> marcações</span>
+        <span><b>${euros(previsto)}</b> previstos</span>
+        ${porCobrar.length ? html`<span class="selo warn">${porCobrar.length} por cobrar</span>` : null}
+        ${(porDia[dia] || []).some((x) => x.estado === 'cancelada') ? html`<button class="chip" style="min-height:30px;font-size:13px" aria-pressed=${canceladas}
+          onClick=${() => setCanceladas(!canceladas)}>Canceladas: ${(porDia[dia] || []).filter((x) => x.estado === 'cancelada').length}</button>` : null}
+        ${membros.length > 1 ? html`<span class="chips" style="margin-left:auto"><${Seg} rotulo="Barbeiro" valor=${filtro} aoMudar=${mudarFiltro}
+           opcoes=${[['todos', 'Todos'], ...membros.map((e) => [e.id, e.nome.split(' ')[0]])]} /></span>` : null}
+      </div>
+      <div class="ag-rolo">${corpo}</div>
+    </div>
+    <button class="fab" aria-label="Nova marcação ou bloqueio" onClick=${() => abrir(AcoesRapidas, { dia, equipa_id: filtro !== 'todos' ? filtro : (eu.papel === 'barbeiro' ? eu.id : null) })}><${Icone} n="mais_b" /></button>`;
+}

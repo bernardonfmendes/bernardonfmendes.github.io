@@ -1,0 +1,81 @@
+# Agenda própria da Barbearia Teixeira
+
+Substitui a Buk: o cliente marca no site, a equipa gere tudo numa app no telemóvel.
+Feito em dezembro de 2026. Enquanto `js/config.js` estiver vazio, tudo corre em **modo demonstração**
+(base de dados dentro do browser, dados inventados, emails simulados).
+
+## O que há
+
+| Parte | Onde | O que faz |
+|---|---|---|
+| Marcação no site | `../index.html` + `js/marcar.js` | Serviço → barbeiro (ou tanto faz) → dia e hora → dados → talão. Lembra os dados do cliente neste telemóvel. |
+| Mudar ou cancelar | `gerir/` + `js/gerir.js` | Página do link dos emails (`gerir/#TOKEN`). Mudar hora, cancelar, pôr no calendário, desligar o aviso de "próximo corte" (`#TOKEN-sair`). |
+| App da equipa | `../gestao/` | Agenda do dia por barbeiro (e em lista), nova marcação, mudar, cobrar, faltas, bloquear horas, clientes com ficha e histórico, caixa do dia, relatórios, serviços e tempos, equipa e horários, regras, registo de emails. Instala-se no telemóvel (PWA). |
+| Base de dados | `sql/` | Tabelas, regras e todas as funções. O site e a app só falam com funções (`publico_*`, `gestao_*`). |
+| Emails | `js/emails.js` + `funcao/agenda-emails/` | Confirmação (com convite de calendário), mudança, cancelamento, lembrete, "está na hora do próximo corte", pedido de opinião na Google, aviso à barbearia. Saem pelo Gmail da barbearia. |
+
+### Decisões que importam
+
+- **Nunca há duas marcações sobrepostas no mesmo barbeiro**: regra na própria tabela (`sem_sobreposicao`), mais um trinco por dia. Testado com 12 pessoas a marcar a mesma hora ao mesmo tempo: só uma fica com ela.
+- **Horas oferecidas**: de 15 em 15 min desde o início de cada turno, mais a hora logo a seguir a cada marcação (não ficam buracos). Mudável em Regras.
+- **Permissões**: o dono vê e muda tudo; o barbeiro gere a agenda de todos, bloqueia só a sua e vê só os seus números. Ninguém de fora toca nas tabelas.
+- **Proteções do site**: no máximo 3 marcações por fazer por telemóvel/email, 6 por hora por ligação, campo-isco para robôs, clientes bloqueáveis.
+- **Caixa**: é um registo interno do que se cobrou. **Não é faturação certificada** — a fatura continua no programa da barbearia.
+- **RGPD**: dados na UE (Supabase, Irlanda); "Apagar dados pessoais" na ficha do cliente; emails apagados ao fim de 6 meses; o aviso de "próximo corte" só vai a quem o pediu e tem link para sair.
+- **Um negócio por projeto Supabase**, em nome do negócio. Para outra barbearia: novo projeto, mesmos ficheiros SQL, `05_dados_*.sql` próprio.
+
+## Testes
+
+Precisa de Postgres 16+ com `btree_gist` (ver `testes/correr.sh`):
+
+    testes/correr.sh /tmp/pgdata      # regras, permissões, emails, relatórios, mudança de hora
+    testes/concorrencia.sh /tmp/pgdata
+
+Demonstração local: `demo/montar.sh` (copia a PGlite para `vendor/pglite/`, que não vai para o GitHub) e abrir o site com um servidor local.
+
+## Próxima semana, com o Miguel (por esta ordem)
+
+**1. Contas (10 min, o Miguel)**
+- Gmail da barbearia: ligar a verificação em dois passos e criar uma **palavra-passe de aplicação** (Conta Google → Segurança → Palavras-passe de apps). Guardar as 16 letras.
+- Criar conta na Supabase com o Gmail da barbearia → organização "Barbearia Teixeira" (plano Free) → projeto `agenda`, região **Europe (Ireland)**. Juntar o Bernardo à equipa como *Developer* (para não contar para o limite de projetos grátis dele).
+
+**2. Base de dados** (SQL Editor, por esta ordem; **não** correr nada de `sql/demo/`)
+- `01_esquema.sql`, `02_funcoes.sql`, `03_permissoes.sql`, `05_dados_teixeira.sql`.
+- Confirmar: `select conname from pg_constraint where conname = 'sem_sobreposicao';` tem de devolver uma linha.
+
+**3. Contas da equipa** (Authentication)
+- Desligar "Allow new users to sign up".
+- Criar os utilizadores do Miguel e do Tomás (Add user, com palavra-passe provisória; depois mudam na app em Mais).
+- Pôr os mesmos emails em `equipa.email` (SQL: `update equipa set email = '...' where nome like 'Miguel%';`). Na primeira entrada a conta fica ligada.
+- URL Configuration → Site URL e Redirect URLs: `https://bernardonfmendes.github.io/barbeariateixeira/gestao/`.
+- (Opcional) SMTP próprio para os emails de "esqueci-me da palavra-passe": smtp.gmail.com, porta 465, o Gmail da barbearia e a palavra-passe de aplicação.
+
+**4. Função dos emails**
+- Copiar `js/emails.js` e `js/datas.js` para `funcao/agenda-emails/` e publicar a função `agenda-emails` com `index.ts`, **sem verificação de JWT** (a função confere a sua própria chave).
+- Segredos da função: `AGENDA_CHAVE` (uma frase longa aleatória), `GMAIL_USER` (o Gmail da barbearia), `GMAIL_APP_PASSWORD`.
+- A Supabase bloqueia as portas 25 e 587; o Gmail vai pela 465, que passa. Se o Gmail recusar, há alternativa pronta: `RESEND_API_KEY` + `EMAIL_REMETENTE` (precisa de domínio próprio).
+
+**5. Relógio**
+- Na Vault: `select vault.create_secret('https://<ref>.supabase.co/functions/v1/agenda-emails', 'agenda_url_emails');` e `select vault.create_secret('<a mesma AGENDA_CHAVE>', 'agenda_chave');`
+- Correr `04_supabase.sql` (tempo real, relógio de minuto a minuto, limpeza noturna).
+
+**6. Ligar o site e a app**: preencher `js/config.js` (URL do projeto e chave publicável). Sem isto, continua em demonstração.
+
+**7. Rever com o Miguel na app** (Mais): horários reais e pausas de almoço, tempos e preços, antecedência e limite para cancelar, email de aviso de cada marcação online, link da Google para pedir opiniões (e ligar a opção).
+
+**8. Testar a sério**: marcar no site com o email do Bernardo (chega a confirmação?), ver a marcação aparecer sozinha na app noutro telemóvel, mudar e cancelar pelo link, cobrar, ver a caixa e os relatórios.
+
+**9. Trocar a Buk**
+- Escolher o dia. Passar as marcações futuras da Buk para a app (Nova marcação, origem "Outro", sem enviar email).
+- Na Buk: fechar a agenda a partir desse dia (para não haver marcações nos dois sítios).
+- Trocar o link de marcações na bio do Instagram, no destaque "Marcações" e no Perfil da Empresa na Google para `https://bernardonfmendes.github.io/barbeariateixeira/#marcar`.
+
+**10. Publicar** (só com autorização do Bernardo): `python3 ferramentas/otimizar.py barbeariateixeira`, rever, juntar o ramo `agenda-propria` ao `main`.
+
+## Depois (ideias, por ordem de valor)
+
+1. Domínio próprio (`barbeariateixeira.pt`, ~10–15 €/ano): site com nome a sério e emails de `marcacoes@…`.
+2. Lista de espera: quando alguém cancela, avisar quem queria aquela hora.
+3. Sinal por MB Way no Brasão Teixeira (60 min, 50 €), para não haver faltas.
+4. Avisos no telemóvel da equipa (notificações da app) em vez de email.
+5. Lembrete por SMS ou WhatsApp (custa por mensagem).

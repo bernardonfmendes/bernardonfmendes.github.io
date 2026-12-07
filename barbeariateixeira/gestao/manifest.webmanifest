@@ -1,0 +1,17 @@
+{
+  "name": "Agenda · Barbearia Teixeira",
+  "short_name": "Agenda",
+  "description": "Marcações, clientes, caixa e relatórios da Barbearia Teixeira.",
+  "lang": "pt-PT",
+  "start_url": "./#agenda",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0A2131",
+  "theme_color": "#0A2131",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-mascara.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
