@@ -160,6 +160,6 @@ export function Barra({ titulo, children }) {
 }
 export function Demo() {
   if (!MODO_DEMO) return null;
-  return html`<div class="demo"><span>Demonstração: dados inventados, só neste browser. Os emails não saem.</span>
+  return html`<div class="demo"><span>Demonstração com dados inventados</span>
     <button onClick=${async () => { await reporDemo(); location.reload(); }}>Recomeçar</button></div>`;
 }

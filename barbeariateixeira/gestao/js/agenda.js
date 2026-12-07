@@ -13,59 +13,71 @@ const guardarS = (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* na
 const segundaDe = (iso) => somaDias(iso, -((dowISO(iso) + 6) % 7));
 
 const CSS = `
-.sem{display:flex;align-items:center;gap:2px;padding:8px 6px;background:#fff;border-bottom:1px solid var(--l)}
-.sem-d{flex:1;display:grid;justify-items:center;gap:1px;padding:6px 0 5px;border:0;border-radius:10px;background:transparent;position:relative}
-.sem-d small{font-size:12px;color:var(--m);font-weight:600}
-.sem-d b{font:800 24px/1 var(--disp)}
-.sem-d i{font-style:normal;font-size:11px;color:var(--m);min-height:14px}
+.sem{display:flex;align-items:center;padding:4px 2px;background:#fff;border-bottom:1px solid var(--l)}
+.sem .ib{width:34px;height:44px;flex:none}
+.sem-d{flex:1;display:grid;justify-items:center;gap:3px;padding:6px 0 7px;border:0;border-radius:10px;background:transparent}
+.sem-d small{font-size:11px;color:var(--m);font-weight:600;line-height:1}
+.sem-d b{font:800 21px/1 var(--disp)}
+.sem-d .carga{width:56%;height:3px;border-radius:2px;background:var(--l2);overflow:hidden}
+.sem-d .carga i{display:block;height:100%;background:#8FA3B3}
+.sem-d.hoje small{color:var(--n);font-weight:800}
+.sem-d.hoje b{box-shadow:inset 0 -3px 0 var(--y)}
 .sem-d[aria-pressed=true]{background:var(--n);color:var(--y)}
-.sem-d[aria-pressed=true] small,.sem-d[aria-pressed=true] i{color:#B9C9D6}
-.sem-d.hoje b{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:4px}
-.sem-d.fechado{opacity:.45}
-.res{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px;font-size:14px;color:var(--m)}
+.sem-d[aria-pressed=true] small{color:#B9C9D6}
+.sem-d[aria-pressed=true] b{box-shadow:none}
+.sem-d[aria-pressed=true] .carga{background:rgba(255,255,255,.18)}
+.sem-d[aria-pressed=true] .carga i{background:var(--y)}
+.sem-d.fechado{opacity:.4}
+.res{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;font-size:14px;color:var(--m);border-bottom:1px solid var(--l)}
 .res b{color:var(--n)}
-.res .chips{margin-left:auto}
+.res .seg{flex:none;padding:2px}
+.res .seg button{min-height:32px;padding:0 10px;font-size:14px}
+.res .soma{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px 8px;text-align:right;line-height:1.25}
+.hoje-btn{min-height:34px;padding:0 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:600;font-size:14px;margin-right:2px}
 .ag{display:flex;flex-direction:column;overflow:hidden}
-.ag-rolo{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.gr{position:relative;display:grid;margin:0 0 90px}
-.gr-cab{position:sticky;top:0;z-index:5;display:grid;background:var(--bg);border-bottom:1px solid var(--l)}
-.gr-cab div{display:flex;align-items:center;gap:8px;padding:8px 8px;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden}
-.gr-cab span.n{font-size:12px;color:var(--m);font-weight:600;margin-left:auto}
+.ag-rolo{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fff}
+.gr{position:relative;display:grid;padding-right:6px;margin:0 0 110px}
+.gr-cab{position:sticky;top:0;z-index:5;display:grid;background:#fff;border-bottom:1px solid var(--l);box-shadow:0 2px 6px rgba(10,33,49,.06)}
+.gr-cab div{display:flex;align-items:center;gap:7px;padding:9px 8px;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden}
+.gr-cab .bola{width:10px;height:10px;border-radius:50%;flex:none}
+.gr-horas,.gr-col{margin-top:12px}
 .gr-horas{position:relative}
-.gr-horas span{position:absolute;right:6px;transform:translateY(-50%);font-size:12px;color:var(--m);font-variant-numeric:tabular-nums}
-.gr-col{position:relative;border-left:1px solid var(--l);cursor:copy}
-.gr-fora{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,#E7ECF0 0 6px,#EEF2F5 6px 12px)}
+.gr-horas span{position:absolute;right:7px;transform:translateY(-50%);font-size:12px;font-weight:600;color:var(--m);font-variant-numeric:tabular-nums}
+.gr-col{position:relative;border-left:1px solid #E3E8EC;cursor:copy}
+.gr-fora{position:absolute;left:0;right:0;background:#F2F4F6}
 .gr-trab{position:absolute;left:0;right:0;background:#fff}
 .gr-linhas{position:absolute;inset:0;pointer-events:none}
-.gr-b{position:absolute;left:3px;right:3px;border-radius:6px;padding:4px 8px;overflow:hidden;font-size:13px;line-height:1.25;cursor:pointer;
-  background:repeating-linear-gradient(135deg,#DCE3E8 0 7px,#E9EEF1 7px 14px);color:#3C5466;border:1px dashed #9FB0BD;text-align:left}
+.gr-b{position:absolute;left:4px;right:4px;border-radius:7px;padding:5px 8px;overflow:hidden;font-size:13px;line-height:1.25;cursor:pointer;
+  background:repeating-linear-gradient(135deg,#E1E7EC 0 6px,#EDF1F4 6px 12px);color:#3C5466;border:0;text-align:left}
 .gr-b b{font-weight:600}
-.gr-m{position:absolute;left:3px;right:3px;z-index:2;display:block;padding:4px 7px 4px 9px;border:0;border-radius:6px;background:#fff;text-align:left;overflow:hidden;
-  box-shadow:0 1px 2px rgba(10,33,49,.18),inset 4px 0 0 var(--c);font-size:13px;line-height:1.25;cursor:pointer}
-.gr-m:hover{box-shadow:0 3px 10px rgba(10,33,49,.25),inset 4px 0 0 var(--c)}
-.gr-m .t{display:flex;gap:6px;align-items:center;color:var(--m);font-size:12px;font-variant-numeric:tabular-nums}
-.gr-m .t svg{width:13px;height:13px}
+.gr-m{position:absolute;left:4px;right:4px;z-index:2;display:block;padding:5px 8px 4px 11px;border:1px solid #DCE3E8;border-radius:7px;background:#fff;text-align:left;overflow:hidden;
+  box-shadow:inset 4px 0 0 var(--c);font-size:13px;line-height:1.25;cursor:pointer}
+.gr-m:hover{border-color:#9FB0BD}
+.gr-m .t{display:flex;gap:5px;align-items:center;color:var(--m);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gr-m .t svg{width:13px;height:13px;flex:none}
 .gr-m .c{display:block;font-weight:600;font-size:14px;color:var(--n);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gr-m .s{display:block;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gr-m.curta{display:flex;gap:6px;align-items:center;white-space:nowrap}
-.gr-m.curta .c{display:inline;font-size:13px}
-.gr-m.concluida{background:#F1F8F3}
-.gr-m.faltou{background:#FCEFEE}
+.gr-m.curta{display:flex;gap:6px;align-items:center;white-space:nowrap;padding-top:0;padding-bottom:0}
+.gr-m.curta .t{flex:none}
+.gr-m.curta .c{display:inline;font-size:13px;min-width:0}
+.gr-m.concluida{background:#F3F9F5}
+.gr-m.faltou{background:#FDF1F0}
 .gr-m.faltou .c{text-decoration:line-through;color:#8C1D18}
-.gr-m.cancelada{background:transparent;box-shadow:inset 0 0 0 1px #C9D3DB;opacity:.75;z-index:1}
+.gr-m.cancelada{background:transparent;border-style:dashed;opacity:.75;z-index:1}
 .gr-m.cancelada .c{text-decoration:line-through}
-.gr-m.cobrar{box-shadow:0 0 0 2px var(--y),inset 4px 0 0 var(--c)}
-.gr-m.passada:not(.cobrar){opacity:.72}
-.gr-agora{position:absolute;left:-6px;right:0;height:2px;background:#E8590C;z-index:3;pointer-events:none}
+.gr-m.cobrar{border:2px solid var(--y)}
+.gr-m.passada:not(.cobrar){opacity:.62}
+.gr-agora{position:absolute;left:-5px;right:0;height:2px;background:#E8590C;z-index:3;pointer-events:none}
 .gr-agora::before{content:"";position:absolute;left:0;top:-4px;width:10px;height:10px;border-radius:50%;background:#E8590C}
 .gr-fechado{position:absolute;left:50%;top:40px;transform:translateX(-50%);z-index:4;padding:8px 14px;border-radius:999px;background:#fff;color:var(--m);font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.08);white-space:nowrap}
-.li{display:grid;gap:8px;padding:4px 12px 90px}
+.li{display:grid;gap:8px;padding:12px 12px 110px;background:var(--bg);min-height:100%}
 .li-m{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;padding:12px;border:1px solid var(--l);border-radius:10px;background:#fff;text-align:left;box-shadow:inset 4px 0 0 var(--c)}
 .li-m .h{font:800 22px/1 var(--disp);font-variant-numeric:tabular-nums}
 .li-m .h small{display:block;font:600 12px/1.3 var(--body);color:var(--m)}
 .li-m .c{font-weight:600}
 .li-m .s{font-size:14px;color:var(--m)}
 .li-m .e{grid-column:3;grid-row:1/span 2;display:grid;justify-items:end;gap:4px}
+@media (max-width:899px){.ag ~ .fab{width:54px;height:54px;border-radius:16px;right:14px}}
 `;
 let cssPosto = false;
 function porCss() { if (!cssPosto) { cssPosto = true; const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); } }
@@ -160,14 +172,17 @@ export function Agenda({ titulo }) {
     </button>`;
   };
 
+  const contagem = (d) => (porDia[d] || []).filter((x) => x.estado !== 'cancelada' && visiveis.some((e) => e.id === x.equipa_id)).length;
+  const maxSemana = Math.max(1, ...[0, 1, 2, 3, 4, 5, 6].map((i) => contagem(somaDias(seg, i))));
   const tira = html`<div class="sem" role="group" aria-label="Dias da semana">
     <button class="ib" onClick=${() => setDia(somaDias(dia, -7))} aria-label="Semana anterior"><${Icone} n="esq" /></button>
     ${[0, 1, 2, 3, 4, 5, 6].map((i) => {
       const d = somaDias(seg, i);
-      const n = (porDia[d] || []).filter((x) => x.estado !== 'cancelada' && visiveis.some((e) => e.id === x.equipa_id)).length;
+      const n = contagem(d);
       const fechado = !(dados?.horarios || []).some((h) => h.dia_semana === dowISO(d));
       return html`<button class=${`sem-d${d === hoje ? ' hoje' : ''}${fechado ? ' fechado' : ''}`} aria-pressed=${d === dia} onClick=${() => setDia(d)}
-        aria-label=${`${tituloDia(d)}, ${n} marcações`}><small>${SEMANA[dowISO(d)]}</small><b>${+d.slice(8)}</b><i>${dados ? (n || '') : ''}</i></button>`;
+        aria-label=${`${tituloDia(d)}, ${n} marcações`}><small>${d === hoje ? 'hoje' : SEMANA[dowISO(d)]}</small><b>${+d.slice(8)}</b>
+        <span class="carga" aria-hidden="true"><i style=${`width:${dados ? Math.round((n / maxSemana) * 100) : 0}%`}></i></span></button>`;
     })}
     <button class="ib" onClick=${() => setDia(somaDias(dia, 7))} aria-label="Semana seguinte"><${Icone} n="dir" /></button>
   </div>`;
@@ -203,8 +218,7 @@ export function Agenda({ titulo }) {
     corpo = html`<div class="gr" style=${`grid-template-columns:${colunas};min-width:${48 + visiveis.length * 110}px`}>
       <div class="gr-cab" style=${`grid-column:1/-1;grid-template-columns:${colunas}`}>
         <div></div>
-        ${visiveis.map((e) => html`<div><span class="bola" style=${`width:10px;height:10px;border-radius:50%;background:${e.cor};flex:none`}></span>${e.nome.split(' ')[0]}
-          <span class="n">${(porDia[dia] || []).filter((x) => x.equipa_id === e.id && x.estado !== 'cancelada').length}</span></div>`)}
+        ${visiveis.map((e) => html`<div><span class="bola" style=${`background:${e.cor}`}></span>${e.nome.split(' ')[0]}</div>`)}
       </div>
       <div class="gr-horas" style=${`height:${altura}px`}>
         ${Array.from({ length: (fim - ini) / 60 + 1 }, (_, i) => html`<span style=${`top:${i * 60 * PPM}px`}>${(ini / 60 + i)}h</span>`)}
@@ -214,7 +228,7 @@ export function Agenda({ titulo }) {
         return html`<div class="gr-col" style=${`height:${altura}px`} onClick=${(ev) => clicarColuna(ev, e)} aria-label=${`Coluna de ${e.nome}`}>
           <div class="gr-fora" style=${`top:0;height:${altura}px`}></div>
           ${tr.map((t) => html`<div class="gr-trab" style=${`top:${(minDe(t.inicio) - ini) * PPM}px;height:${(minDe(t.fim) - minDe(t.inicio)) * PPM}px`}></div>`)}
-          <div class="gr-linhas" style=${`background:repeating-linear-gradient(to bottom,#C9D3DB 0 1px,transparent 1px ${60 * PPM}px),repeating-linear-gradient(to bottom,#EEF1F4 0 1px,transparent 1px ${15 * PPM}px)`}></div>
+          <div class="gr-linhas" style=${`background:repeating-linear-gradient(to bottom,#D3DBE1 0 1px,transparent 1px ${60 * PPM}px),repeating-linear-gradient(to bottom,#F0F3F5 0 1px,transparent 1px ${30 * PPM}px)`}></div>
           ${tr.length === 0 ? html`<span class="gr-fechado">Não trabalha</span>` : null}
           ${bloqDia.filter((b) => !b.equipa_id || b.equipa_id === e.id).map((b) => {
             const a = Math.max(ini, diaISO(b.inicio) < dia ? 0 : minutosDoDia(b.inicio));
@@ -232,7 +246,7 @@ export function Agenda({ titulo }) {
 
   return html`
     <${Barra} titulo=${tituloDia(dia)}>
-      ${dia !== hoje ? html`<button class="ib" onClick=${() => setDia(hoje)} aria-label="Voltar a hoje"><${Icone} n="calendario_hoje" /></button>` : null}
+      ${dia !== hoje ? html`<button class="hoje-btn" onClick=${() => setDia(hoje)}>Hoje</button>` : null}
       <span style="position:relative;display:inline-grid">
         <button class="ib" aria-label="Escolher data" onClick=${() => { try { dataInput.current.showPicker(); } catch { dataInput.current.focus(); } }}><${Icone} n="agenda" /></button>
         <input ref=${dataInput} type="date" value=${dia} onChange=${(e) => e.currentTarget.value && setDia(e.currentTarget.value)}
@@ -245,13 +259,12 @@ export function Agenda({ titulo }) {
       <${Demo} />
       ${tira}
       <div class="res">
-        <span><b>${ativas.length}</b> marcações</span>
-        <span><b>${euros(previsto)}</b> previstos</span>
-        ${porCobrar.length ? html`<span class="selo warn">${porCobrar.length} por cobrar</span>` : null}
-        ${(porDia[dia] || []).some((x) => x.estado === 'cancelada') ? html`<button class="chip" style="min-height:30px;font-size:13px" aria-pressed=${canceladas}
-          onClick=${() => setCanceladas(!canceladas)}>Canceladas: ${(porDia[dia] || []).filter((x) => x.estado === 'cancelada').length}</button>` : null}
-        ${membros.length > 1 ? html`<span class="chips" style="margin-left:auto"><${Seg} rotulo="Barbeiro" valor=${filtro} aoMudar=${mudarFiltro}
-           opcoes=${[['todos', 'Todos'], ...membros.map((e) => [e.id, e.nome.split(' ')[0]])]} /></span>` : null}
+        ${membros.length > 1 ? html`<${Seg} rotulo="Barbeiro" valor=${filtro} aoMudar=${mudarFiltro}
+           opcoes=${[['todos', 'Todos'], ...membros.map((e) => [e.id, e.nome.split(' ')[0]])]} />` : null}
+        <span class="soma"><span><b>${ativas.length}</b> marc. · <b>${euros(previsto)}</b></span>
+          ${porCobrar.length ? html`<span class="selo warn">${porCobrar.length} por cobrar</span>` : null}
+          ${(porDia[dia] || []).some((x) => x.estado === 'cancelada') ? html`<button class="chip" style="min-height:26px;padding:0 9px;font-size:12px" aria-pressed=${canceladas}
+            onClick=${() => setCanceladas(!canceladas)}>${((n) => `${n} ${n === 1 ? 'cancelada' : 'canceladas'}`)((porDia[dia] || []).filter((x) => x.estado === 'cancelada').length)}</button>` : null}</span>
       </div>
       <div class="ag-rolo">${corpo}</div>
     </div>
