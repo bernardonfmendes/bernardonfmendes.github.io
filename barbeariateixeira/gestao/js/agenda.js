@@ -48,12 +48,13 @@ const CSS = `
 .gr-linhas{position:absolute;inset:0;pointer-events:none}
 .gr-linhas i{position:absolute;left:0;right:0;height:1px;background:#D3DBE1}
 .gr-linhas i.meia{background:#EDF1F4}
-.gr-livre{position:absolute;left:4px;right:4px;z-index:1;display:flex;align-items:flex-start;padding:0 6px;border:0;border-radius:6px;text-align:left;cursor:pointer;
+.gr-livre{position:absolute;left:4px;right:4px;z-index:1;display:flex;align-items:center;padding:0 6px;border:0;border-radius:6px;text-align:left;cursor:pointer;
   background:repeating-linear-gradient(135deg,#B9C4CD 0 2px,#E7EBEF 2px 9px);box-shadow:inset 0 0 0 1px #CDD6DD;transition:box-shadow .12s,transform .12s}
-.gr-livre span{margin-top:4px;padding:2px 6px;border-radius:4px;background:rgba(248,250,251,.94);font:600 12px/1.1 var(--body);color:#4D6375;font-variant-numeric:tabular-nums}
+.gr-livre span{padding:2px 6px;border-radius:4px;background:rgba(248,250,251,.94);font:600 12px/1.1 var(--body);color:#4D6375;font-variant-numeric:tabular-nums}
 .gr-livre:hover{box-shadow:inset 0 0 0 2px var(--n)}
 .gr-livre:active{transform:scale(.98)}
 .gr-livre.passado{opacity:.4}
+.gr-sobra{position:absolute;left:4px;right:4px;border-radius:4px;background:#EEF1F4;pointer-events:none}
 .gr-b{position:absolute;left:4px;right:4px;z-index:2;border-radius:7px;padding:5px 8px;overflow:hidden;font-size:13px;line-height:1.25;cursor:pointer;
   background:#D5E1EB;color:#24445C;border:1.5px dashed #7F96AA;text-align:left}
 .gr-b b{font-weight:600}
@@ -152,8 +153,10 @@ export function Agenda({ titulo }) {
     else if (c) c.scrollTop = 0;
   }, [dados, dia, vista]);
 
-  // espaços livres de cada barbeiro, cortados em botões de passo_min (alinhados ao relógio)
-  const passo = eu.passo_min || 15;
+  // espaços livres de cada barbeiro, em botões todos do mesmo tamanho (o intervalo entre vagas,
+  // nunca menos de 15 min), a começar logo a seguir a cada marcação para não ficar tempo morto.
+  // O resto que não chega a um botão (ex.: 10 min antes da marcação seguinte) fica liso, sem botão.
+  const passo = Math.max(15, eu.passo_min || 15);
   const livres = (membro, tr) => {
     const ocup = [
       ...doDia.filter((x) => x.equipa_id === membro.id && x.estado !== 'cancelada')
@@ -162,18 +165,19 @@ export function Agenda({ titulo }) {
         .map((b) => [diaISO(b.inicio) < dia ? 0 : minutosDoDia(b.inicio), diaISO(b.fim) > dia ? 24 * 60 : (minutosDoDia(b.fim) || 24 * 60)]),
     ].sort((p, q) => p[0] - q[0]);
     const slots = [];
+    const sobras = [];
     for (const t of tr) {
       let k = minDe(t.inicio);
       const fimT = minDe(t.fim);
       while (k < fimT) {
         const o = ocup.find(([a0, a1]) => a0 <= k && a1 > k);
         if (o) { k = o[1]; continue; }
-        const prox = Math.min(fimT, (Math.floor(k / passo) + 1) * passo, ...ocup.filter(([a0]) => a0 > k).map(([a0]) => a0));
-        slots.push([k, prox]);
-        k = prox;
+        const lim = Math.min(fimT, ...ocup.filter(([a0]) => a0 > k).map(([a0]) => a0));
+        for (; k + passo <= lim; k += passo) slots.push([k, k + passo]);
+        if (k < lim) { sobras.push([k, lim]); k = lim; }
       }
     }
-    return slots;
+    return { slots, sobras };
   };
   const foraDoHorario = (tr) => {
     const ts = [...tr].map((t) => [minDe(t.inicio), minDe(t.fim)]).sort((p, q) => p[0] - q[0]);
@@ -258,16 +262,18 @@ export function Agenda({ titulo }) {
       </div>
       ${visiveis.map((e) => {
         const tr = turnos.filter((t) => t.equipa_id === e.id);
+        const lv = livres(e, tr);
         return html`<div class="gr-col" style=${`height:${altura}px`}>
           ${foraDoHorario(tr).map(([a0, a1]) => html`
             <div class="gr-fora" style=${`top:${(a0 - ini) * PPM}px;height:${(a1 - a0) * PPM}px`}>${(a1 - a0) >= 30 ? 'Fora do horário' : ''}</div>`)}
           <div class="gr-linhas">${Array.from({ length: 49 }, (_, i) => i * 30).filter((m) => m > ini && m < fim).map((m) => html`
             <i class=${m % 60 ? 'meia' : ''} style=${`top:${(m - ini) * PPM}px`}></i>`)}</div>
-          ${livres(e, tr).map(([a0, a1]) => html`<button type="button" class=${`gr-livre${dia < hoje || (dia === hoje && a1 <= agoraMin) ? ' passado' : ''}`}
-              style=${`top:${(a0 - ini) * PPM + 1}px;height:${Math.max(6, (a1 - a0) * PPM - 2)}px`}
+          ${lv.sobras.map(([a0, a1]) => html`<div class="gr-sobra" aria-hidden="true" style=${`top:${(a0 - ini) * PPM + 1}px;height:${Math.max(2, (a1 - a0) * PPM - 2)}px`}></div>`)}
+          ${lv.slots.map(([a0, a1]) => html`<button type="button" class=${`gr-livre${dia < hoje || (dia === hoje && a1 <= agoraMin) ? ' passado' : ''}`}
+              style=${`top:${(a0 - ini) * PPM + 1}px;height:${passo * PPM - 2}px`}
               aria-label=${`Livre às ${fmtH(a0)} com ${e.nome.split(' ')[0]}: marcar ou bloquear`}
               onClick=${() => abrir(AcoesRapidas, { dia, minutos: a0, equipa_id: e.id })}>
-            ${(a1 - a0) * PPM >= 20 ? html`<span>${Math.floor(a0 / 60)}h${String(a0 % 60).padStart(2, '0')}</span>` : null}</button>`)}
+            <span>${Math.floor(a0 / 60)}h${String(a0 % 60).padStart(2, '0')}</span></button>`)}
           ${tr.length === 0 ? html`<span class="gr-fechado">Não trabalha</span>` : null}
           ${bloqDia.filter((b) => !b.equipa_id || b.equipa_id === e.id).map((b) => {
             const a = Math.max(ini, diaISO(b.inicio) < dia ? 0 : minutosDoDia(b.inicio));
