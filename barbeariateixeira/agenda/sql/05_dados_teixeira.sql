@@ -10,6 +10,10 @@ update definicoes set
   telefone = '924 424 847',
   morada = 'Rua Ernesto Veiga de Oliveira, 10C, 2780-052 Oeiras',
   email_contacto = 'barbeariateixeira.oeiras@gmail.com',
+  -- o Miguel quer um email por cada marcação online (7 dez). Vai para o próprio Gmail com "+marcacoes":
+  -- o Gmail esconde da caixa de entrada o que a conta manda a si própria, por isso é preciso um filtro
+  -- (Para: ...+marcacoes@gmail.com → Nunca enviar para spam + etiqueta "Marcações online"). Ver README.
+  avisar_equipa_email = 'barbeariateixeira.oeiras+marcacoes@gmail.com',
   site_url = 'https://bernardonfmendes.github.io/barbeariateixeira/',
   fuso = 'Europe/Lisbon',
   passo_min = 15,

@@ -5,7 +5,7 @@ set search_path = public, extensions;
 -- Contas de demonstração (entrar como Miguel ou como Tomás)
 update equipa set user_id = 'd0000000-0000-4000-a000-000000000001', email = 'miguel@demo.pt' where id = '00000000-0000-4000-a000-000000000001';
 update equipa set user_id = 'd0000000-0000-4000-a000-000000000002', email = 'tomas@demo.pt'  where id = '00000000-0000-4000-a000-000000000002';
-update definicoes set avisar_equipa_email = 'barbeariateixeira.oeiras@gmail.com',
+update definicoes set avisar_equipa_email = 'barbeariateixeira.oeiras+marcacoes@gmail.com',
                       avaliacao_ativa = true,
                       avaliacao_link = 'https://www.google.com/maps/search/?api=1&query=Barbearia%20Teixeira%20Oeiras'
  where id = 1;

@@ -89,7 +89,8 @@ begin
   perform pg_temp.ok(r ->> 'equipa' = 'Miguel Teixeira', 'marcada com o Miguel');
   perform pg_temp.ok(length(r ->> 'token') = 64, 'link secreto com 64 caracteres');
   perform pg_temp.ok((select count(*) from emails where tipo = 'confirmacao' and para = 'ana@exemplo.pt') = 1, 'confirmação na fila');
-  perform pg_temp.ok((select count(*) from emails where tipo = 'aviso_equipa') = 0, 'sem email de aviso, não há aviso');
+  perform pg_temp.ok((select count(*) from emails where tipo = 'aviso_equipa' and para = 'barbeariateixeira.oeiras+marcacoes@gmail.com'
+                       and dados ->> 'acao' = 'nova' and dados ->> 'nome' = 'Ana Teste') = 1, 'aviso da marcação online no email da barbearia');
   perform pg_temp.ok((select aceita_regresso from clientes where telemovel = '+351912000001'), 'pediu lembrete de regresso');
 
   -- a mesma hora com o Miguel já não dá

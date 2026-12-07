@@ -61,9 +61,11 @@ Demonstração local: `demo/montar.sh` (copia a PGlite para `vendor/pglite/`, qu
 
 **6. Ligar o site e a app**: preencher `js/config.js` (URL do projeto e chave publicável). Sem isto, continua em demonstração.
 
-**7. Rever com o Miguel na app** (Mais). Já vêm do Miguel (7 dez) e estão no `05_dados_teixeira.sql`: pausa das 13h30 às 15h (terça a sexta), marcar online até 30 min antes, mudar ou cancelar até 1 h antes. Falta confirmar: a pausa à segunda e o sábado (Google 10h–13h, Cylex 10h–16h), tempos e preços, email de aviso de cada marcação online, link da Google para pedir opiniões (e ligar a opção).
+**7. Rever com o Miguel na app** (Mais). Já vêm do Miguel (7 dez) e estão no `05_dados_teixeira.sql`: pausa das 13h30 às 15h (terça a sexta), marcar online até 30 min antes, mudar ou cancelar até 1 h antes, e um email para a barbearia por cada marcação online (vai para `barbeariateixeira.oeiras+marcacoes@gmail.com`). Falta confirmar: a pausa à segunda e o sábado (Google 10h–13h, Cylex 10h–16h), tempos e preços, link da Google para pedir opiniões (e ligar a opção).
 
-**8. Testar a sério**: marcar no site com o email do Bernardo (chega a confirmação?), ver a marcação aparecer sozinha na app noutro telemóvel, mudar e cancelar pelo link, cobrar, ver a caixa e os relatórios.
+**7b. Filtro no Gmail da barbearia (2 min)**: o Gmail não põe na caixa de entrada os emails que a conta manda a si própria; ficam só em «Enviados», sem notificação no telemóvel. Em Definições → Filtros → Criar filtro: «Para» `barbeariateixeira.oeiras+marcacoes@gmail.com` → «Nunca enviar para spam», «Marcar sempre como importante» e etiqueta «Marcações online». Se mesmo assim não aparecer na caixa de entrada, pôr em Mais → Regras o email pessoal do Miguel.
+
+**8. Testar a sério**: marcar no site com o email do Bernardo (chega a confirmação? chega o aviso à barbearia, na caixa de entrada e com notificação no telemóvel do Miguel?), ver a marcação aparecer sozinha na app noutro telemóvel, mudar e cancelar pelo link, cobrar, ver a caixa e os relatórios.
 
 **9. Trocar a Buk**
 - Escolher o dia. Passar as marcações futuras da Buk para a app (Nova marcação, origem "Outro", sem enviar email).
