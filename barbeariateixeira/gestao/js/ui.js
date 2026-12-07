@@ -163,3 +163,6 @@ export function Demo() {
   return html`<div class="demo"><span>Demonstração com dados inventados</span>
     <button onClick=${async () => { await reporDemo(); location.reload(); }}>Recomeçar</button></div>`;
 }
+
+// O que cada um é, para mostrar: o dono, quem corta, e quem não corta (receção, gerente…).
+export const papelDe = (e) => (e?.papel === 'dono' ? 'Dono' : e?.faz_cortes === false ? 'Colaborador' : 'Barbeiro');

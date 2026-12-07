@@ -1,10 +1,53 @@
 #!/usr/bin/env bash
-# Junta 01, 02, 03 e 05 num só ficheiro para colar no SQL Editor da Supabase (uma vez, num projeto vazio).
-# Corre tudo numa só transação: se alguma coisa falhar, nada fica instalado e pode-se repetir.
-# Uso: agenda/sql/juntar.sh > instalar.sql
+# Junta os SQL num só ficheiro para colar no SQL Editor da Supabase. Corre numa só transação:
+# se alguma coisa falhar, nada fica a meio e pode-se repetir.
+#   agenda/sql/juntar.sh > instalar.sql                 projeto vazio: 01 + 02 + 03 + 05
+#   agenda/sql/juntar.sh --atualizar > atualizar.sql    já instalado: 01 + 02 + 03 (mantém os dados)
 set -euo pipefail
 cd "$(dirname "$0")"
-cat <<'EOF'
+
+juntar() {
+  for f in "$@"; do
+    printf '\n-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> %s\n' "$f"
+    cat "$f"
+    printf '\n'
+  done
+}
+
+if [ "${1:-}" = "--atualizar" ]; then
+  cat <<'FIM'
+-- =====================================================================
+-- Agenda da Barbearia Teixeira · atualização (01 + 02 + 03), para um projeto já instalado
+-- Colar TUDO no SQL Editor e carregar em Run. Mantém clientes, marcações e definições.
+-- Corre numa só transação: se der erro, fica tudo como estava. Pode correr-se mais do que uma vez.
+-- =====================================================================
+begin;
+
+do $$ begin
+  if to_regclass('public.marcacoes') is null then
+    raise exception 'A agenda ainda não está instalada neste projeto: usa o instalar.sql.';
+  end if;
+end $$;
+
+FIM
+  juntar 01_esquema.sql 02_funcoes.sql 03_permissoes.sql
+  cat <<'FIM'
+
+commit;
+
+-- Resumo (é isto que aparece no fim)
+select
+  (select count(*) from equipa where papel = 'dono')                       as donos,
+  (select count(*) from equipa where permissoes ? 'agenda_todos')          as pessoas_com_permissoes,
+  (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and (p.proname like 'publico\_%' or p.proname like 'gestao\_%')) as funcoes,
+  (select count(*) from pg_tables where schemaname = 'public' and not rowsecurity) as tabelas_abertas,
+  'Atualizado' as estado;
+FIM
+  exit 0
+fi
+
+cat <<'FIM'
 -- =====================================================================
 -- Agenda da Barbearia Teixeira · instalação completa (01 + 02 + 03 + 05)
 -- Colar TUDO no SQL Editor da Supabase (projeto vazio) e carregar em Run.
@@ -16,17 +59,13 @@ begin;
 
 do $$ begin
   if to_regclass('public.marcacoes') is not null then
-    raise exception 'A agenda já está instalada neste projeto. Não é preciso correr outra vez.';
+    raise exception 'A agenda já está instalada neste projeto. Para a pôr em dia, usa o atualizar.sql.';
   end if;
 end $$;
 
-EOF
-for f in 01_esquema.sql 02_funcoes.sql 03_permissoes.sql 05_dados_teixeira.sql; do
-  printf '\n-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> %s\n' "$f"
-  cat "$f"
-  printf '\n'
-done
-cat <<'EOF'
+FIM
+juntar 01_esquema.sql 02_funcoes.sql 03_permissoes.sql 05_dados_teixeira.sql
+cat <<'FIM'
 
 -- Na Supabase a regra "o mesmo barbeiro nunca tem duas marcações sobrepostas" tem de existir.
 do $$ begin
@@ -47,4 +86,4 @@ select
   (select count(*) from pg_tables where schemaname = 'public' and not rowsecurity) as tabelas_abertas,
   (select antecedencia_min || ' min / ' || cancelar_ate_horas || ' h' from definicoes) as antecedencia_e_cancelar,
   'Instalado' as estado;
-EOF
+FIM

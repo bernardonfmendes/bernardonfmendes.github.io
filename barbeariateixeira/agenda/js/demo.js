@@ -4,13 +4,11 @@
 import { PGlite } from '../vendor/pglite/index.js';
 import { AgendaErro } from './api.js';
 
-const VERSAO = '2026-12-07.3';
+const VERSAO = '2026-12-07.4';
 const FICHEIROS = ['sql/demo/00_auth.sql', 'sql/01_esquema.sql', 'sql/02_funcoes.sql', 'sql/03_permissoes.sql',
                    'sql/05_dados_teixeira.sql', 'sql/demo/dados_exemplo.sql'];
-const CONTAS = {
-  miguel: { sub: 'd0000000-0000-4000-a000-000000000001', email: 'miguel@demo.pt' },
-  tomas:  { sub: 'd0000000-0000-4000-a000-000000000002', email: 'tomas@demo.pt' },
-};
+// Entra-se escolhendo a pessoa da equipa (qualquer uma com email e acesso). Nomes antigos ainda servem.
+const ANTIGAS = { miguel: '00000000-0000-4000-a000-000000000001', tomas: '00000000-0000-4000-a000-000000000002' };
 const BASE = new URL('../', import.meta.url);
 const CHAVE_CONTA = 'agenda-demo-conta';
 const ler = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -61,10 +59,16 @@ export async function criarDemo(progresso = () => {}) {
   } catch { precisa = true; }
   if (precisa) await carregar();
 
-  let conta = ler(CHAVE_CONTA);
+  let conta = ANTIGAS[ler(CHAVE_CONTA)] || ler(CHAVE_CONTA);
+  let claims = null;
   const aplicarConta = async () => {
-    const c = CONTAS[conta];
-    await db.query(`select set_config('request.jwt.claims', $1, false)`, [c ? JSON.stringify(c) : '']);
+    claims = null;
+    if (conta) {
+      await db.query(`select set_config('request.jwt.claims', '', false)`);
+      const r = await db.query('select coalesce(user_id, id)::text as sub, email from equipa where id::text = $1 and ativo and acesso and email is not null', [conta]);
+      if (r.rows[0]) claims = { sub: r.rows[0].sub, email: r.rows[0].email };
+    }
+    await db.query(`select set_config('request.jwt.claims', $1, false)`, [claims ? JSON.stringify(claims) : '']);
   };
   await aplicarConta();
   await db.query('select tarefas_periodicas()').catch(() => {});
@@ -101,9 +105,19 @@ export async function criarDemo(progresso = () => {}) {
 
   return {
     rpc,
-    async sessao() { return CONTAS[conta] ? { email: CONTAS[conta].email, demo: conta } : null; },
-    async entrar(quem) { conta = CONTAS[quem] ? quem : 'miguel'; guardar(CHAVE_CONTA, conta); await emSerie(aplicarConta); },
+    async sessao() { return claims ? { email: claims.email, demo: conta } : null; },
+    async entrar(quem) { conta = ANTIGAS[quem] || quem; guardar(CHAVE_CONTA, conta); await emSerie(aplicarConta); },
     async sair() { conta = null; guardar(CHAVE_CONTA, null); await emSerie(aplicarConta); },
     async repor() { await emSerie(async () => { await carregar(); await aplicarConta(); }); },
+    async pessoas() {
+      return emSerie(async () => (await db.query(`select id::text, nome, papel, faz_cortes from equipa
+        where ativo and acesso and email is not null order by papel = 'dono' desc, ordem, nome`)).rows);
+    },
+    // O convite a sério sai pelo Gmail; aqui fica só no registo de emails, como "simulado".
+    async convidar(equipaId) {
+      const d = await rpc('gestao_preparar_convite', { p_equipa: equipaId });
+      await emSerie(() => db.query(`select contas_registar('convite', $1, $2, true)`, [d.email, d.nome]));
+      return { para: d.email, enviado: true, simulado: true, link: null };
+    },
   };
 }

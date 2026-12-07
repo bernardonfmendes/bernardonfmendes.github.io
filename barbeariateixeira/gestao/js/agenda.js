@@ -54,6 +54,8 @@ const CSS = `
 .gr-livre:hover{box-shadow:inset 0 0 0 2px var(--n)}
 .gr-livre:active{transform:scale(.98)}
 .gr-livre.passado{opacity:.4}
+.gr-livre.so-ver{cursor:default;opacity:.7}
+.gr-livre.so-ver:hover{box-shadow:inset 0 0 0 1px #CDD6DD}
 .gr-sobra{position:absolute;left:4px;right:4px;border-radius:4px;background:#EEF1F4;pointer-events:none}
 .gr-b{position:absolute;left:4px;right:4px;z-index:2;border-radius:7px;padding:5px 8px;overflow:hidden;font-size:13px;line-height:1.25;cursor:pointer;
   background:#D5E1EB;color:#24445C;border:1.5px dashed #7F96AA;text-align:left}
@@ -94,7 +96,7 @@ function porCss() { if (!cssPosto) { cssPosto = true; const s = document.createE
 export function Agenda({ titulo }) {
   porCss();
   const app = useApp();
-  const { cat, versao, abrir, eu } = app;
+  const { cat, versao, abrir, eu, pode } = app;
   const [dia, setDiaRaw] = useState(() => lerS('agenda-dia', hojeISO()));
   const [vista, setVistaRaw] = useState(() => lerS('agenda-vista', innerWidth < 380 ? 'lista' : 'grelha'));
   const [filtro, setFiltro] = useState(() => lerS('agenda-filtro', 'todos'));
@@ -121,7 +123,7 @@ export function Agenda({ titulo }) {
   useEffect(() => { const t = setInterval(() => setAgora(Date.now()), 60000); return () => clearInterval(t); }, []);
 
   const membros = useMemo(() => (dados?.equipa || []).filter((e) => e.faz_cortes), [dados]);
-  const visiveis = filtro === 'todos' ? membros : membros.filter((e) => e.id === filtro);
+  const visiveis = filtro === 'todos' || !membros.some((e) => e.id === filtro) ? membros : membros.filter((e) => e.id === filtro);
   const porDia = useMemo(() => {
     const m = {};
     for (const x of dados?.marcacoes || []) (m[diaISO(x.inicio)] ??= []).push(x);
@@ -241,6 +243,9 @@ export function Agenda({ titulo }) {
   let corpo;
   if (erro) corpo = html`<div class="pad"><p class="erro" role="alert">${erro}</p></div>`;
   else if (!dados || dados.seg !== seg) corpo = html`<${Carregar} />`;
+  else if (!membros.length) {
+    corpo = html`<div class="pad"><p class="vazio">Não tens nenhuma agenda para ver.${pode('agenda_todos') ? '' : ' Se precisas de ver a dos barbeiros, pede ao Miguel a permissão «Ver a agenda de toda a equipa».'}</p></div>`;
+  }
   else if (vista === 'lista') {
     corpo = html`<div class="li">
       ${doDia.length === 0 ? html`<p class="vazio">Sem marcações neste dia.</p>` : null}
@@ -283,11 +288,16 @@ export function Agenda({ titulo }) {
           <div class="gr-linhas">${Array.from({ length: 49 }, (_, i) => i * 30).filter((m) => m > ini && m < fim).map((m) => html`
             <i class=${m % 60 ? 'meia' : ''} style=${`top:${(m - ini) * PPM}px`}></i>`)}</div>
           ${lv.sobras.map(([a0, a1]) => html`<div class="gr-sobra" aria-hidden="true" style=${`top:${(a0 - ini) * PPM + 1}px;height:${Math.max(2, (a1 - a0) * PPM - 2)}px`}></div>`)}
-          ${lv.slots.map(([a0, a1]) => html`<button type="button" class=${`gr-livre${dia < hoje || (dia === hoje && a1 <= agoraMin) ? ' passado' : ''}`}
-              style=${`top:${(a0 - ini) * PPM + 1}px;height:${passo * PPM - 2}px`}
-              aria-label=${`Livre às ${fmtH(a0)} com ${e.nome.split(' ')[0]}: marcar ou bloquear`}
-              onClick=${() => abrir(AcoesRapidas, { dia, minutos: a0, equipa_id: e.id })}>
-            <span>${Math.floor(a0 / 60)}h${String(a0 % 60).padStart(2, '0')}</span></button>`)}
+          ${lv.slots.map(([a0, a1]) => {
+            const cls = `gr-livre${dia < hoje || (dia === hoje && a1 <= agoraMin) ? ' passado' : ''}`;
+            const st = `top:${(a0 - ini) * PPM + 1}px;height:${passo * PPM - 2}px`;
+            const rot = html`<span>${Math.floor(a0 / 60)}h${String(a0 % 60).padStart(2, '0')}</span>`;
+            // na agenda dos outros, sem permissão para marcar nem bloquear, a hora livre só se vê
+            return e.id === eu.id || pode('marcar_todos') || pode('bloquear_todos')
+              ? html`<button type="button" class=${cls} style=${st} aria-label=${`Livre às ${fmtH(a0)} com ${e.nome.split(' ')[0]}: marcar ou bloquear`}
+                  onClick=${() => abrir(AcoesRapidas, { dia, minutos: a0, equipa_id: e.id })}>${rot}</button>`
+              : html`<div class=${cls + ' so-ver'} style=${st}>${rot}</div>`;
+          })}
           ${tr.length === 0 ? html`<span class="gr-fechado">Não trabalha</span>` : null}
           ${bloqDia.filter((b) => !b.equipa_id || b.equipa_id === e.id).map((b) => {
             const a = Math.max(ini, diaISO(b.inicio) < dia ? 0 : minutosDoDia(b.inicio));
@@ -327,5 +337,5 @@ export function Agenda({ titulo }) {
       </div>
       <div class="ag-rolo">${corpo}</div>
     </div>
-    <button class="fab" aria-label="Nova marcação ou bloqueio" onClick=${() => abrir(AcoesRapidas, { dia, equipa_id: filtro !== 'todos' ? filtro : (eu.papel === 'barbeiro' ? eu.id : null) })}><${Icone} n="mais_b" /></button>`;
+    <button class="fab" aria-label="Nova marcação ou bloqueio" onClick=${() => abrir(AcoesRapidas, { dia, equipa_id: filtro !== 'todos' ? filtro : (pode('marcar_todos') ? null : eu.id) })}><${Icone} n="mais_b" /></button>`;
 }

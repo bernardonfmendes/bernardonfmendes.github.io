@@ -9,6 +9,13 @@ export class AgendaErro extends Error {
 }
 export { MODO_DEMO };
 
+// Entrada pelo link de um email (convite ou palavra-passe nova): lido antes de a supabase-js limpar o endereço.
+const HASH0 = typeof location !== 'undefined' ? location.hash : '';
+let entrada = /type=invite/.test(HASH0) ? 'convite' : /type=recovery/.test(HASH0) ? 'recuperar'
+  : /error_code=|error=access_denied/.test(HASH0) ? 'link_invalido' : null;
+export const entradaPorLink = () => entrada;
+export const esquecerEntradaPorLink = () => { entrada = null; };
+
 let demo = null;                 // Promise do motor de demonstração
 let cliente = null;              // supabase-js (só na app)
 let aoProgresso = () => {};
@@ -70,10 +77,28 @@ export async function sair() {
   if (MODO_DEMO) return (await motorDemo()).sair();
   await (await supa()).auth.signOut();
 }
-export async function recuperarSenha(email, voltarPara) {
+// Contas da equipa: passam pela função do servidor, que envia pelo Gmail da barbearia.
+async function funcaoContas(corpo) {
+  const { data, error } = await (await supa()).functions.invoke('agenda-emails', { body: corpo });
+  if (error) {
+    let msg = error.message;
+    try { msg = (await error.context?.json())?.erro || msg; } catch { /* fica a mensagem geral */ }
+    throw new AgendaErro(traduzir(msg), 'contas');
+  }
+  return data;
+}
+export async function recuperarSenha(email) {
   if (MODO_DEMO) throw new AgendaErro('Na demonstração não há palavras-passe.', 'demo');
-  const { error } = await (await supa()).auth.resetPasswordForEmail(String(email).trim(), { redirectTo: voltarPara });
-  if (error) throw new AgendaErro(traduzir(error.message), 'recuperar');
+  await funcaoContas({ acao: 'recuperar', email: String(email).trim() });
+}
+// Só o dono: cria o link de entrada e envia o convite. Devolve { para, enviado, erro_envio, link }.
+export async function convidar(equipaId) {
+  if (MODO_DEMO) return (await motorDemo()).convidar(equipaId);
+  return funcaoContas({ acao: 'convidar', equipa_id: equipaId });
+}
+// Só na demonstração: com quem se pode entrar.
+export async function pessoasDemo() {
+  return MODO_DEMO ? (await motorDemo()).pessoas() : [];
 }
 export async function mudarSenha(nova) {
   if (MODO_DEMO) throw new AgendaErro('Na demonstração não há palavras-passe.', 'demo');

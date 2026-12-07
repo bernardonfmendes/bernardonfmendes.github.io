@@ -42,16 +42,19 @@ Demonstração local: `demo/montar.sh` (copia a PGlite para `vendor/pglite/`, qu
 **2. Base de dados** (SQL Editor; **não** correr nada de `sql/demo/`)
 - O mais simples: `agenda/sql/juntar.sh > instalar.sql` e colar esse ficheiro inteiro no SQL Editor. Junta 01, 02, 03 e 05 numa só transação (se falhar, não fica nada a meio), recusa correr duas vezes e acaba com uma linha de resumo: 10 serviços, 2 na equipa, 20 períodos de horário, 0 tabelas abertas, "Instalado".
 - Ou, à mão e por esta ordem: `01_esquema.sql`, `02_funcoes.sql`, `03_permissoes.sql`, `05_dados_teixeira.sql`. Confirmar: `select conname from pg_constraint where conname = 'sem_sobreposicao';` tem de devolver uma linha.
+- **Projeto já instalado** (ex.: o da barbearia, instalado a 7 dez antes das permissões): `agenda/sql/juntar.sh --atualizar > atualizar.sql` e colar no SQL Editor. Corre 01, 02 e 03 numa só transação, mantém os dados e pode repetir-se; acaba com "Atualizado".
 
-**3. Contas da equipa** (Authentication)
-- Desligar "Allow new users to sign up".
-- Criar os utilizadores do Miguel e do Tomás (Add user, com palavra-passe provisória; depois mudam na app em Mais).
-- Pôr os mesmos emails em `equipa.email` (SQL: `update equipa set email = '...' where nome like 'Miguel%';`). Na primeira entrada a conta fica ligada.
+**3. Contas** (Authentication). O Miguel é o único dono e o único que junta pessoas à app.
+- Desligar "Allow new users to sign up" (os convites continuam a funcionar).
 - URL Configuration → Site URL e Redirect URLs: `https://bernardonfmendes.github.io/barbeariateixeira/gestao/`.
-- (Opcional) SMTP próprio para os emails de "esqueci-me da palavra-passe": smtp.gmail.com, porta 465, o Gmail da barbearia e a palavra-passe de aplicação.
+- Providers → Email → "Email OTP Expiration": `86400` (os links de convite e de palavra-passe nova duram 24 h em vez de 1 h).
+- **Só a conta do Miguel** se cria aqui: Users → Add user → Create new user, com o email dele, uma palavra-passe provisória e "Auto Confirm User". Depois, no SQL Editor: `update equipa set email = '<email do Miguel>' where papel = 'dono';`. Na primeira entrada a conta fica ligada; a palavra-passe muda-se na app, em Mais.
+- **Colaboradores**: o Miguel convida-os na app, em Mais → Equipa e horários → **+ Colaborador** (nome, email, horário, serviços e o que pode fazer) → **Guardar e convidar**. O Tomás já está na equipa: abre-se a ficha dele, põe-se o email e carrega-se em **Enviar convite**. O convite sai pelo Gmail da barbearia; se não chegar, a ficha mostra o link para mandar por WhatsApp.
+- **Permissões** (ficha de cada pessoa): ver a agenda de todos, marcar para os outros, bloquear horas dos outros, ver contactos, editar e apagar clientes, cobrar, anular vendas de outros, ver a caixa toda, relatórios de todos, serviços, horários de todos, regras, emails. Atalhos: «Barbeiro» (o que o Tomás tinha), «Tudo menos a equipa», «Nada». A base de dados confirma cada permissão; esconder botões é só conforto.
+- **Tirar acesso** (alguém que sai): na ficha, «Tirar acesso». Deixa de conseguir fazer o que quer que seja, mesmo com a app aberta; o nome fica na agenda e nos números.
 
-**4. Função dos emails**
-- Copiar `js/emails.js` e `js/datas.js` para `funcao/agenda-emails/` e publicar a função `agenda-emails` com `index.ts`, **sem verificação de JWT** (a função confere a sua própria chave).
+**4. Função dos emails** (também faz os convites e as palavras-passe novas da equipa)
+- Copiar `js/emails.js` e `js/datas.js` para `funcao/agenda-emails/` e publicar a função `agenda-emails` com `index.ts`, **sem verificação de JWT** (a função confere a chave do relógio e, nos convites, o token de quem chama: só o dono convida).
 - Segredos da função: `AGENDA_CHAVE` (uma frase longa aleatória), `GMAIL_USER` (o Gmail da barbearia), `GMAIL_APP_PASSWORD`.
 - A Supabase bloqueia as portas 25 e 587; o Gmail vai pela 465, que passa. Se o Gmail recusar, há alternativa pronta: `RESEND_API_KEY` + `EMAIL_REMETENTE` (precisa de domínio próprio).
 

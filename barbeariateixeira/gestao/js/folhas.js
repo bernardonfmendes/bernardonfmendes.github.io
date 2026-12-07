@@ -89,24 +89,24 @@ function EscolherCliente({ valor, aoMudar }) {
 
 // ---------------------------------------------------------------- ações rápidas (botão +)
 export function AcoesRapidas({ dia, minutos, equipa_id }) {
-  const { abrir, fechar, cat } = useApp();
+  const { abrir, fechar, cat, pode } = useApp();
   const quem = cat.equipa.find((e) => e.id === equipa_id);
   return html`<${Folha} titulo=${minutos != null ? `${tituloDia(dia)}, ${hhmm(minutos)}` : 'O que queres fazer?'} aoFechar=${fechar}>
     ${quem && minutos != null ? html`<p class="mut" style="margin:-4px 0 14px">Na agenda de ${nomeCurto(quem.nome)}</p>` : null}
     <div class="btns col">
       <button class="btn" onClick=${() => abrir(NovaMarcacao, { dia, minutos, equipa_id })}><${Icone} n="tesoura" /> Marcar um cliente</button>
       <button class="btn sec" onClick=${() => abrir(Bloquear, { dia, minutos, equipa_id })}><${Icone} n="cadeado" /> Bloquear horas</button>
-      <button class="btn sec" onClick=${() => abrir(VendaAvulsa, {})}><${Icone} n="caixa" /> Registar venda sem marcação</button>
+      ${pode('cobrar') ? html`<button class="btn sec" onClick=${() => abrir(VendaAvulsa, {})}><${Icone} n="caixa" /> Registar venda sem marcação</button>` : null}
     </div>
   <//>`;
 }
 
 // ---------------------------------------------------------------- nova marcação
 export function NovaMarcacao({ dia: dia0, minutos, equipa_id, cliente: cliente0 }) {
-  const { cat, fechar, mexeu, toast, eu } = useApp();
+  const { cat, fechar, mexeu, toast, eu, pode } = useApp();
   const servicos = cat.servicos.filter((s) => s.ativo);
   const [servicoId, setServicoId] = useState(servicos[0]?.id);
-  const [equipa, setEquipa] = useState(equipa_id || null);
+  const [equipa, setEquipa] = useState(pode('marcar_todos') ? equipa_id || null : eu.id);
   const [dia, setDia] = useState(dia0 || hojeISO());
   const [vaga, setVaga] = useState(null);
   const [outra, setOutra] = useState(false);
@@ -117,7 +117,7 @@ export function NovaMarcacao({ dia: dia0, minutos, equipa_id, cliente: cliente0 
   const [email, setEmail] = useState(true);
   const { a, erro, correr } = useAcao();
   const s = servicos.find((x) => x.id === servicoId);
-  const quem = cat.equipa.filter((e) => e.ativo && e.faz_cortes && s?.equipa.includes(e.id));
+  const quem = cat.equipa.filter((e) => e.ativo && e.faz_cortes && s?.equipa.includes(e.id) && (pode('marcar_todos') || e.id === eu.id));
   const temEmail = cliente && (cliente.email || '').trim();
 
   async function marcar() {
@@ -151,7 +151,7 @@ export function NovaMarcacao({ dia: dia0, minutos, equipa_id, cliente: cliente0 
         </select><//>
       <div><p class="sec-t" style="margin-top:0">Com quem</p>
         <${Seg} rotulo="Barbeiro" valor=${equipa} aoMudar=${(v) => { setEquipa(v); setVaga(null); }}
-          opcoes=${[[null, 'Tanto faz'], ...quem.map((e) => [e.id, nomeCurto(e.nome)])]} /></div>
+          opcoes=${[...(pode('marcar_todos') ? [[null, 'Tanto faz']] : []), ...quem.map((e) => [e.id, nomeCurto(e.nome)])]} /></div>
       <${Campo} rotulo="Dia"><input type="date" value=${dia} onChange=${(e) => { setDia(e.currentTarget.value); setVaga(null); }} /><//>
       <div><p class="sec-t" style="margin-top:0">Hora</p>
         ${outra ? html`<div class="f" style="gap:10px">
@@ -173,7 +173,7 @@ export function NovaMarcacao({ dia: dia0, minutos, equipa_id, cliente: cliente0 
 
 // ---------------------------------------------------------------- ver uma marcação
 export function DetalheMarcacao({ m: m0 }) {
-  const { fechar, abrir, mexeu, cat } = useApp();
+  const { fechar, abrir, mexeu, cat, pode, eu } = useApp();
   const [m, setM] = useState(m0);
   const [notas, setNotas] = useState(m0.notas_internas || '');
   const [confirmar, setConfirmar] = useState(null);       // 'cancelar' | 'faltou'
@@ -183,6 +183,7 @@ export function DetalheMarcacao({ m: m0 }) {
   const agora = new Date();
   const comecou = new Date(m.inicio) < agora;
   const futura = !comecou;
+  const mexe = pode('marcar_todos') || m.equipa_id === eu.id;      // sem «marcar para os outros», só vê
 
   const estado = async (novo, msg) => {
     try { const r = await correr(() => rpc('gestao_estado', { p_id: m.id, p_estado: novo, p_avisar: novo === 'cancelada' && avisar }), msg); setM(r); setConfirmar(null); mexeu(); }
@@ -215,8 +216,9 @@ export function DetalheMarcacao({ m: m0 }) {
       </div>` : null}
       ${m.notas_cliente ? html`<div class="info"><b>Nota do cliente:</b> ${m.notas_cliente}</div>` : null}
       ${m.cliente_notas ? html`<div class="aviso"><b>Ficha:</b> ${m.cliente_notas}</div>` : null}
-      <${Campo} rotulo="Nota interna" ajuda="Só a equipa vê. Guarda ao sair do campo.">
-        <textarea value=${notas} onInput=${(ev) => setNotas(ev.currentTarget.value)} onBlur=${guardarNotas} maxlength="500"></textarea><//>
+      ${mexe ? html`<${Campo} rotulo="Nota interna" ajuda="Só a equipa vê. Guarda ao sair do campo.">
+        <textarea value=${notas} onInput=${(ev) => setNotas(ev.currentTarget.value)} onBlur=${guardarNotas} maxlength="500"></textarea><//>`
+      : m.notas_internas ? html`<div class="cartao pad"><b>Nota interna:</b> ${m.notas_internas}</div>` : null}
 
       ${erro ? html`<p class="erro" role="alert">${erro}</p>` : null}
 
@@ -225,15 +227,18 @@ export function DetalheMarcacao({ m: m0 }) {
           ${m.email && futura ? html`<label class="cx" style="margin-bottom:12px"><input type="checkbox" checked=${avisar} onChange=${(ev) => setAvisar(ev.currentTarget.checked)} /> Avisar o cliente por email</label>` : null}
           <div class="btns"><button class="btn perigo" disabled=${a} onClick=${() => estado('cancelada', 'Marcação cancelada')}>Sim, cancelar</button>
           <button class="btn sec" onClick=${() => setConfirmar(null)}>Não</button></div></div>`
+      : !mexe ? html`<div class="btns col">
+          <p class="mut peq-t">Esta marcação é da agenda de ${nomeCurto(e?.nome || '')}. Para mexer nas marcações dos outros, é preciso a permissão «Marcar, mudar e cancelar para os outros».</p>
+          ${m.cliente_id ? html`<button class="btn sec" onClick=${() => abrir(FichaCliente, { id: m.cliente_id })}><${Icone} n="pessoa" /> Ficha do cliente</button>` : null}</div>`
       : html`<div class="btns col">
         ${m.estado === 'marcada' ? html`
-          ${comecou || m.estado === 'concluida' ? html`<button class="btn" onClick=${() => abrir(Cobrar, { m })}><${Icone} n="caixa" /> Cobrar ${euros(m.preco_cent)}</button>` : null}
+          ${pode('cobrar') && (comecou || m.estado === 'concluida') ? html`<button class="btn" onClick=${() => abrir(Cobrar, { m })}><${Icone} n="caixa" /> Cobrar ${euros(m.preco_cent)}</button>` : null}
           <button class=${`btn ${comecou ? 'sec' : ''}`} onClick=${() => abrir(Mudar, { m })}><${Icone} n="relogio" /> Mudar hora ou barbeiro</button>
-          ${!comecou ? html`<button class="btn sec" onClick=${() => abrir(Cobrar, { m })}><${Icone} n="caixa" /> Cobrar já</button>` : null}
+          ${pode('cobrar') && !comecou ? html`<button class="btn sec" onClick=${() => abrir(Cobrar, { m })}><${Icone} n="caixa" /> Cobrar já</button>` : null}
           ${comecou ? html`<button class="btn sec" disabled=${a} onClick=${() => estado('faltou', 'Marcado como falta')}><${Icone} n="aviso" /> Não apareceu</button>` : null}
           <button class="btn perigo" onClick=${() => setConfirmar('cancelar')}><${Icone} n="fechar" /> Cancelar marcação</button>`
         : m.estado === 'concluida' ? html`
-          ${!m.cobrada ? html`<button class="btn" onClick=${() => abrir(Cobrar, { m })}><${Icone} n="caixa" /> Cobrar ${euros(m.preco_cent)}</button>` : null}
+          ${pode('cobrar') && !m.cobrada ? html`<button class="btn" onClick=${() => abrir(Cobrar, { m })}><${Icone} n="caixa" /> Cobrar ${euros(m.preco_cent)}</button>` : null}
           <button class="btn sec" disabled=${a} onClick=${() => estado('marcada', 'Voltou a «marcada»')}><${Icone} n="desfazer" /> Voltar a «marcada»</button>`
         : html`<button class="btn sec" disabled=${a} onClick=${() => estado('marcada', m.estado === 'cancelada' ? 'Marcação recuperada' : 'Voltou a «marcada»')}>
             <${Icone} n="desfazer" /> ${m.estado === 'cancelada' ? 'Recuperar a marcação' : 'Afinal veio: voltar a «marcada»'}</button>`}
@@ -246,7 +251,7 @@ export function DetalheMarcacao({ m: m0 }) {
 
 // ---------------------------------------------------------------- mudar hora ou barbeiro
 export function Mudar({ m }) {
-  const { cat, fechar, mexeu, abrir } = useApp();
+  const { cat, fechar, mexeu, abrir, pode, eu } = useApp();
   const [equipa, setEquipa] = useState(m.equipa_id);
   const [dia, setDia] = useState(diaISO(m.inicio));
   const [vaga, setVaga] = useState(null);
@@ -256,7 +261,7 @@ export function Mudar({ m }) {
   const [dur, setDur] = useState(m.duracao_min);
   const { a, erro, correr } = useAcao();
   const s = cat.servicos.find((x) => x.id === m.servico_id);
-  const quem = cat.equipa.filter((e) => e.ativo && e.faz_cortes && (!s || s.equipa.includes(e.id)));
+  const quem = cat.equipa.filter((e) => e.ativo && e.faz_cortes && (!s || s.equipa.includes(e.id)) && (pode('marcar_todos') || e.id === eu.id));
   const inicio = outra ? (outraHora ? instante(dia, outraHora) : null) : vaga?.inicio;
 
   async function mudar() {
@@ -334,9 +339,10 @@ export function Cobrar({ m }) {
 
 // ---------------------------------------------------------------- bloquear horas
 export function Bloquear({ dia: dia0, minutos, equipa_id }) {
-  const { cat, eu, fechar, mexeu, dono, abrir } = useApp();
+  const { cat, eu, fechar, mexeu, pode, abrir } = useApp();
+  const todos = pode('bloquear_todos');
   const pessoas = cat.equipa.filter((e) => e.ativo && e.faz_cortes);
-  const [quem, setQuem] = useState(equipa_id || (dono ? pessoas[0]?.id : eu.id));
+  const [quem, setQuem] = useState(todos ? equipa_id || pessoas[0]?.id : eu.id);
   const [tipo, setTipo] = useState(minutos != null ? 'horas' : 'horas');
   const [dia, setDia] = useState(dia0 || hojeISO());
   const [ate, setAte] = useState(dia0 || hojeISO());
@@ -345,7 +351,7 @@ export function Bloquear({ dia: dia0, minutos, equipa_id }) {
   const [motivo, setMotivo] = useState('Almoço');
   const [conflitos, setConflitos] = useState(null);
   const { a, erro, correr } = useAcao();
-  const opcoes = dono ? [...pessoas.map((e) => [e.id, nomeCurto(e.nome)]), ['todos', 'Barbearia toda']] : [[eu.id, 'A minha agenda']];
+  const opcoes = todos ? [...pessoas.map((e) => [e.id, nomeCurto(e.nome)]), ['todos', 'Barbearia toda']] : [[eu.id, 'A minha agenda']];
 
   async function bloquear() {
     let inicio, fimI;
@@ -389,7 +395,8 @@ export function Bloquear({ dia: dia0, minutos, equipa_id }) {
 }
 
 export function DetalheBloqueio({ b }) {
-  const { cat, fechar, mexeu } = useApp();
+  const { cat, fechar, mexeu, pode, eu } = useApp();
+  const podeTirar = pode('bloquear_todos') || b.equipa_id === eu.id;
   const { a, erro, correr } = useAcao();
   const [certeza, setCerteza] = useState(false);
   const quem = b.equipa_id ? cat.equipa.find((e) => e.id === b.equipa_id)?.nome : 'Barbearia toda';
@@ -402,7 +409,8 @@ export function DetalheBloqueio({ b }) {
           : `De ${diaCurto(b.inicio, TZ)} a ${diaCurto(new Date(new Date(b.fim) - 1).toISOString(), TZ)}`}</p>
       </div>
       ${erro ? html`<p class="erro" role="alert">${erro}</p>` : null}
-      ${certeza ? html`<div class="btns"><button class="btn perigo" disabled=${a} onClick=${async () => {
+      ${!podeTirar ? html`<p class="mut peq-t">Só quem tem a permissão «Bloquear horas dos outros» pode desbloquear.</p>`
+      : certeza ? html`<div class="btns"><button class="btn perigo" disabled=${a} onClick=${async () => {
           try { await correr(() => rpc('gestao_desbloquear', { p_id: b.id }), 'Desbloqueado'); mexeu(); fechar(); } catch { /* mostrado */ }
         }}>Sim, desbloquear</button><button class="btn sec" onClick=${() => setCerteza(false)}>Não</button></div>`
       : html`<button class="btn perigo" onClick=${() => setCerteza(true)}>Desbloquear (as horas voltam a ficar livres)</button>`}
@@ -412,7 +420,7 @@ export function DetalheBloqueio({ b }) {
 
 // ---------------------------------------------------------------- venda sem marcação
 export function VendaAvulsa({ cliente }) {
-  const { eu, cat, fechar, mexeu } = useApp();
+  const { eu, cat, fechar, mexeu, pode } = useApp();
   const [descricao, setDescricao] = useState('');
   const [valor, setValor] = useState('');
   const [metodo, setMetodo] = useState('dinheiro');
@@ -433,7 +441,7 @@ export function VendaAvulsa({ cliente }) {
       <div><p class="sec-t" style="margin-top:0">Como pagou</p>
         <${Seg} rotulo="Método" valor=${metodo} aoMudar=${setMetodo} opcoes=${[['dinheiro', 'Dinheiro'], ['mbway', 'MB Way'], ['cartao', 'Cartão'], ['outro', 'Outro']]} /></div>
       <div><p class="sec-t" style="margin-top:0">Quem vendeu</p>
-        <${Seg} rotulo="Quem" valor=${quem} aoMudar=${setQuem} opcoes=${cat.equipa.filter((e) => e.ativo).map((e) => [e.id, nomeCurto(e.nome)])} /></div>
+        <${Seg} rotulo="Quem" valor=${quem} aoMudar=${setQuem} opcoes=${cat.equipa.filter((e) => e.ativo && (pode('marcar_todos') || e.id === eu.id)).map((e) => [e.id, nomeCurto(e.nome)])} /></div>
     </div>
   <//>`;
 }

@@ -98,7 +98,8 @@ function Barras({ linhas }) {
 
 export function Relatorios({ titulo }) {
   porCss();
-  const { dono, cat, versao, toast } = useApp();
+  const { pode, cat, versao, toast } = useApp();
+  const todos = pode('relatorios_todos');
   const [p, setP] = useState('mes');
   const [quem, setQuem] = useState(null);
   const [r, setR] = useState(null);
@@ -202,7 +203,7 @@ export function Relatorios({ titulo }) {
         </div>
         <div class="leg" style="margin-top:10px"><span>Menos</span>${AZUL_SEQ.slice(1).map((c) => html`<i style=${`background:${c}`}></i>`)}<span>Mais</span></div>
       </section>` : null}
-      ${dono ? html`<div style="margin-top:16px"><button class="btn sec" onClick=${exportar}><${Icone} n="descarregar" /> Exportar marcações (Excel / CSV)</button></div>` : null}`;
+      ${todos ? html`<div style="margin-top:16px"><button class="btn sec" onClick=${exportar}><${Icone} n="descarregar" /> Exportar marcações (Excel / CSV)</button></div>` : null}`;
   }
 
   return html`
@@ -213,8 +214,8 @@ export function Relatorios({ titulo }) {
         <div class="rel-f">
           <div class="chips" role="group" aria-label="Período">${[['hoje', 'Hoje'], ['7', '7 dias'], ['mes', 'Este mês'], ['mes_ant', 'Mês passado'], ['90', '90 dias'], ['ano', 'Este ano']].map(([v, t]) => html`
             <button type="button" class="chip" aria-pressed=${p === v} onClick=${() => setP(v)}>${t}</button>`)}</div>
-          ${dono && membros.length > 1 ? html`<${Seg} rotulo="Barbeiro" valor=${quem} aoMudar=${setQuem} opcoes=${[[null, 'Todos'], ...membros.map((e) => [e.id, e.nome.split(' ')[0]])]} />` : null}
-          <p class="mut peq-t">${+de.slice(8)} ${mesCurto(+de.slice(5, 7))} a ${+ate.slice(8)} ${mesCurto(+ate.slice(5, 7))} ${ate.slice(0, 4)}${dono ? '' : ' · só os teus números'}</p>
+          ${todos && membros.length > 1 ? html`<${Seg} rotulo="Barbeiro" valor=${quem} aoMudar=${setQuem} opcoes=${[[null, 'Todos'], ...membros.map((e) => [e.id, e.nome.split(' ')[0]])]} />` : null}
+          <p class="mut peq-t">${+de.slice(8)} ${mesCurto(+de.slice(5, 7))} a ${+ate.slice(8)} ${mesCurto(+ate.slice(5, 7))} ${ate.slice(0, 4)}${todos ? '' : ' · só os teus números'}</p>
         </div>
         ${corpo}
       </div>

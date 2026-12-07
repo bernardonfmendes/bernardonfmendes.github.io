@@ -7,7 +7,7 @@ import {
 import { NovaMarcacao, DetalheMarcacao } from './folhas.js';
 
 export function Clientes({ titulo }) {
-  const { abrir, versao } = useApp();
+  const { abrir, versao, pode } = useApp();
   const [q, setQ] = useState('');
   const [lista, setLista] = useState(null);
   const [erro, setErro] = useState(null);
@@ -21,13 +21,13 @@ export function Clientes({ titulo }) {
 
   return html`
     <${Barra} titulo=${titulo}>
-      <button class="ib" aria-label="Cliente novo" onClick=${() => abrir(EditarCliente, {})}><${Icone} n="mais_b" /></button>
+      ${pode('clientes_editar') ? html`<button class="ib" aria-label="Cliente novo" onClick=${() => abrir(EditarCliente, {})}><${Icone} n="mais_b" /></button>` : null}
     <//>
     <div class="conteudo">
       <${Demo} />
       <div style="position:sticky;top:0;z-index:3;padding:12px 14px;background:var(--bg)">
         <div style="position:relative"><span style="position:absolute;left:12px;top:12px;color:var(--m)"><${Icone} n="procurar" t="20" /></span>
-          <input type="search" value=${q} onInput=${(e) => setQ(e.currentTarget.value)} placeholder="Procurar por nome, telemóvel ou email…" aria-label="Procurar clientes" autocomplete="off"
+          <input type="search" value=${q} onInput=${(e) => setQ(e.currentTarget.value)} placeholder=${pode('clientes_contactos') ? 'Procurar por nome, telemóvel ou email…' : 'Procurar por nome…'} aria-label="Procurar clientes" autocomplete="off"
             style="width:100%;min-height:46px;padding:10px 12px 10px 40px;border:1.5px solid #B9C6D0;border-radius:10px;font-size:16px;background:#fff" /></div>
       </div>
       ${erro ? html`<p class="erro" style="margin:0 14px">${erro}</p>` : !lista ? html`<${Carregar} />` : html`
@@ -49,7 +49,9 @@ export function Clientes({ titulo }) {
 }
 
 export function FichaCliente({ id }) {
-  const { abrir, fechar, mexeu, dono, toast } = useApp();
+  const { abrir, fechar, mexeu, pode, toast } = useApp();
+  const editar = pode('clientes_editar');
+  const gastos = pode('relatorios_todos');
   const [c, setC] = useState(null);
   const [erro, setErro] = useState(null);
   const [notas, setNotas] = useState('');
@@ -76,27 +78,27 @@ export function FichaCliente({ id }) {
           <a class="btn sec peq" href=${'https://wa.me/' + telDigitos(c.telemovel)} target="_blank" rel="noopener"><${Icone} n="whats" /> WhatsApp</a>` : null}
         ${c.email ? html`<a class="btn sec peq" href=${'mailto:' + c.email}><${Icone} n="mail" /> ${c.email}</a>` : null}
       </div>
-      <div style="display:grid;grid-template-columns:repeat(${dono ? 4 : 3},1fr);gap:8px;text-align:center">
-        ${[['Visitas', c.visitas], ['Faltas', c.faltas], ['Canceladas', c.canceladas], ...(dono ? [['Gastou', euros(c.gasto_cent || 0)]] : [])].map(([k, v]) => html`
+      <div style="display:grid;grid-template-columns:repeat(${gastos ? 4 : 3},1fr);gap:8px;text-align:center">
+        ${[['Visitas', c.visitas], ['Faltas', c.faltas], ['Canceladas', c.canceladas], ...(gastos ? [['Gastou', euros(c.gasto_cent || 0)]] : [])].map(([k, v]) => html`
           <div class="cartao" style="padding:10px 4px"><b style="display:block;font:800 26px/1 var(--disp)">${v}</b><span class="mut peq-t">${k}</span></div>`)}
       </div>
       ${erroA ? html`<p class="erro" role="alert">${erroA}</p>` : null}
       <button class="btn" onClick=${() => abrir(NovaMarcacao, { cliente: { id: c.id, nome: c.nome, telemovel: c.telemovel, email: c.email, visitas: c.visitas, faltas: c.faltas } })}>
         <${Icone} n="tesoura" /> Marcar para ${c.nome.split(' ')[0]}</button>
-      <${Campo} rotulo="Notas da ficha" ajuda="Como gosta do corte, avisos. Aparecem em todas as marcações. Guarda ao sair do campo.">
-        <textarea value=${notas} onInput=${(e) => setNotas(e.currentTarget.value)} onBlur=${() => notas !== (c.notas || '') && guardar({}, 'Notas guardadas')} maxlength="1000"></textarea><//>
+      <${Campo} rotulo="Notas da ficha" ajuda=${editar ? 'Como gosta do corte, avisos. Aparecem em todas as marcações. Guarda ao sair do campo.' : 'Só quem pode editar fichas muda as notas.'}>
+        <textarea value=${notas} readonly=${!editar} onInput=${(e) => setNotas(e.currentTarget.value)} onBlur=${() => editar && notas !== (c.notas || '') && guardar({}, 'Notas guardadas')} maxlength="1000"></textarea><//>
       <div class="cartao" style="padding:4px 14px">
         <label class="interruptor"><span>Recebe o aviso "está na hora do próximo corte"<br /><small class="mut">Só se o cliente pediu. Ele pode desligar no email.</small></span>
-          <input type="checkbox" checked=${c.aceita_regresso} disabled=${a} onChange=${(e) => guardar({ aceita_regresso: e.currentTarget.checked }, 'Guardado')} /></label>
+          <input type="checkbox" checked=${c.aceita_regresso} disabled=${a || !editar} onChange=${(e) => guardar({ aceita_regresso: e.currentTarget.checked }, 'Guardado')} /></label>
         <label class="interruptor"><span>Não pode marcar online<br /><small class="mut">Para quem falta muitas vezes. Na barbearia continua a dar.</small></span>
-          <input type="checkbox" checked=${c.bloqueado} disabled=${a} onChange=${(e) => guardar({ bloqueado: e.currentTarget.checked }, e.currentTarget.checked ? 'Bloqueado online' : 'Desbloqueado')} /></label>
+          <input type="checkbox" checked=${c.bloqueado} disabled=${a || !editar} onChange=${(e) => guardar({ bloqueado: e.currentTarget.checked }, e.currentTarget.checked ? 'Bloqueado online' : 'Desbloqueado')} /></label>
       </div>
       ${futuras.length ? html`<div><p class="sec-t" style="margin-top:0">Marcado</p>${futuras.map((m) => Linha(m, abrir))}</div>` : null}
       <div><p class="sec-t" style="margin-top:0">Histórico</p>
         ${passadas.length ? passadas.map((m) => Linha(m, abrir)) : html`<p class="mut">Ainda sem visitas.</p>`}</div>
       <div class="btns">
-        <button class="btn sec peq" onClick=${() => abrir(EditarCliente, { c })}><${Icone} n="lapis" /> Editar dados</button>
-        ${dono ? html`<button class="btn perigo peq" onClick=${() => setApagar(true)}>Apagar dados pessoais</button>` : null}
+        ${editar ? html`<button class="btn sec peq" onClick=${() => abrir(EditarCliente, { c })}><${Icone} n="lapis" /> Editar dados</button>` : null}
+        ${pode('clientes_apagar') ? html`<button class="btn perigo peq" onClick=${() => setApagar(true)}>Apagar dados pessoais</button>` : null}
       </div>
       ${apagar ? html`<div class="cartao" style="padding:14px;border-color:#E6B8B4">
         <p style="font-weight:600">Apagar os dados de ${c.nome}?</p>
@@ -115,7 +117,7 @@ const Linha = (m, abrir) => html`<button onClick=${() => abrir(DetalheMarcacao, 
   <span class=${`selo ${{ marcada: 'info', concluida: 'ok', faltou: 'err', cancelada: 'cinza' }[m.estado]}`}>${ESTADOS[m.estado]}</span></button>`;
 
 export function EditarCliente({ c }) {
-  const { fechar, abrir, mexeu } = useApp();
+  const { fechar, abrir, mexeu, pode } = useApp();
   const [f, setF] = useState({ nome: c?.nome || '', telemovel: telBonito(c?.telemovel) || '', email: c?.email || '', notas: c?.notas || '' });
   const { a, erro, correr } = useAcao();
   const muda = (k) => (e) => setF({ ...f, [k]: e.currentTarget.value });
@@ -129,8 +131,9 @@ export function EditarCliente({ c }) {
       }}>Guardar</button>`}>
     <div class="f">
       <${Campo} rotulo="Nome"><input value=${f.nome} onInput=${muda('nome')} autocomplete="off" /><//>
+      ${c && !pode('clientes_contactos') ? html`<p class="mut peq-t">O telemóvel e o email ficam como estão: não tens permissão para os ver.</p>` : html`
       <${Campo} rotulo="Telemóvel"><input type="tel" inputmode="tel" value=${f.telemovel} onInput=${muda('telemovel')} /><//>
-      <${Campo} rotulo="Email"><input type="email" inputmode="email" spellcheck="false" autocomplete="off" value=${f.email} onInput=${muda('email')} /><//>
+      <${Campo} rotulo="Email"><input type="email" inputmode="email" spellcheck="false" autocomplete="off" value=${f.email} onInput=${muda('email')} /><//>`}
       ${!c ? html`<${Campo} rotulo="Notas"><textarea value=${f.notas} onInput=${muda('notas')}></textarea><//>` : null}
     </div>
   <//>`;

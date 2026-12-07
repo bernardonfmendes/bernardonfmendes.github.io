@@ -243,18 +243,24 @@ declare r jsonb; v_id uuid;
 begin
   r := gestao_eu();
   perform pg_temp.ok(r ->> 'papel' = 'barbeiro' and r ->> 'nome' = 'Tomás Figueiredo', 'Tomás entra como barbeiro');
-  perform pg_temp.espera_erro(format('select gestao_guardar_servico(%L)', '{"nome":"X","duracao_min":20,"preco_cent":100}'), 'so_dono');
-  perform pg_temp.espera_erro('select gestao_emails()', 'so_dono');
+  perform pg_temp.ok((r -> 'permissoes' ->> 'marcar_todos')::bool and not (r -> 'permissoes' ->> 'caixa_toda')::bool,
+                     'Tomás tem as permissões de barbeiro');
+  perform pg_temp.espera_erro(format('select gestao_guardar_servico(%L)', '{"nome":"X","duracao_min":20,"preco_cent":100}'), 'sem_permissao');
+  perform pg_temp.espera_erro('select gestao_emails()', 'sem_permissao');
   perform pg_temp.espera_erro(format('select gestao_bloquear(%L)', jsonb_build_object('equipa_id', null,
-    'inicio', pg_temp.hora(current_setting('t.ter'), '16:00'), 'fim', pg_temp.hora(current_setting('t.ter'), '17:00'))), 'so_dono');
+    'inicio', pg_temp.hora(current_setting('t.ter'), '16:00'), 'fim', pg_temp.hora(current_setting('t.ter'), '17:00'))), 'sem_permissao');
+  perform pg_temp.espera_erro('select gestao_preparar_convite(''00000000-0000-4000-a000-000000000002'')', 'so_dono');
+  perform pg_temp.ok((select x -> 'email' from jsonb_array_elements(gestao_catalogo() -> 'equipa') x limit 1) is null,
+                     'só o dono vê os emails e as permissões da equipa');
   r := gestao_bloquear(jsonb_build_object('equipa_id', current_setting('t.tomas'),
     'inicio', pg_temp.hora(current_setting('t.ter'), '16:00'), 'fim', pg_temp.hora(current_setting('t.ter'), '17:00'), 'motivo', 'Consulta'));
   perform pg_temp.ok(r ->> 'motivo' = 'Consulta', 'Tomás bloqueia a sua agenda');
   -- relatório do Tomás é sempre só dele
   r := gestao_relatorio(current_date - 30, current_date + 30, current_setting('t.miguel')::uuid);
   perform pg_temp.ok(r ->> 'equipa_id' = current_setting('t.tomas'), 'relatório do barbeiro fica só com ele');
-  -- lê marcações por tempo real (só leitura)
-  perform pg_temp.ok((select count(*) from marcacoes) > 0, 'equipa lê marcações (tempo real)');
+  -- tempo real: só as colunas sem dados do cliente, só leitura
+  perform pg_temp.ok((select count(id) from marcacoes) > 0, 'equipa lê marcações (tempo real)');
+  perform pg_temp.espera_erro('select telemovel from marcacoes', '42501');
   perform pg_temp.espera_erro('update marcacoes set nome = ''x''', '42501');
 end $$;
 
@@ -298,8 +304,10 @@ begin
         'categoria', 'Barba', 'equipa', jsonb_build_array(current_setting('t.tomas'))));
   perform pg_temp.ok((select jsonb_array_length(x -> 'equipa') from jsonb_array_elements(gestao_catalogo() -> 'servicos') x
                       where x ->> 'id' = r ->> 'id') = 1, 'serviço novo só do Tomás');
-  perform pg_temp.espera_erro(format('select gestao_guardar_membro(%L)', jsonb_build_object('id', current_setting('t.miguel'),
-        'nome', 'Miguel Teixeira', 'papel', 'barbeiro')), 'so_dono');
+  r := gestao_guardar_membro(jsonb_build_object('id', current_setting('t.miguel'), 'nome', 'Miguel Teixeira',
+        'papel', 'barbeiro', 'ativo', false, 'permissoes', '{}'::jsonb));
+  perform pg_temp.ok(r ->> 'papel' = 'dono' and (r ->> 'ativo')::bool, 'o dono não perde o papel nem fica inativo pela app');
+  perform pg_temp.espera_erro('select gestao_preparar_convite(''00000000-0000-4000-a000-000000000001'')', 'so_dono');
   r := gestao_guardar_membro(jsonb_build_object('id', current_setting('t.tomas'), 'nome', 'Tomás Figueiredo',
         'horarios', jsonb_build_array(jsonb_build_object('dia_semana', 2, 'inicio', '10:00', 'fim', '13:00'),
                                       jsonb_build_object('dia_semana', 2, 'inicio', '14:00', 'fim', '19:00'))));
@@ -313,7 +321,10 @@ begin
   r := gestao_cliente((gestao_clientes('915000005') -> 0 ->> 'id')::uuid);
   perform pg_temp.ok((r ->> 'faltas')::int = 1 and (r ->> 'gasto_cent')::int = 3100, 'ficha do cliente');
   perform gestao_apagar_cliente((r ->> 'id')::uuid);
-  perform pg_temp.ok(not exists (select 1 from marcacoes where nome = 'Fábio Balcão'), 'cliente apagado (RGPD)');
+  r := gestao_cliente((r ->> 'id')::uuid);
+  perform pg_temp.ok(r ->> 'nome' = 'Cliente apagado' and r ->> 'telemovel' is null
+                     and not exists (select 1 from jsonb_array_elements(r -> 'historico') h where h ->> 'nome' = 'Fábio Balcão'),
+                     'cliente apagado (RGPD)');
   -- definições
   r := gestao_guardar_definicoes('{"passo_min": 20, "avisar_equipa_email": "barbearia@exemplo.pt"}');
   perform pg_temp.ok((r ->> 'passo_min')::int = 20, 'passo mudou para 20 min');
@@ -324,6 +335,128 @@ begin
 end $$;
 reset role;
 select set_config('request.jwt.claims', '', false);
+
+-- 9b. Colaboradores e permissões à escolha do dono ------------------------------------------------
+do $$ begin
+  perform pg_temp.espera_erro('insert into equipa (nome, papel) values (''Outro dono'', ''dono'')', '23505');
+end $$;
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"33333333-3333-4333-8333-333333333333","email":"miguel@exemplo.pt"}', false);
+do $$
+declare r jsonb;
+begin
+  -- a Ana (receção) entra sem nenhuma permissão
+  r := gestao_guardar_membro(jsonb_build_object('nome', 'Ana Receção', 'email', 'Ana@Exemplo.pt', 'faz_cortes', false,
+        'papel', 'dono', 'permissoes', '{"inventada": true}'::jsonb));
+  perform pg_temp.ok(r ->> 'papel' = 'barbeiro' and not (r -> 'permissoes' ? 'inventada')
+                     and not exists (select 1 from jsonb_each_text(r -> 'permissoes') x where x.value = 'true')
+                     and (select count(*) from jsonb_object_keys(r -> 'permissoes')) = 14,
+                     'colaboradora nova sem permissões e sem ser dona');
+  perform set_config('t.ana', r ->> 'id', false);
+  perform pg_temp.espera_erro(format('select gestao_guardar_membro(%L)', jsonb_build_object('id', r ->> 'id', 'nome', 'Ana Receção',
+        'email', 'tomas@exemplo.pt')), 'email');
+  r := gestao_preparar_convite((r ->> 'id')::uuid);
+  perform pg_temp.ok(r ->> 'email' = 'ana@exemplo.pt' and r -> 'negocio' ->> 'nome' is not null, 'convite preparado pelo dono');
+  perform pg_temp.ok((select x ->> 'convidado_em' from jsonb_array_elements(gestao_catalogo() -> 'equipa') x
+                      where x ->> 'id' = current_setting('t.ana')) is not null, 'data do convite guardada');
+end $$;
+
+select set_config('request.jwt.claims', '{"sub":"44444444-4444-4444-8444-444444444444","email":"ana@exemplo.pt"}', false);
+do $$
+declare r jsonb;
+begin
+  r := gestao_eu();
+  perform pg_temp.ok(r ->> 'nome' = 'Ana Receção' and not (r -> 'permissoes' ->> 'agenda_todos')::bool, 'a Ana entra sem permissões');
+  r := gestao_agenda(current_setting('t.ter')::date, current_setting('t.ter')::date);
+  perform pg_temp.ok(jsonb_array_length(r -> 'equipa') = 1 and jsonb_array_length(r -> 'marcacoes') = 0,
+                     'sem «ver a agenda de todos» só vê a sua coluna');
+  perform pg_temp.ok((select count(*) from jsonb_array_elements(gestao_clientes('')) x where x ->> 'telemovel' is not null) = 0,
+                     'sem «contactos» não vê telemóveis');
+  perform pg_temp.ok(jsonb_array_length(gestao_clientes('912')) = 0, 'sem «contactos» não procura por telemóvel');
+  perform pg_temp.espera_erro(format('select gestao_marcar(%L)', jsonb_build_object('servico_id', current_setting('t.corte'),
+        'equipa_id', current_setting('t.tomas'), 'inicio', pg_temp.hora(current_setting('t.qua'), '10:00'), 'nome', 'X')), 'sem_permissao');
+  perform pg_temp.espera_erro(format('select gestao_venda(%L)', '{"descricao":"Pomada","valor_cent":1200}'), 'sem_permissao');
+  perform pg_temp.espera_erro(format('select gestao_guardar_cliente(%L)', '{"nome":"Novo"}'), 'sem_permissao');
+  perform pg_temp.espera_erro('select gestao_guardar_definicoes(''{"passo_min": 15}'')', 'sem_permissao');
+  perform pg_temp.espera_erro(format('select gestao_guardar_horario(%L, %L)', current_setting('t.tomas'), '[]'), 'sem_permissao');
+  perform pg_temp.espera_erro('select gestao_exportar(current_date, current_date)', 'sem_permissao');
+  perform pg_temp.espera_erro(format('select gestao_apagar_cliente(%L)', gestao_clientes('') -> 0 ->> 'id'), 'sem_permissao');
+  r := gestao_relatorio(current_date - 30, current_date + 30, current_setting('t.tomas')::uuid);
+  perform pg_temp.ok(r ->> 'equipa_id' = current_setting('t.ana'), 'sem «relatórios de todos» só vê os seus números');
+  r := gestao_caixa(current_date);
+  perform pg_temp.ok((r ->> 'total_cent')::int = 0, 'sem «caixa toda» só vê as suas vendas');
+  perform pg_temp.ok((select count(id) from marcacoes) = 0, 'tempo real: sem «agenda de todos» não recebe as dos outros');
+end $$;
+
+select set_config('request.jwt.claims', '{"sub":"33333333-3333-4333-8333-333333333333","email":"miguel@exemplo.pt"}', false);
+do $$ begin
+  perform gestao_guardar_membro(jsonb_build_object('id', current_setting('t.ana'), 'nome', 'Ana Receção',
+        'permissoes', '{"agenda_todos": true, "clientes_contactos": true, "regras": true, "horarios_todos": true}'::jsonb));
+end $$;
+
+select set_config('request.jwt.claims', '{"sub":"44444444-4444-4444-8444-444444444444","email":"ana@exemplo.pt"}', false);
+do $$
+declare r jsonb;
+begin
+  r := gestao_agenda(current_setting('t.ter')::date, current_setting('t.ter')::date);
+  perform pg_temp.ok(jsonb_array_length(r -> 'marcacoes') > 0, 'com «ver a agenda de todos» vê as marcações dos barbeiros');
+  perform pg_temp.ok((select count(*) from jsonb_array_elements(gestao_clientes('')) x where x ->> 'telemovel' is not null) > 0,
+                     'com «contactos» vê os telemóveis');
+  perform gestao_guardar_horario(current_setting('t.tomas')::uuid,
+    '[{"dia_semana": 2, "inicio": "10:00", "fim": "13:00"}, {"dia_semana": 2, "inicio": "14:00", "fim": "19:00"}]');
+  perform pg_temp.ok((select jsonb_array_length(x -> 'horarios') from jsonb_array_elements(gestao_catalogo() -> 'equipa') x
+                      where x ->> 'id' = current_setting('t.tomas')) = 2, 'com «horários de todos» muda o horário do Tomás');
+  perform gestao_guardar_definicoes('{"passo_min": 15}');
+  perform pg_temp.espera_erro(format('select gestao_marcar(%L)', jsonb_build_object('servico_id', current_setting('t.corte'),
+        'equipa_id', current_setting('t.tomas'), 'inicio', pg_temp.hora(current_setting('t.qua'), '10:00'), 'nome', 'X')), 'sem_permissao');
+  perform pg_temp.espera_erro(format('select gestao_guardar_membro(%L)', jsonb_build_object('id', current_setting('t.ana'),
+        'nome', 'Ana', 'permissoes', '{"emails": true}'::jsonb)), 'so_dono');
+  perform pg_temp.ok((select count(id) from marcacoes) > 0, 'tempo real com «agenda de todos»');
+end $$;
+
+select set_config('request.jwt.claims', '{"sub":"33333333-3333-4333-8333-333333333333","email":"miguel@exemplo.pt"}', false);
+do $$ begin
+  perform gestao_acesso(current_setting('t.ana')::uuid, false);
+  perform pg_temp.espera_erro('select gestao_acesso(''00000000-0000-4000-a000-000000000001'', false)', 'so_dono');
+end $$;
+select set_config('request.jwt.claims', '{"sub":"44444444-4444-4444-8444-444444444444","email":"ana@exemplo.pt"}', false);
+do $$ begin
+  perform pg_temp.espera_erro('select gestao_eu()', 'sem_acesso');
+  perform pg_temp.ok((select count(id) from marcacoes) = 0, 'sem acesso deixa de receber o tempo real');
+end $$;
+reset role;
+select set_config('request.jwt.claims', '', false);
+
+-- Contas: convite e palavra-passe nova (a função do servidor) --------------------------------------
+do $$
+declare r jsonb;
+begin
+  perform pg_temp.ok(contas_recuperar('ANA@exemplo.pt') is null, 'sem acesso não recebe link');
+  update equipa set acesso = true where id = current_setting('t.ana')::uuid;
+  r := contas_recuperar(' ANA@exemplo.pt ');
+  perform pg_temp.ok(r ->> 'nome' = 'Ana Receção' and (r ->> 'tem_conta')::bool, 'pedido de palavra-passe nova');
+  perform pg_temp.ok(contas_recuperar('ana@exemplo.pt') is null, 'segundo pedido logo a seguir fica sem resposta');
+  perform pg_temp.ok(contas_recuperar('ninguem@exemplo.pt') is null, 'email que não é da equipa: sem resposta');
+  r := contas_convite('33333333-3333-4333-8333-333333333333', current_setting('t.ana')::uuid);
+  perform pg_temp.ok(r ->> 'email' = 'ana@exemplo.pt', 'convite pela função do servidor, em nome do dono');
+  perform pg_temp.espera_erro(format('select contas_convite(%L, %L)', '22222222-2222-4222-8222-222222222222', current_setting('t.ana')), 'so_dono');
+  perform set_config('request.jwt.claims', '', false);
+  perform contas_registar('convite', 'ana@exemplo.pt', 'Ana Receção', true);
+  perform pg_temp.ok(exists (select 1 from emails where tipo = 'convite' and estado = 'enviado' and not dados ? 'link'),
+                     'convite no registo de emails, sem o link');
+end $$;
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"33333333-3333-4333-8333-333333333333","email":"miguel@exemplo.pt"}', false);
+do $$ begin
+  perform pg_temp.espera_erro(format('select gestao_reenviar_email(%s)',
+    (select x ->> 'id' from jsonb_array_elements(gestao_emails()) x where x ->> 'tipo' = 'convite' limit 1)), 'convite');
+end $$;
+reset role;
+select set_config('request.jwt.claims', '', false);
+do $$ begin
+  set local role anon;
+  perform pg_temp.espera_erro('select contas_recuperar(''ana@exemplo.pt'')', '42501');
+end $$;
 
 -- 10. Mudança de hora (fim de março): segunda 13h00 em Lisboa = 12h00 UTC ----------------------
 do $$

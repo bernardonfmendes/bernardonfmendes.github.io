@@ -30,17 +30,38 @@ declare
   e      equipa;
 begin
   if v_uid is null then return null; end if;
-  select * into e from equipa where user_id = v_uid and ativo;
+  select * into e from equipa where user_id = v_uid and ativo and acesso;
   if found then return e; end if;
   v_mail := lower(nullif(auth.jwt() ->> 'email', ''));
   if v_mail is not null then
     update equipa set user_id = v_uid
-     where lower(email) = v_mail and user_id is null and ativo
+     where lower(email) = v_mail and user_id is null and ativo and acesso
     returning * into e;
     if found then return e; end if;
   end if;
   return null;
 end $$;
+
+-- As permissões que o dono pode dar a cada colaborador (o dono tem todas).
+create or replace function _permissoes() returns text[]
+language sql immutable set search_path = public, extensions, pg_temp as $$
+  select array['agenda_todos', 'marcar_todos', 'bloquear_todos',
+               'clientes_contactos', 'clientes_editar', 'clientes_apagar',
+               'cobrar', 'anular_vendas', 'caixa_toda', 'relatorios_todos',
+               'servicos', 'horarios_todos', 'regras', 'emails']
+$$;
+
+create or replace function _pode(e equipa, p_permissao text) returns bool
+language sql stable set search_path = public, extensions, pg_temp as $$
+  select e.id is not null and (e.papel = 'dono' or coalesce((e.permissoes ->> p_permissao)::bool, false))
+$$;
+
+-- Só fica com as permissões conhecidas, como verdadeiro/falso.
+create or replace function _limpar_permissoes(p jsonb) returns jsonb
+language sql immutable set search_path = public, extensions, pg_temp as $$
+  select coalesce(jsonb_object_agg(k, coalesce((p ->> k)::bool, false)), '{}')
+    from unnest(_permissoes()) k
+$$;
 
 create or replace function _exigir() returns equipa
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
@@ -49,8 +70,24 @@ begin
   if e.id is null then
     perform _erro('Sem acesso. Entra com a conta da barbearia.', 'sem_acesso');
   end if;
+  -- quem não pode ver contactos recebe as marcações e as fichas sem telemóvel nem email
+  perform set_config('agenda.contactos', case when _pode(e, 'clientes_contactos') then '1' else '0' end, true);
   return e;
 end $$;
+
+create or replace function _exigir_pode(p_permissao text, p_msg text) returns equipa
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare e equipa := _exigir();
+begin
+  if not _pode(e, p_permissao) then perform _erro(p_msg, 'sem_permissao'); end if;
+  return e;
+end $$;
+
+-- Para a agenda: pode mexer nas marcações deste barbeiro?
+create or replace function _pode_marcar(e equipa, p_equipa uuid) returns bool
+language sql stable set search_path = public, extensions, pg_temp as $$
+  select _pode(e, 'marcar_todos') or p_equipa = e.id
+$$;
 
 create or replace function _exigir_dono() returns equipa
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
@@ -61,6 +98,12 @@ begin
   end if;
   return e;
 end $$;
+
+-- Contactos escondidos a quem não tem a permissão (ver _exigir).
+create or replace function _contacto(p text) returns text
+language sql stable set search_path = public, extensions, pg_temp as $$
+  select case when coalesce(current_setting('agenda.contactos', true), '1') = '0' then null else p end
+$$;
 
 -- 912 345 678 / 00351... / +44... → +351912345678. Devolve null se não for um número.
 create or replace function _tel(p text) returns text
@@ -244,8 +287,8 @@ language sql stable security definer set search_path = public, extensions, pg_te
     'duracao_min', p.duracao_min,
     'preco_cent', p.preco_cent,
     'nome', p.nome,
-    'telemovel', p.telemovel,
-    'email', p.email,
+    'telemovel', _contacto(p.telemovel),
+    'email', _contacto(p.email),
     'notas_cliente', p.notas_cliente,
     'notas_internas', p.notas_internas,
     'cancelada_por', p.cancelada_por,
@@ -508,7 +551,8 @@ create or replace function gestao_eu() returns jsonb
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
 declare e equipa := _exigir(); c definicoes := _cfg();
 begin
-  return jsonb_build_object('id', e.id, 'nome', e.nome, 'papel', e.papel, 'cor', e.cor,
+  return jsonb_build_object('id', e.id, 'nome', e.nome, 'papel', e.papel, 'cor', e.cor, 'faz_cortes', e.faz_cortes,
+                            'permissoes', (select jsonb_object_agg(k, _pode(e, k)) from unnest(_permissoes()) k),
                             'negocio', c.nome, 'fuso', c.fuso, 'passo_min', c.passo_min,
                             'hoje', (now() at time zone c.fuso)::date);
 end $$;
@@ -520,26 +564,28 @@ declare
   c  definicoes := _cfg();
   d0 timestamptz;
   d1 timestamptz;
+  todos bool;
 begin
   if p_de is null or p_ate is null or p_ate < p_de or p_ate - p_de > 62 then
     perform _erro('Intervalo de datas inválido.');
   end if;
   d0 := p_de::timestamp at time zone c.fuso;
   d1 := (p_ate + 1)::timestamp at time zone c.fuso;
+  todos := _pode(e, 'agenda_todos');
   return jsonb_build_object(
     'equipa', (select coalesce(jsonb_agg(jsonb_build_object('id', x.id, 'nome', x.nome, 'cor', x.cor, 'papel', x.papel,
                                                             'faz_cortes', x.faz_cortes) order by x.ordem, x.nome), '[]')
-                 from equipa x where x.ativo),
+                 from equipa x where x.ativo and (todos or x.id = e.id)),
     'horarios', (select coalesce(jsonb_agg(jsonb_build_object('equipa_id', h.equipa_id, 'dia_semana', h.dia_semana,
                                    'inicio', to_char(h.inicio, 'HH24:MI'), 'fim', to_char(h.fim, 'HH24:MI'))
                                    order by h.equipa_id, h.dia_semana, h.inicio), '[]')
-                   from horarios h),
+                   from horarios h where todos or h.equipa_id = e.id),
     'marcacoes', (select coalesce(jsonb_agg(_marcacao_gestao(m) order by lower(m.periodo)), '[]')
-                    from marcacoes m where m.periodo && tstzrange(d0, d1)),
+                    from marcacoes m where m.periodo && tstzrange(d0, d1) and (todos or m.equipa_id = e.id)),
     'bloqueios', (select coalesce(jsonb_agg(jsonb_build_object('id', b.id, 'equipa_id', b.equipa_id,
                                    'inicio', lower(b.periodo), 'fim', upper(b.periodo), 'motivo', b.motivo)
                                    order by lower(b.periodo)), '[]')
-                    from bloqueios b where b.periodo && tstzrange(d0, d1))
+                    from bloqueios b where b.periodo && tstzrange(d0, d1) and (todos or b.equipa_id is null or b.equipa_id = e.id))
   );
 end $$;
 
@@ -550,6 +596,7 @@ create or replace function gestao_vagas(
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
 declare e equipa := _exigir(); c definicoes := _cfg();
 begin
+  if not _pode(e, 'marcar_todos') then p_equipa := e.id; end if;   -- só vê as horas livres da sua agenda
   return (select coalesce(jsonb_agg(jsonb_build_object(
              'inicio', x.hora, 'hora', to_char(x.hora at time zone c.fuso, 'HH24:MI'), 'equipa', x.ms) order by x.hora), '[]')
             from (select v.hora, jsonb_agg(v.membro) ms
@@ -596,6 +643,13 @@ begin
     end if;
   end if;
 
+  if not _pode(e, 'marcar_todos') then
+    if v_membro is not null and v_membro <> e.id then
+      perform _erro('Só podes marcar na tua agenda.', 'sem_permissao');
+    end if;
+    v_membro := e.id;
+  end if;
+
   perform _trancar_dia(v_ini);
   if v_forcar then
     if v_membro is null then perform _erro('Escolhe o barbeiro.', 'equipa'); end if;
@@ -640,6 +694,9 @@ declare
 begin
   select * into m from marcacoes where id = (p ->> 'id')::uuid for update;
   if not found then perform _erro('Marcação não encontrada.'); end if;
+  if not _pode_marcar(e, m.equipa_id) or not _pode_marcar(e, coalesce(nullif(p ->> 'equipa_id', '')::uuid, m.equipa_id)) then
+    perform _erro('Só podes mexer nas marcações da tua agenda.', 'sem_permissao');
+  end if;
 
   if p ? 'notas_internas' then
     update marcacoes set notas_internas = _limpar(p ->> 'notas_internas', 500), atualizado_em = now()
@@ -696,6 +753,7 @@ begin
   if p_estado not in ('marcada','concluida','faltou','cancelada') then perform _erro('Estado inválido.'); end if;
   select * into m from marcacoes where id = p_id for update;
   if not found then perform _erro('Marcação não encontrada.'); end if;
+  if not _pode_marcar(e, m.equipa_id) then perform _erro('Só podes mexer nas marcações da tua agenda.', 'sem_permissao'); end if;
   if m.estado = p_estado then return _marcacao_gestao(m); end if;
 
   if p_estado = 'cancelada' then
@@ -719,7 +777,7 @@ end $$;
 create or replace function gestao_cobrar(p jsonb) returns jsonb
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
 declare
-  e        equipa := _exigir();
+  e        equipa := _exigir_pode('cobrar', 'Não tens permissão para cobrar. Fala com o Miguel.');
   m        marcacoes;
   v_metodo text := coalesce(nullif(p ->> 'metodo', ''), 'dinheiro');
   v_valor  int  := (p ->> 'valor_cent')::int;
@@ -727,6 +785,7 @@ declare
 begin
   select * into m from marcacoes where id = (p ->> 'marcacao_id')::uuid for update;
   if not found then perform _erro('Marcação não encontrada.'); end if;
+  if not _pode_marcar(e, m.equipa_id) then perform _erro('Só podes cobrar as marcações da tua agenda.', 'sem_permissao'); end if;
   if m.estado = 'cancelada' then perform _erro('Esta marcação está cancelada.', 'estado'); end if;
   if v_valor is null or v_valor < 0 then perform _erro('Valor inválido.', 'valor'); end if;
   if exists (select 1 from vendas where marcacao_id = m.id and tipo = 'servico' and not anulada) then
@@ -753,8 +812,11 @@ end $$;
 -- Venda sem marcação (produto, gorjeta, corte sem marcação).
 create or replace function gestao_venda(p jsonb) returns jsonb
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
-declare e equipa := _exigir(); v vendas;
+declare e equipa := _exigir_pode('cobrar', 'Não tens permissão para registar vendas. Fala com o Miguel.'); v vendas;
 begin
+  if not _pode_marcar(e, coalesce(nullif(p ->> 'equipa_id', '')::uuid, e.id)) then
+    perform _erro('Só podes registar vendas tuas.', 'sem_permissao');
+  end if;
   if _limpar(p ->> 'descricao', 80) is null then perform _erro('Escreve o que foi vendido.', 'descricao'); end if;
   if coalesce((p ->> 'valor_cent')::int, -1) < 0 then perform _erro('Valor inválido.', 'valor'); end if;
   insert into vendas (cliente_id, equipa_id, tipo, descricao, valor_cent, metodo, registado_por)
@@ -773,8 +835,8 @@ declare e equipa := _exigir(); v vendas;
 begin
   select * into v from vendas where id = p_id for update;
   if not found then perform _erro('Venda não encontrada.'); end if;
-  if e.papel <> 'dono' and v.registado_por is distinct from e.id then
-    perform _erro('Só quem registou a venda ou o dono a pode anular.', 'so_dono');
+  if not (_pode(e, 'anular_vendas') or (v.registado_por = e.id and _pode(e, 'cobrar'))) then
+    perform _erro('Só podes anular vendas que tu registaste.', 'sem_permissao');
   end if;
   update vendas set anulada = true, anulada_em = now() where id = p_id returning * into v;
   return to_jsonb(v);
@@ -791,8 +853,8 @@ declare
 begin
   if v_ini is null or v_fim is null or v_fim <= v_ini then perform _erro('Confirma o início e o fim.', 'periodo'); end if;
   if v_fim - v_ini > interval '120 days' then perform _erro('No máximo 120 dias de cada vez.', 'periodo'); end if;
-  if e.papel <> 'dono' and v_eq is distinct from e.id then
-    perform _erro('Só podes bloquear a tua agenda. A da barbearia toda é com o dono.', 'so_dono');
+  if not _pode(e, 'bloquear_todos') and v_eq is distinct from e.id then
+    perform _erro('Só podes bloquear a tua agenda.', 'sem_permissao');
   end if;
   insert into bloqueios (equipa_id, periodo, motivo, criado_por)
   values (v_eq, tstzrange(v_ini, v_fim), _limpar(p ->> 'motivo', 80), e.id)
@@ -811,8 +873,8 @@ declare e equipa := _exigir(); b bloqueios;
 begin
   select * into b from bloqueios where id = p_id;
   if not found then return; end if;
-  if e.papel <> 'dono' and b.equipa_id is distinct from e.id then
-    perform _erro('Só podes desbloquear a tua agenda.', 'so_dono');
+  if not _pode(e, 'bloquear_todos') and b.equipa_id is distinct from e.id then
+    perform _erro('Só podes desbloquear a tua agenda.', 'sem_permissao');
   end if;
   delete from bloqueios where id = p_id;
 end $$;
@@ -828,7 +890,7 @@ begin
   return (
     select coalesce(jsonb_agg(to_jsonb(x) order by x.proxima is null, x.ultima desc nulls last, x.nome), '[]')
       from (
-        select c.id, c.nome, c.telemovel, c.email, c.bloqueado, c.aceita_regresso,
+        select c.id, c.nome, _contacto(c.telemovel) as telemovel, _contacto(c.email) as email, c.bloqueado, c.aceita_regresso,
                (select count(*) from marcacoes m where m.cliente_id = c.id and m.estado = 'concluida') as visitas,
                (select count(*) from marcacoes m where m.cliente_id = c.id and m.estado = 'faltou') as faltas,
                (select max(lower(m.periodo)) from marcacoes m
@@ -838,8 +900,8 @@ begin
           from clientes c
          where q = ''
             or lower(c.nome) like '%' || q || '%'
-            or lower(coalesce(c.email, '')) like '%' || q || '%'
-            or (length(dig) >= 3 and coalesce(c.telemovel, '') like '%' || dig || '%')
+            or (_pode(e, 'clientes_contactos') and lower(coalesce(c.email, '')) like '%' || q || '%')
+            or (_pode(e, 'clientes_contactos') and length(dig) >= 3 and coalesce(c.telemovel, '') like '%' || dig || '%')
          order by c.nome
          limit greatest(1, least(coalesce(p_limite, 60), 300))
       ) x);
@@ -851,11 +913,13 @@ declare e equipa := _exigir(); c clientes;
 begin
   select * into c from clientes where id = p_id;
   if not found then perform _erro('Cliente não encontrado.'); end if;
+  c.telemovel := _contacto(c.telemovel);
+  c.email := _contacto(c.email);
   return to_jsonb(c) || jsonb_build_object(
     'visitas', (select count(*) from marcacoes m where m.cliente_id = c.id and m.estado = 'concluida'),
     'faltas', (select count(*) from marcacoes m where m.cliente_id = c.id and m.estado = 'faltou'),
     'canceladas', (select count(*) from marcacoes m where m.cliente_id = c.id and m.estado = 'cancelada'),
-    'gasto_cent', case when e.papel = 'dono'
+    'gasto_cent', case when _pode(e, 'relatorios_todos')
                        then (select coalesce(sum(v.valor_cent), 0) from vendas v where v.cliente_id = c.id and not v.anulada) end,
     'historico', (select coalesce(jsonb_agg(_marcacao_gestao(m) order by lower(m.periodo) desc), '[]')
                     from (select * from marcacoes m where m.cliente_id = c.id order by lower(m.periodo) desc limit 100) m));
@@ -864,7 +928,7 @@ end $$;
 create or replace function gestao_guardar_cliente(p jsonb) returns jsonb
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
 declare
-  e       equipa := _exigir();
+  e       equipa := _exigir_pode('clientes_editar', 'Não tens permissão para mudar fichas de clientes.');
   v_id    uuid := nullif(p ->> 'id', '')::uuid;
   v_nome  text := _limpar(p ->> 'nome', 80);
   v_tel   text := _tel(p ->> 'telemovel');
@@ -880,14 +944,19 @@ begin
             coalesce((p ->> 'aceita_regresso')::bool, false), coalesce((p ->> 'bloqueado')::bool, false))
     returning * into c;
   else
+    -- quem não vê os contactos não os apaga sem querer: ficam como estavam
     update clientes
-       set nome = v_nome, telemovel = v_tel, email = v_email,
+       set nome = v_nome,
+           telemovel = case when _pode(e, 'clientes_contactos') then v_tel else telemovel end,
+           email = case when _pode(e, 'clientes_contactos') then v_email else email end,
            notas = _limpar(p ->> 'notas', 1000),
            aceita_regresso = coalesce((p ->> 'aceita_regresso')::bool, aceita_regresso),
            bloqueado = coalesce((p ->> 'bloqueado')::bool, bloqueado)
      where id = v_id returning * into c;
     if not found then perform _erro('Cliente não encontrado.'); end if;
   end if;
+  c.telemovel := _contacto(c.telemovel);
+  c.email := _contacto(c.email);
   return to_jsonb(c);
 exception
   when unique_violation then
@@ -897,7 +966,7 @@ end $$;
 -- Direito ao esquecimento (RGPD): apaga os dados pessoais e mantém os números.
 create or replace function gestao_apagar_cliente(p_id uuid) returns void
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
-declare e equipa := _exigir_dono();
+declare e equipa := _exigir_pode('clientes_apagar', 'Não tens permissão para apagar dados de clientes.');
 begin
   update marcacoes set nome = 'Cliente apagado', telemovel = null, email = null, notas_cliente = null, ip_hash = null
    where cliente_id = p_id;
@@ -916,7 +985,9 @@ begin
     'servicos', (select coalesce(jsonb_agg(to_jsonb(s) || jsonb_build_object(
                    'equipa', (select coalesce(jsonb_agg(se.equipa_id), '[]') from servicos_equipa se where se.servico_id = s.id))
                    order by s.ordem, s.nome), '[]') from servicos s),
-    'equipa', (select coalesce(jsonb_agg((to_jsonb(x) - 'user_id') || jsonb_build_object(
+    'equipa', (select coalesce(jsonb_agg((to_jsonb(x) - 'user_id' - 'recuperar_em'
+                   - case when e.papel = 'dono' then '{}'::text[] else array['email', 'permissoes', 'acesso', 'convidado_em'] end)
+                 || jsonb_build_object(
                  'tem_conta', x.user_id is not null,
                  'horarios', (select coalesce(jsonb_agg(jsonb_build_object('dia_semana', h.dia_semana,
                                 'inicio', to_char(h.inicio, 'HH24:MI'), 'fim', to_char(h.fim, 'HH24:MI'))
@@ -930,7 +1001,7 @@ end $$;
 create or replace function gestao_guardar_servico(p jsonb) returns jsonb
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
 declare
-  e    equipa := _exigir_dono();
+  e    equipa := _exigir_pode('servicos', 'Não tens permissão para mudar serviços e preços.');
   v_id uuid := nullif(p ->> 'id', '')::uuid;
   s    servicos;
 begin
@@ -964,62 +1035,113 @@ begin
   return to_jsonb(s);
 end $$;
 
+-- Horário semanal de uma pessoa (vários períodos no mesmo dia = pausas).
+create or replace function _guardar_horarios(p_equipa uuid, p_horarios jsonb) returns void
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare h jsonb;
+begin
+  delete from horarios where equipa_id = p_equipa;
+  for h in select * from jsonb_array_elements(coalesce(p_horarios, '[]')) loop
+    if (h ->> 'fim')::time <= (h ->> 'inicio')::time then
+      perform _erro('Num dos dias o fim do horário é antes do início.', 'horario');
+    end if;
+    insert into horarios (equipa_id, dia_semana, inicio, fim)
+    values (p_equipa, (h ->> 'dia_semana')::int, (h ->> 'inicio')::time, (h ->> 'fim')::time);
+  end loop;
+end $$;
+
+-- Só o dono mexe na equipa: nome, email, cor, horário, serviços, permissões.
+-- O papel de dono não se dá nem se tira na app: há um só dono.
 create or replace function gestao_guardar_membro(p jsonb) returns jsonb
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
 declare
-  e    equipa := _exigir_dono();
-  v_id uuid := nullif(p ->> 'id', '')::uuid;
-  x    equipa;
-  h    jsonb;
+  e       equipa := _exigir_dono();
+  v_id    uuid := nullif(p ->> 'id', '')::uuid;
+  v_email text := lower(_limpar(p ->> 'email', 254));
+  x       equipa;
 begin
   if _limpar(p ->> 'nome', 60) is null then perform _erro('Falta o nome.', 'nome'); end if;
-  if nullif(p ->> 'email', '') is not null and not _email_ok(lower(btrim(p ->> 'email'))) then perform _erro('Confirma o email.', 'email'); end if;
+  if v_email is not null and not _email_ok(v_email) then perform _erro('Confirma o email.', 'email'); end if;
   if v_id is null then
-    insert into equipa (nome, papel, faz_cortes, cor, email, ordem, ativo)
-    values (_limpar(p ->> 'nome', 60), coalesce(nullif(p ->> 'papel', ''), 'barbeiro'),
-            coalesce((p ->> 'faz_cortes')::bool, true), coalesce(nullif(p ->> 'cor', ''), '#FECC17'),
-            lower(_limpar(p ->> 'email', 254)),
+    insert into equipa (nome, papel, faz_cortes, cor, email, ordem, ativo, permissoes)
+    values (_limpar(p ->> 'nome', 60), 'barbeiro',
+            coalesce((p ->> 'faz_cortes')::bool, true), coalesce(nullif(p ->> 'cor', ''), '#FECC17'), v_email,
             coalesce((p ->> 'ordem')::int, (select coalesce(max(ordem), 0) + 10 from equipa)),
-            coalesce((p ->> 'ativo')::bool, true))
+            coalesce((p ->> 'ativo')::bool, true),
+            _limpar_permissoes(coalesce(p -> 'permissoes',
+              '{"agenda_todos": true, "marcar_todos": true, "clientes_contactos": true, "clientes_editar": true, "cobrar": true}')))
     returning * into x;
   else
+    select * into x from equipa where id = v_id for update;
+    if not found then perform _erro('Pessoa da equipa não encontrada.'); end if;
     update equipa
        set nome = _limpar(p ->> 'nome', 60),
-           papel = coalesce(nullif(p ->> 'papel', ''), papel),
            faz_cortes = coalesce((p ->> 'faz_cortes')::bool, faz_cortes),
            cor = coalesce(nullif(p ->> 'cor', ''), cor),
-           email = case when p ? 'email' then lower(_limpar(p ->> 'email', 254)) else email end,
-           user_id = case when p ? 'email' and lower(_limpar(p ->> 'email', 254)) is distinct from email then null else user_id end,
+           email = case when p ? 'email' then v_email else email end,
+           user_id = case when p ? 'email' and v_email is distinct from email then null else user_id end,
+           convidado_em = case when p ? 'email' and v_email is distinct from email then null else convidado_em end,
            ordem = coalesce((p ->> 'ordem')::int, ordem),
-           ativo = coalesce((p ->> 'ativo')::bool, ativo)
+           -- o dono fica sempre ativo e com todas as permissões
+           ativo = case when papel = 'dono' then true else coalesce((p ->> 'ativo')::bool, ativo) end,
+           permissoes = case when papel <> 'dono' and p ? 'permissoes' then _limpar_permissoes(p -> 'permissoes') else permissoes end
      where id = v_id returning * into x;
-    if not found then perform _erro('Membro da equipa não encontrado.'); end if;
   end if;
-  if not exists (select 1 from equipa where papel = 'dono' and ativo) then
-    perform _erro('Tem de ficar pelo menos um dono ativo.', 'so_dono');
-  end if;
-  if p ? 'horarios' then
-    delete from horarios where equipa_id = x.id;
-    for h in select * from jsonb_array_elements(p -> 'horarios') loop
-      if (h ->> 'fim')::time <= (h ->> 'inicio')::time then
-        perform _erro('Num dos dias o fim do horário é antes do início.', 'horario');
-      end if;
-      insert into horarios (equipa_id, dia_semana, inicio, fim)
-      values (x.id, (h ->> 'dia_semana')::int, (h ->> 'inicio')::time, (h ->> 'fim')::time);
-    end loop;
-  end if;
+  if p ? 'horarios' then perform _guardar_horarios(x.id, p -> 'horarios'); end if;
   if p ? 'servicos' then
     delete from servicos_equipa where equipa_id = x.id;
     insert into servicos_equipa (servico_id, equipa_id)
     select y::uuid, x.id from jsonb_array_elements_text(p -> 'servicos') y
     on conflict do nothing;
   end if;
-  return to_jsonb(x) - 'user_id';
+  return to_jsonb(x) - 'user_id' - 'recuperar_em';
+exception
+  when unique_violation then
+    perform _erro('Já há outra pessoa da equipa com esse email.', 'email');
+end $$;
+
+-- Horários de qualquer pessoa, para quem tem a permissão "horários de todos" (o dono usa a ficha completa).
+create or replace function gestao_guardar_horario(p_equipa uuid, p_horarios jsonb) returns void
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare e equipa := _exigir_pode('horarios_todos', 'Não tens permissão para mudar horários.');
+begin
+  if not exists (select 1 from equipa where id = p_equipa) then perform _erro('Pessoa da equipa não encontrada.'); end if;
+  perform _guardar_horarios(p_equipa, p_horarios);
+end $$;
+
+-- Acesso à app: o dono tira ou devolve (ex.: alguém que saiu). Quem fica sem acesso perde-o logo,
+-- mesmo com a app aberta: todas as funções gestao_* deixam de lhe responder.
+create or replace function gestao_acesso(p_equipa uuid, p_acesso bool) returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare e equipa := _exigir_dono(); x equipa;
+begin
+  select * into x from equipa where id = p_equipa for update;
+  if not found then perform _erro('Pessoa da equipa não encontrada.'); end if;
+  if x.papel = 'dono' then perform _erro('O dono tem sempre acesso.', 'so_dono'); end if;
+  update equipa set acesso = coalesce(p_acesso, false) where id = x.id returning * into x;
+  return to_jsonb(x) - 'user_id' - 'recuperar_em';
+end $$;
+
+-- Antes de enviar um convite (só o dono). Devolve o que o email precisa e regista a data.
+create or replace function gestao_preparar_convite(p_equipa uuid) returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare e equipa := _exigir_dono(); x equipa; c definicoes := _cfg();
+begin
+  select * into x from equipa where id = p_equipa for update;
+  if not found then perform _erro('Pessoa da equipa não encontrada.'); end if;
+  if x.papel = 'dono' then perform _erro('A conta do dono cria-se uma vez no painel da Supabase.', 'so_dono'); end if;
+  if x.email is null then perform _erro('Põe primeiro o email da pessoa e guarda a ficha.', 'email'); end if;
+  if not x.ativo then perform _erro('Esta pessoa está inativa. Ativa-a primeiro.', 'estado'); end if;
+  if not x.acesso then perform _erro('Esta pessoa está sem acesso. Devolve-lhe o acesso primeiro.', 'estado'); end if;
+  update equipa set convidado_em = now() where id = x.id;
+  return jsonb_build_object('equipa_id', x.id, 'nome', x.nome, 'email', x.email, 'tem_conta', x.user_id is not null,
+                            'de', e.nome, 'negocio', jsonb_build_object('nome', c.nome, 'site_url', c.site_url,
+                            'morada', c.morada, 'telefone', c.telefone, 'email', c.email_contacto, 'fuso', c.fuso));
 end $$;
 
 create or replace function gestao_guardar_definicoes(p jsonb) returns jsonb
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
-declare e equipa := _exigir_dono(); d definicoes;
+declare e equipa := _exigir_pode('regras', 'Não tens permissão para mudar as regras.'); d definicoes;
 begin
   if nullif(p ->> 'avisar_equipa_email', '') is not null and not _email_ok(lower(btrim(p ->> 'avisar_equipa_email'))) then
     perform _erro('Confirma o email para avisos.', 'email');
@@ -1060,7 +1182,7 @@ declare
   c  definicoes := _cfg();
   d0 timestamptz := p_dia::timestamp at time zone c.fuso;
   d1 timestamptz := (p_dia + 1)::timestamp at time zone c.fuso;
-  so_eu bool := e.papel <> 'dono';
+  so_eu bool := not _pode(e, 'caixa_toda');
 begin
   return jsonb_build_object(
     'vendas', (select coalesce(jsonb_agg(to_jsonb(v) || jsonb_build_object(
@@ -1091,7 +1213,7 @@ declare
   c   definicoes := _cfg();
   d0  timestamptz;
   d1  timestamptz;
-  v_eq uuid := case when e.papel = 'dono' then p_equipa else e.id end;
+  v_eq uuid := case when _pode(e, 'relatorios_todos') then p_equipa else e.id end;
   r   jsonb;
 begin
   if p_de is null or p_ate is null or p_ate < p_de or p_ate - p_de > 400 then perform _erro('Intervalo de datas inválido.'); end if;
@@ -1183,7 +1305,7 @@ end $$;
 -- Lista das marcações de um período (para exportar em CSV).
 create or replace function gestao_exportar(p_de date, p_ate date) returns jsonb
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
-declare e equipa := _exigir_dono(); c definicoes := _cfg();
+declare e equipa := _exigir_pode('relatorios_todos', 'Não tens permissão para exportar.'); c definicoes := _cfg();
 begin
   if p_ate < p_de or p_ate - p_de > 400 then perform _erro('Intervalo de datas inválido.'); end if;
   return (select coalesce(jsonb_agg(jsonb_build_object(
@@ -1191,7 +1313,7 @@ begin
             'hora', to_char(lower(m.periodo) at time zone c.fuso, 'HH24:MI'),
             'barbeiro', (select x.nome from equipa x where x.id = m.equipa_id),
             'servico', m.servico_nome, 'minutos', m.duracao_min, 'preco', round(m.preco_cent / 100.0, 2),
-            'cliente', m.nome, 'telemovel', m.telemovel, 'email', m.email,
+            'cliente', m.nome, 'telemovel', _contacto(m.telemovel), 'email', _contacto(m.email),
             'estado', m.estado, 'origem', m.origem,
             'cobrado', round((select coalesce(sum(v.valor_cent), 0) from vendas v where v.marcacao_id = m.id and not v.anulada) / 100.0, 2))
             order by lower(m.periodo)), '[]')
@@ -1202,7 +1324,7 @@ end $$;
 
 create or replace function gestao_emails(p_limite int default 80) returns jsonb
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
-declare e equipa := _exigir_dono();
+declare e equipa := _exigir_pode('emails', 'Não tens permissão para ver os emails.');
 begin
   return (select coalesce(jsonb_agg(to_jsonb(x) order by x.id desc), '[]')
             from (select id, tipo, para, estado, tentativas, erro, criado_em, enviado_em, enviar_depois, dados
@@ -1211,9 +1333,50 @@ end $$;
 
 create or replace function gestao_reenviar_email(p_id bigint) returns void
 language plpgsql security definer set search_path = public, extensions, pg_temp as $$
-declare e equipa := _exigir_dono();
+declare e equipa := _exigir_pode('emails', 'Não tens permissão para reenviar emails.');
 begin
+  if exists (select 1 from emails where id = p_id and tipo in ('convite', 'recuperar')) then
+    perform _erro('Os convites reenviam-se na ficha da pessoa, em Mais → Equipa.', 'convite');
+  end if;
   update emails set estado = 'pendente', erro = null, enviar_depois = now(), tentativas = 0 where id = p_id;
+end $$;
+
+-- ---------------------------------------------------------------------
+-- Contas da equipa (só a função do servidor, com a chave secreta)
+-- A função confirma o token de quem pede e passa aqui o id; daqui para a frente
+-- é como se fosse essa pessoa a chamar (auth.uid()), com as mesmas regras.
+-- ---------------------------------------------------------------------
+create or replace function contas_convite(p_uid uuid, p_equipa uuid) returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', p_uid, 'role', 'authenticated')::text, true);
+  perform set_config('request.jwt.claim.sub', p_uid::text, true);   -- versões antigas do auth.uid() leem esta
+  return gestao_preparar_convite(p_equipa);
+end $$;
+
+-- Pedido de palavra-passe nova. Devolve null (sem dizer porquê) se o email não for de alguém
+-- da equipa com acesso, ou se já pediu há menos de 2 minutos.
+create or replace function contas_recuperar(p_email text) returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare x equipa; c definicoes := _cfg();
+begin
+  update equipa set recuperar_em = now()
+   where lower(email) = lower(btrim(p_email)) and ativo and acesso
+     and (recuperar_em is null or recuperar_em < now() - interval '2 minutes')
+  returning * into x;
+  if not found then return null; end if;
+  return jsonb_build_object('equipa_id', x.id, 'nome', x.nome, 'email', x.email, 'tem_conta', x.user_id is not null,
+                            'negocio', jsonb_build_object('nome', c.nome, 'site_url', c.site_url,
+                            'morada', c.morada, 'telefone', c.telefone, 'email', c.email_contacto, 'fuso', c.fuso));
+end $$;
+
+-- Fica no registo de emails (sem o link, que é uma chave de entrada).
+create or replace function contas_registar(p_tipo text, p_para text, p_nome text, p_ok bool, p_erro text default null) returns void
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+begin
+  insert into emails (tipo, para, dados, estado, tentativas, erro, enviado_em)
+  values (p_tipo, p_para, jsonb_build_object('nome', p_nome), case when p_ok then 'enviado' else 'erro' end, 1,
+          left(p_erro, 500), case when p_ok then now() end);
 end $$;
 
 -- ---------------------------------------------------------------------

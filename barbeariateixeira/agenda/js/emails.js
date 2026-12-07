@@ -218,3 +218,41 @@ export function montarEmail(tipo, d, { agora = new Date() } = {}) {
   ].join('\n').replace(/\n{3,}/g, '\n\n');
   return { assunto: e.assunto, html, texto, ics: e.ics || null };
 }
+
+// ---------------------------------------------------------------- contas da equipa
+// Convite (o dono junta alguém à app) e palavra-passe nova. O link é de entrada única e caduca.
+// d = { nome, de, link, negocio }
+export function emailConta(tipo, d) {
+  const n = d.negocio || {};
+  const nomeLoja = n.nome || 'Barbearia Teixeira';
+  const ola = `Olá, ${esc(primeiro(d.nome))}.`;
+  const aviso = linha(`<p style="margin:4px 0 20px;color:${CINZA};font-size:14px">O link só funciona uma vez e caduca daqui a umas horas. `
+    + 'Se já não funcionar, pede outro. Se não estavas à espera deste email, podes ignorá-lo.</p>');
+  let e;
+  if (tipo === 'convite') {
+    e = {
+      assunto: `${d.de ? primeiro(d.de) : nomeLoja} juntou-te à agenda da ${nomeLoja}`,
+      previa: 'Cria a tua palavra-passe e entra na app da barbearia.',
+      titulo: 'Bem-vindo à equipa',
+      intro: `${ola} ${d.de ? `${esc(primeiro(d.de))} juntou-te` : 'Foste junto'} à agenda da ${esc(nomeLoja)}. `
+        + 'Toca no botão, escolhe uma palavra-passe e ficas com a app pronta a usar.',
+      corpo: linha(`<div style="padding:6px 0 10px">${botao(d.link, 'Criar palavra-passe e entrar')}</div>`)
+        + linha(`<p style="margin:0 0 6px;font-size:14px">Depois, guarda a app no ecrã do telemóvel: no iPhone, partilhar → «Adicionar ao ecrã principal»; no Android, menu → «Instalar app».</p>`)
+        + aviso,
+    };
+  } else if (tipo === 'recuperar') {
+    e = {
+      assunto: `Palavra-passe nova · ${nomeLoja}`,
+      previa: 'Escolhe uma palavra-passe nova para a agenda.',
+      titulo: 'Palavra-passe nova',
+      intro: `${ola} Pediram uma palavra-passe nova para a tua conta na agenda da ${esc(nomeLoja)}. Toca no botão para a escolher.`,
+      corpo: linha(`<div style="padding:6px 0 10px">${botao(d.link, 'Escolher palavra-passe')}</div>`) + aviso,
+    };
+  } else {
+    throw new Error(`Tipo de email desconhecido: ${tipo}`);
+  }
+  const html = pagina({ ...e, d: { negocio: n } });
+  const texto = [e.titulo, '', e.intro.replace(/<[^>]+>/g, ''), '', d.link, '',
+    'O link só funciona uma vez e caduca daqui a umas horas.', '', `${nomeLoja} · ${n.morada || ''} · ${n.telefone || ''}`].join('\n');
+  return { assunto: e.assunto, html, texto, ics: null };
+}

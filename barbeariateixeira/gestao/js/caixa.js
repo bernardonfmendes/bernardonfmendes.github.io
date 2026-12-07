@@ -7,7 +7,7 @@ import {
 import { DetalheMarcacao, Cobrar, VendaAvulsa } from './folhas.js';
 
 export function Caixa({ titulo }) {
-  const { abrir, versao, dono, mexeu } = useApp();
+  const { abrir, versao, pode, mexeu, eu } = useApp();
   const [dia, setDia] = useState(hojeISO());
   const [d, setD] = useState(null);
   const [erro, setErro] = useState(null);
@@ -33,7 +33,7 @@ export function Caixa({ titulo }) {
     <div class="conteudo">
       <${Demo} />
       <div style="max-width:720px;margin:0 auto;padding:14px 14px calc(var(--nav-h) + 40px)">
-        <p class="mut" style="font-weight:600">${tituloDia(dia)}${dono ? '' : ' · só as tuas vendas'}</p>
+        <p class="mut" style="font-weight:600">${tituloDia(dia)}${pode('caixa_toda') ? '' : ' · só as tuas vendas'}</p>
         ${erro ? html`<p class="erro">${erro}</p>` : !d ? html`<${Carregar} />` : html`
           <div class="cartao" style="padding:18px 18px 14px;margin-top:8px">
             <p class="mut peq-t">Entrou na caixa</p>
@@ -52,11 +52,11 @@ export function Caixa({ titulo }) {
               <div style="display:flex;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--l2)">
                 <button onClick=${() => abrir(DetalheMarcacao, { m })} style="flex:1;text-align:left;border:0;background:none;padding:0">
                   <b>${hora(m.inicio, TZ)} · ${m.nome}</b><br /><span class="mut peq-t">${m.servico}</span></button>
-                <button class="btn peq" onClick=${() => abrir(Cobrar, { m })}>Cobrar ${euros(m.preco_cent)}</button></div>`)}</div>` : null}
+                ${pode('cobrar') ? html`<button class="btn peq" onClick=${() => abrir(Cobrar, { m })}>Cobrar ${euros(m.preco_cent)}</button>` : html`<b>${euros(m.preco_cent)}</b>`}</div>`)}</div>` : null}
 
           <div style="display:flex;align-items:center;justify-content:space-between;margin:22px 0 8px">
             <p class="sec-t" style="margin:0">Registos</p>
-            <button class="btn sec peq" onClick=${() => abrir(VendaAvulsa, {})}>+ Venda sem marcação</button>
+            ${pode('cobrar') ? html`<button class="btn sec peq" onClick=${() => abrir(VendaAvulsa, {})}>+ Venda sem marcação</button>` : null}
           </div>
           ${erroA ? html`<p class="erro" role="alert" style="margin-bottom:8px">${erroA}</p>` : null}
           <div class="cartao" style="overflow:hidden">
@@ -70,7 +70,8 @@ export function Caixa({ titulo }) {
                 : anular === v.id ? html`<span class="btns"><button class="btn perigo peq" disabled=${a} onClick=${async () => {
                     try { await correr(() => rpc('gestao_anular_venda', { p_id: v.id }), 'Venda anulada'); setAnular(null); mexeu(); } catch { /* mostrado */ }
                   }}>Anular</button><button class="btn sec peq" onClick=${() => setAnular(null)}>Não</button></span>`
-                : html`<button class="ib" aria-label=${`Anular ${v.descricao}`} title="Anular" onClick=${() => setAnular(v.id)}><${Icone} n="desfazer" t="20" /></button>`}
+                : pode('anular_vendas') || (v.registado_por === eu.id && pode('cobrar'))
+                  ? html`<button class="ib" aria-label=${`Anular ${v.descricao}`} title="Anular" onClick=${() => setAnular(v.id)}><${Icone} n="desfazer" t="20" /></button>` : null}
             </div>`)}
           </div>
           <p class="mut peq-t" style="margin-top:14px">Registo interno da barbearia, para saber o que entrou. Não substitui a faturação no programa certificado.</p>

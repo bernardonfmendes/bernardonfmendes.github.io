@@ -172,7 +172,7 @@ create index if not exists vendas_marcacao on vendas (marcacao_id);
 -- Caixa de saída dos emails. A base de dados põe aqui; a função de envio tira e envia.
 create table if not exists emails (
   id            bigint generated always as identity primary key,
-  tipo          text not null check (tipo in ('confirmacao','alteracao','cancelamento','lembrete','regresso','avaliacao','aviso_equipa')),
+  tipo          text not null check (tipo in ('confirmacao','alteracao','cancelamento','lembrete','regresso','avaliacao','aviso_equipa','convite','recuperar')),
   para          text not null,
   marcacao_id   uuid references marcacoes(id) on delete set null,
   cliente_id    uuid references clientes(id)  on delete set null,
@@ -186,5 +186,23 @@ create table if not exists emails (
   criado_em     timestamptz not null default now()
 );
 create index if not exists emails_fila on emails (estado, enviar_depois);
+
+-- ---------------------------------------------------------------------
+-- Quem pode fazer o quê (7 dez 2026). O dono é um só e pode tudo; é ele quem
+-- convida os colaboradores e escolhe as permissões de cada um.
+-- Estas linhas também servem para atualizar uma base de dados já instalada.
+-- ---------------------------------------------------------------------
+-- Por omissão, um colaborador novo fica com as permissões de barbeiro (as que o Tomás tinha):
+-- vê e mexe na agenda de todos, vê os contactos, edita fichas e cobra; os números e as definições são do dono.
+alter table equipa add column if not exists permissoes jsonb not null
+  default '{"agenda_todos": true, "marcar_todos": true, "clientes_contactos": true, "clientes_editar": true, "cobrar": true}';
+alter table equipa add column if not exists acesso bool not null default true;     -- false = o dono tirou o acesso à app
+alter table equipa add column if not exists convidado_em timestamptz;              -- último convite enviado
+alter table equipa add column if not exists recuperar_em timestamptz;              -- último pedido de palavra-passe nova
+create unique index if not exists equipa_so_um_dono on equipa (papel) where papel = 'dono';
+create unique index if not exists equipa_email_unico on equipa (lower(email)) where email is not null;
+alter table emails drop constraint if exists emails_tipo_check;
+alter table emails add constraint emails_tipo_check
+  check (tipo in ('confirmacao','alteracao','cancelamento','lembrete','regresso','avaliacao','aviso_equipa','convite','recuperar'));
 
 insert into definicoes (id) values (1) on conflict (id) do nothing;
