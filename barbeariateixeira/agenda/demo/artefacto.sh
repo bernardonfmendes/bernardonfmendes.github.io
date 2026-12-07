@@ -10,6 +10,11 @@ cp -r index.html img fonts gestao "$D"/
 rm -f "$D"/gestao/sw.js
 mkdir -p "$D"/agenda/vendor
 cp -r agenda/js agenda/gerir "$D"/agenda/
+# a demonstração corre sempre com dados inventados, mesmo depois de o config.js apontar para a Supabase verdadeira
+cat > "$D"/agenda/js/config.js <<'CFG'
+export const CONFIG = { supabaseUrl: '', supabaseChave: '' };
+export const MODO_DEMO = true;
+CFG
 cp agenda/vendor/preact.js "$D"/agenda/vendor/
 cp -r agenda/vendor/pglite "$D"/agenda/vendor/
 rm "$D"/agenda/vendor/pglite/pglite.data

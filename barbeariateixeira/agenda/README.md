@@ -39,9 +39,9 @@ Demonstração local: `demo/montar.sh` (copia a PGlite para `vendor/pglite/`, qu
 - Gmail da barbearia: ligar a verificação em dois passos e criar uma **palavra-passe de aplicação** (Conta Google → Segurança → Palavras-passe de apps). Guardar as 16 letras.
 - Criar conta na Supabase com o Gmail da barbearia → organização "Barbearia Teixeira" (plano Free) → projeto `agenda`, região **Europe (Ireland)**. Juntar o Bernardo à equipa como *Developer* (para não contar para o limite de projetos grátis dele).
 
-**2. Base de dados** (SQL Editor, por esta ordem; **não** correr nada de `sql/demo/`)
-- `01_esquema.sql`, `02_funcoes.sql`, `03_permissoes.sql`, `05_dados_teixeira.sql`.
-- Confirmar: `select conname from pg_constraint where conname = 'sem_sobreposicao';` tem de devolver uma linha.
+**2. Base de dados** (SQL Editor; **não** correr nada de `sql/demo/`)
+- O mais simples: `agenda/sql/juntar.sh > instalar.sql` e colar esse ficheiro inteiro no SQL Editor. Junta 01, 02, 03 e 05 numa só transação (se falhar, não fica nada a meio), recusa correr duas vezes e acaba com uma linha de resumo: 10 serviços, 2 na equipa, 20 períodos de horário, 0 tabelas abertas, "Instalado".
+- Ou, à mão e por esta ordem: `01_esquema.sql`, `02_funcoes.sql`, `03_permissoes.sql`, `05_dados_teixeira.sql`. Confirmar: `select conname from pg_constraint where conname = 'sem_sobreposicao';` tem de devolver uma linha.
 
 **3. Contas da equipa** (Authentication)
 - Desligar "Allow new users to sign up".
