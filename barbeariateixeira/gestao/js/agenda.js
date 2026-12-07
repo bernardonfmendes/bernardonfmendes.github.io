@@ -6,7 +6,7 @@ import {
 } from './ui.js';
 import { DetalheMarcacao, NovaMarcacao, Bloquear, DetalheBloqueio, AcoesRapidas } from './folhas.js';
 
-const PPM = 1.6;                    // píxeis por minuto (1 h = 96 px)
+const PPM = 2;                      // píxeis por minuto (1 h = 120 px)
 const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 const lerS = (k, d) => { try { return sessionStorage.getItem(k) ?? d; } catch { return d; } };
 const guardarS = (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* nada */ } };
@@ -43,12 +43,19 @@ const CSS = `
 .gr-horas,.gr-col{margin-top:12px}
 .gr-horas{position:relative}
 .gr-horas span{position:absolute;right:7px;transform:translateY(-50%);font-size:12px;font-weight:600;color:var(--m);font-variant-numeric:tabular-nums}
-.gr-col{position:relative;border-left:1px solid #E3E8EC;cursor:copy}
-.gr-fora{position:absolute;left:0;right:0;background:#F2F4F6}
-.gr-trab{position:absolute;left:0;right:0;background:#fff}
+.gr-col{position:relative;border-left:1px solid #E3E8EC}
+.gr-fora{position:absolute;left:0;right:0;background:#DCE2E7;display:flex;justify-content:center;padding-top:6px;font-size:12px;font-weight:600;color:#6B8092;overflow:hidden}
 .gr-linhas{position:absolute;inset:0;pointer-events:none}
-.gr-b{position:absolute;left:4px;right:4px;border-radius:7px;padding:5px 8px;overflow:hidden;font-size:13px;line-height:1.25;cursor:pointer;
-  background:repeating-linear-gradient(135deg,#E1E7EC 0 6px,#EDF1F4 6px 12px);color:#3C5466;border:0;text-align:left}
+.gr-linhas i{position:absolute;left:0;right:0;height:1px;background:#D3DBE1}
+.gr-linhas i.meia{background:#EDF1F4}
+.gr-livre{position:absolute;left:4px;right:4px;z-index:1;display:flex;align-items:flex-start;padding:0 6px;border:0;border-radius:6px;text-align:left;cursor:pointer;
+  background:repeating-linear-gradient(135deg,#B9C4CD 0 2px,#E7EBEF 2px 9px);box-shadow:inset 0 0 0 1px #CDD6DD;transition:box-shadow .12s,transform .12s}
+.gr-livre span{margin-top:4px;padding:2px 6px;border-radius:4px;background:rgba(248,250,251,.94);font:600 12px/1.1 var(--body);color:#4D6375;font-variant-numeric:tabular-nums}
+.gr-livre:hover{box-shadow:inset 0 0 0 2px var(--n)}
+.gr-livre:active{transform:scale(.98)}
+.gr-livre.passado{opacity:.4}
+.gr-b{position:absolute;left:4px;right:4px;z-index:2;border-radius:7px;padding:5px 8px;overflow:hidden;font-size:13px;line-height:1.25;cursor:pointer;
+  background:#D5E1EB;color:#24445C;border:1.5px dashed #7F96AA;text-align:left}
 .gr-b b{font-weight:600}
 .gr-m{position:absolute;left:4px;right:4px;z-index:2;display:block;padding:5px 8px 4px 11px;border:1px solid #DCE3E8;border-radius:7px;background:#fff;text-align:left;overflow:hidden;
   box-shadow:inset 4px 0 0 var(--c);font-size:13px;line-height:1.25;cursor:pointer}
@@ -125,14 +132,14 @@ export function Agenda({ titulo }) {
   const previsto = ativas.reduce((s, x) => s + x.preco_cent, 0);
   const hoje = hojeISO();
 
-  // limites do dia: do primeiro turno ao último, a horas certas
+  // limites do dia: da hora de abrir à hora de fechar (as marcações fora de horas alargam-nos)
   const turnos = (dados?.horarios || []).filter((h) => h.dia_semana === dowISO(dia) && visiveis.some((e) => e.id === h.equipa_id));
   const minDe = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
   let ini = turnos.length ? Math.min(...turnos.map((t) => minDe(t.inicio))) : 9 * 60;
   let fim = turnos.length ? Math.max(...turnos.map((t) => minDe(t.fim))) : 19 * 60;
   for (const x of doDia) { ini = Math.min(ini, minutosDoDia(x.inicio)); fim = Math.max(fim, minutosDoDia(x.inicio) + x.duracao_min); }
-  ini = Math.floor(ini / 60) * 60;
-  fim = Math.min(24 * 60, Math.ceil(fim / 60) * 60);
+  ini = Math.max(0, ini);
+  fim = Math.min(24 * 60, fim);
   const altura = (fim - ini) * PPM;
   const agoraMin = minutosDoDia(new Date(agora).toISOString());
 
@@ -145,12 +152,38 @@ export function Agenda({ titulo }) {
     else if (c) c.scrollTop = 0;
   }, [dados, dia, vista]);
 
-  const clicarColuna = (e, membro) => {
-    if (e.target !== e.currentTarget && !e.target.classList.contains('gr-trab') && !e.target.classList.contains('gr-fora')) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const min = ini + Math.floor((e.clientY - r.top) / PPM / (eu.passo_min || 15)) * (eu.passo_min || 15);
-    abrir(AcoesRapidas, { dia, minutos: min, equipa_id: membro.id });
+  // espaços livres de cada barbeiro, cortados em botões de passo_min (alinhados ao relógio)
+  const passo = eu.passo_min || 15;
+  const livres = (membro, tr) => {
+    const ocup = [
+      ...doDia.filter((x) => x.equipa_id === membro.id && x.estado !== 'cancelada')
+        .map((x) => [minutosDoDia(x.inicio), minutosDoDia(x.inicio) + x.duracao_min]),
+      ...bloqDia.filter((b) => !b.equipa_id || b.equipa_id === membro.id)
+        .map((b) => [diaISO(b.inicio) < dia ? 0 : minutosDoDia(b.inicio), diaISO(b.fim) > dia ? 24 * 60 : (minutosDoDia(b.fim) || 24 * 60)]),
+    ].sort((p, q) => p[0] - q[0]);
+    const slots = [];
+    for (const t of tr) {
+      let k = minDe(t.inicio);
+      const fimT = minDe(t.fim);
+      while (k < fimT) {
+        const o = ocup.find(([a0, a1]) => a0 <= k && a1 > k);
+        if (o) { k = o[1]; continue; }
+        const prox = Math.min(fimT, (Math.floor(k / passo) + 1) * passo, ...ocup.filter(([a0]) => a0 > k).map(([a0]) => a0));
+        slots.push([k, prox]);
+        k = prox;
+      }
+    }
+    return slots;
   };
+  const foraDoHorario = (tr) => {
+    const ts = [...tr].map((t) => [minDe(t.inicio), minDe(t.fim)]).sort((p, q) => p[0] - q[0]);
+    const r = [];
+    let k = ini;
+    for (const [a0, a1] of ts) { if (a0 > k) r.push([k, a0]); k = Math.max(k, a1); }
+    if (k < fim) r.push([k, fim]);
+    return ts.length ? r : [[ini, fim]];
+  };
+  const fmtH = (m) => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
 
   const mostrarMarcacao = (x, curta) => {
     const cor = membros.find((e) => e.id === x.equipa_id)?.cor || '#FECC17';
@@ -221,14 +254,20 @@ export function Agenda({ titulo }) {
         ${visiveis.map((e) => html`<div><span class="bola" style=${`background:${e.cor}`}></span>${e.nome.split(' ')[0]}</div>`)}
       </div>
       <div class="gr-horas" style=${`height:${altura}px`}>
-        ${Array.from({ length: (fim - ini) / 60 + 1 }, (_, i) => html`<span style=${`top:${i * 60 * PPM}px`}>${(ini / 60 + i)}h</span>`)}
+        ${[ini, ...Array.from({ length: 25 }, (_, h) => h * 60).filter((m) => m > ini && m <= fim)].map((m) => html`<span style=${`top:${(m - ini) * PPM}px`}>${fmtH(m)}</span>`)}
       </div>
       ${visiveis.map((e) => {
         const tr = turnos.filter((t) => t.equipa_id === e.id);
-        return html`<div class="gr-col" style=${`height:${altura}px`} onClick=${(ev) => clicarColuna(ev, e)} aria-label=${`Coluna de ${e.nome}`}>
-          <div class="gr-fora" style=${`top:0;height:${altura}px`}></div>
-          ${tr.map((t) => html`<div class="gr-trab" style=${`top:${(minDe(t.inicio) - ini) * PPM}px;height:${(minDe(t.fim) - minDe(t.inicio)) * PPM}px`}></div>`)}
-          <div class="gr-linhas" style=${`background:repeating-linear-gradient(to bottom,#D3DBE1 0 1px,transparent 1px ${60 * PPM}px),repeating-linear-gradient(to bottom,#F0F3F5 0 1px,transparent 1px ${30 * PPM}px)`}></div>
+        return html`<div class="gr-col" style=${`height:${altura}px`}>
+          ${foraDoHorario(tr).map(([a0, a1]) => html`
+            <div class="gr-fora" style=${`top:${(a0 - ini) * PPM}px;height:${(a1 - a0) * PPM}px`}>${(a1 - a0) >= 30 ? 'Fora do horário' : ''}</div>`)}
+          <div class="gr-linhas">${Array.from({ length: 49 }, (_, i) => i * 30).filter((m) => m > ini && m < fim).map((m) => html`
+            <i class=${m % 60 ? 'meia' : ''} style=${`top:${(m - ini) * PPM}px`}></i>`)}</div>
+          ${livres(e, tr).map(([a0, a1]) => html`<button type="button" class=${`gr-livre${dia < hoje || (dia === hoje && a1 <= agoraMin) ? ' passado' : ''}`}
+              style=${`top:${(a0 - ini) * PPM + 1}px;height:${Math.max(6, (a1 - a0) * PPM - 2)}px`}
+              aria-label=${`Livre às ${fmtH(a0)} com ${e.nome.split(' ')[0]}: marcar ou bloquear`}
+              onClick=${() => abrir(AcoesRapidas, { dia, minutos: a0, equipa_id: e.id })}>
+            ${(a1 - a0) * PPM >= 20 ? html`<span>${Math.floor(a0 / 60)}h${String(a0 % 60).padStart(2, '0')}</span>` : null}</button>`)}
           ${tr.length === 0 ? html`<span class="gr-fechado">Não trabalha</span>` : null}
           ${bloqDia.filter((b) => !b.equipa_id || b.equipa_id === e.id).map((b) => {
             const a = Math.max(ini, diaISO(b.inicio) < dia ? 0 : minutosDoDia(b.inicio));
@@ -237,7 +276,7 @@ export function Agenda({ titulo }) {
             return html`<button type="button" class="gr-b" style=${`top:${(a - ini) * PPM}px;height:${(z - a) * PPM - 2}px`}
               onClick=${(ev) => { ev.stopPropagation(); abrir(DetalheBloqueio, { b }); }}><${Icone} n="cadeado" t="13" /> <b>${b.motivo || 'Bloqueado'}</b></button>`;
           })}
-          ${doDia.filter((x) => x.equipa_id === e.id).map((x) => mostrarMarcacao(x, x.duracao_min * PPM < 34))}
+          ${doDia.filter((x) => x.equipa_id === e.id).map((x) => mostrarMarcacao(x, x.duracao_min * PPM < 36))}
           ${dia === hoje && agoraMin >= ini && agoraMin <= fim ? html`<div class="gr-agora" style=${`top:${(agoraMin - ini) * PPM}px`}></div>` : null}
         </div>`;
       })}

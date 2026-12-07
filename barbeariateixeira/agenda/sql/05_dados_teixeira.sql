@@ -26,14 +26,14 @@ insert into equipa (id, nome, papel, faz_cortes, cor, email, ordem) values
   ('00000000-0000-4000-a000-000000000002', 'Tomás Figueiredo', 'barbeiro', true, '#5FB0E6', null, 20)
 on conflict (id) do update set nome = excluded.nome, papel = excluded.papel, cor = excluded.cor, ordem = excluded.ordem;
 
--- Horário da loja (segunda à tarde, terça a sexta todo o dia, sábado de manhã)
+-- Horário da loja, igual ao da Google: segunda 13h–19h, terça a sexta 9h30–19h, sábado 10h–13h
 delete from horarios where equipa_id in ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-a000-000000000002');
 insert into horarios (equipa_id, dia_semana, inicio, fim)
 select e.id, h.dia, h.ini::time, h.fim::time
   from (values ('00000000-0000-4000-a000-000000000001'::uuid), ('00000000-0000-4000-a000-000000000002'::uuid)) e(id)
  cross join (values (1, '13:00', '19:00'),
                     (2, '09:30', '19:00'), (3, '09:30', '19:00'), (4, '09:30', '19:00'), (5, '09:30', '19:00'),
-                    (6, '09:30', '13:30')) h(dia, ini, fim);
+                    (6, '10:00', '13:00')) h(dia, ini, fim);
 
 insert into servicos (id, nome, descricao, categoria, duracao_min, preco_cent, destaque, ordem) values
   ('00000000-0000-4000-b000-000000000001', 'Corte clássico ou moda',        'Adaptado ao teu estilo, clássico ou tendência.',                         'Cabelo',         20, 1700, false, 10),

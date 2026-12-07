@@ -71,7 +71,7 @@ begin
   h := publico_horas(current_setting('t.corte')::uuid, null, current_setting('t.dom')::date);
   perform pg_temp.ok(jsonb_array_length(h) = 0, 'domingo fechado');
   h := publico_horas(current_setting('t.brasao')::uuid, null, current_setting('t.sab')::date);
-  perform pg_temp.ok(h -> -1 ->> 'hora' = '12:30', 'sábado: Brasão (60 min) até às 12h30, veio ' || (h -> -1 ->> 'hora'));
+  perform pg_temp.ok(h -> -1 ->> 'hora' = '12:00' and h -> 0 ->> 'hora' = '10:00', 'sábado 10h–13h: Brasão (60 min) das 10h00 às 12h00, veio ' || (h -> 0 ->> 'hora') || '–' || (h -> -1 ->> 'hora'));
   perform pg_temp.ok(publico_horas(current_setting('t.corte')::uuid, null, current_date + 400) = '[]', 'fora da janela de marcação');
   perform pg_temp.ok(publico_horas(current_setting('t.corte')::uuid, null, current_date - 1) = '[]', 'no passado');
 end $$;
@@ -159,23 +159,23 @@ end $$;
 -- 6. Limites e clientes bloqueados ------------------------------------------------------
 do $$
 begin
-  perform publico_marcar(current_setting('t.corte')::uuid, null, pg_temp.hora(current_setting('t.sab'), '09:30'), 'Carla', '913000003', 'carla@exemplo.pt');
   perform publico_marcar(current_setting('t.corte')::uuid, null, pg_temp.hora(current_setting('t.sab'), '10:00'), 'Carla', '913000003', 'carla@exemplo.pt');
   perform publico_marcar(current_setting('t.corte')::uuid, null, pg_temp.hora(current_setting('t.sab'), '10:30'), 'Carla', '913000003', 'carla@exemplo.pt');
+  perform publico_marcar(current_setting('t.corte')::uuid, null, pg_temp.hora(current_setting('t.sab'), '11:00'), 'Carla', '913000003', 'carla@exemplo.pt');
   perform pg_temp.espera_erro(format('select publico_marcar(%L, null, %L, %L, %L, %L)', current_setting('t.corte'),
-    pg_temp.hora(current_setting('t.sab'), '11:00'), 'Carla', '913000003', 'carla@exemplo.pt'), 'limite');
+    pg_temp.hora(current_setting('t.sab'), '11:30'), 'Carla', '913000003', 'carla@exemplo.pt'), 'limite');
   update clientes set bloqueado = true where telemovel = '+351912000002';
   perform pg_temp.espera_erro(format('select publico_marcar(%L, null, %L, %L, %L, %L)', current_setting('t.corte'),
-    pg_temp.hora(current_setting('t.sab'), '11:00'), 'Bruno', '912000002', 'bruno@exemplo.pt'), 'bloqueado');
+    pg_temp.hora(current_setting('t.sab'), '11:30'), 'Bruno', '912000002', 'bruno@exemplo.pt'), 'bloqueado');
   perform pg_temp.espera_erro(format('select publico_marcar(%L, null, %L, %L, %L, %L)', current_setting('t.corte'),
-    pg_temp.hora(current_setting('t.sab'), '11:00'), 'D', '914000004', 'd@exemplo.pt'), 'nome');
+    pg_temp.hora(current_setting('t.sab'), '11:30'), 'D', '914000004', 'd@exemplo.pt'), 'nome');
   perform pg_temp.espera_erro(format('select publico_marcar(%L, null, %L, %L, %L, %L)', current_setting('t.corte'),
-    pg_temp.hora(current_setting('t.sab'), '11:00'), 'Diana', '123', 'd@exemplo.pt'), 'telemovel');
+    pg_temp.hora(current_setting('t.sab'), '11:30'), 'Diana', '123', 'd@exemplo.pt'), 'telemovel');
   perform pg_temp.espera_erro(format('select publico_marcar(%L, null, %L, %L, %L, %L)', current_setting('t.corte'),
-    pg_temp.hora(current_setting('t.sab'), '11:00'), 'Diana', '914000004', 'diana'), 'email');
+    pg_temp.hora(current_setting('t.sab'), '11:30'), 'Diana', '914000004', 'diana'), 'email');
   -- hora que não está na grelha nem encostada a nada
   perform pg_temp.espera_erro(format('select publico_marcar(%L, null, %L, %L, %L, %L)', current_setting('t.corte'),
-    pg_temp.hora(current_setting('t.sab'), '11:07'), 'Diana', '914000004', 'd@exemplo.pt'), 'hora_ocupada');
+    pg_temp.hora(current_setting('t.sab'), '11:37'), 'Diana', '914000004', 'd@exemplo.pt'), 'hora_ocupada');
 end $$;
 
 -- 7. Lembretes, opinião e envio ---------------------------------------------------------------
