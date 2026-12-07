@@ -6,7 +6,7 @@ import {
 } from './ui.js';
 import { DetalheMarcacao, NovaMarcacao, Bloquear, DetalheBloqueio, AcoesRapidas } from './folhas.js';
 
-const PPM = 2;                      // píxeis por minuto (1 h = 120 px)
+const PPM = 3;                      // píxeis por minuto (1 h = 180 px): 15 min chegam para hora, nome e corte
 const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 const lerS = (k, d) => { try { return sessionStorage.getItem(k) ?? d; } catch { return d; } };
 const guardarS = (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* nada */ } };
@@ -58,16 +58,17 @@ const CSS = `
 .gr-b{position:absolute;left:4px;right:4px;z-index:2;border-radius:7px;padding:5px 8px;overflow:hidden;font-size:13px;line-height:1.25;cursor:pointer;
   background:#D5E1EB;color:#24445C;border:1.5px dashed #7F96AA;text-align:left}
 .gr-b b{font-weight:600}
-.gr-m{position:absolute;left:4px;right:4px;z-index:2;display:block;padding:5px 8px 4px 11px;border:1px solid #DCE3E8;border-radius:7px;background:#fff;text-align:left;overflow:hidden;
-  box-shadow:inset 4px 0 0 var(--c);font-size:13px;line-height:1.25;cursor:pointer}
+.gr-m{position:absolute;left:3px;right:3px;z-index:2;display:flex;flex-direction:column;justify-content:flex-start;gap:1px;padding:4px 6px 3px 10px;border:1px solid #DCE3E8;border-radius:7px;
+  background:#fff;text-align:left;overflow:hidden;box-shadow:inset 4px 0 0 var(--c);line-height:1.15;cursor:pointer}
 .gr-m:hover{border-color:#9FB0BD}
-.gr-m .t{display:flex;gap:5px;align-items:center;color:var(--m);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.gr-m .t svg{width:13px;height:13px;flex:none}
-.gr-m .c{display:block;font-weight:600;font-size:14px;color:var(--n);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gr-m .s{display:block;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gr-m.curta{display:flex;gap:6px;align-items:center;white-space:nowrap;padding-top:0;padding-bottom:0}
-.gr-m.curta .t{flex:none}
-.gr-m.curta .c{display:inline;font-size:13px;min-width:0}
+.gr-m .l{display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap}
+.gr-m .h{flex:none;font-weight:700;font-size:13px;color:#24445C;font-variant-numeric:tabular-nums}
+.gr-m .c{flex:1;min-width:0;font-weight:600;font-size:14px;color:var(--n);overflow:hidden;text-overflow:ellipsis}
+.gr-m .s{flex:1;min-width:0;font-size:13px;color:#4D6375;overflow:hidden;text-overflow:ellipsis}
+.gr-m .v{flex:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--n);white-space:normal;overflow-wrap:anywhere}
+.gr-m .i{flex:none;display:flex;gap:4px;align-self:center;margin-left:auto;color:var(--m)}
+.gr-m .i svg{width:13px;height:13px}
+.gr-m.curta{flex-direction:row;align-items:center;gap:6px;padding-top:0;padding-bottom:0}
 .gr-m.concluida{background:#F3F9F5}
 .gr-m.faltou{background:#FDF1F0}
 .gr-m.faltou .c{text-decoration:line-through;color:#8C1D18}
@@ -189,23 +190,35 @@ export function Agenda({ titulo }) {
   };
   const fmtH = (m) => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
 
-  const mostrarMarcacao = (x, curta) => {
+  const mostrarMarcacao = (x) => {
     const cor = membros.find((e) => e.id === x.equipa_id)?.cor || '#FECC17';
     const passada = new Date(x.fim) < agora;
     const cobrar = (x.estado === 'marcada' && new Date(x.inicio) < agora) || (x.estado === 'concluida' && !x.cobrada);
-    const cls = `gr-m ${x.estado}${curta ? ' curta' : ''}${passada ? ' passada' : ''}${cobrar ? ' cobrar' : ''}`;
     const rot = `${hora(x.inicio, TZ)}, ${x.nome}, ${x.servico}${x.estado !== 'marcada' ? ', ' + x.estado : ''}${cobrar ? ', por cobrar' : ''}`;
     const top = (minutosDoDia(x.inicio) - ini) * PPM;
     const h = Math.max(22, x.duracao_min * PPM - 2);
+    // Sempre as três coisas: hora, nome e corte. Com altura para 3 linhas (20 min ou mais), cada uma tem a sua
+    // linha e o nome e o corte podem ocupar mais do que uma; nas de 15 min, hora e nome na 1.ª linha e o corte na 2.ª.
+    const icones = html`<span class="i">
+      ${x.origem === 'online' ? html`<${Icone} n="online" />` : null}
+      ${x.notas_cliente || x.cliente_notas || x.notas_internas ? html`<${Icone} n="nota" />` : null}
+      ${x.estado === 'concluida' && x.cobrada ? html`<${Icone} n="ok" style="color:var(--ok)" />` : null}</span>`;
+    const disp = h - 9;                                     // tira a borda e o espaço de dentro
+    const LH = 15, LN = 16.1, LS = 15;                      // altura de uma linha: hora, nome, corte
+    const pilha = disp >= LH + LN + LS + 2;
+    const linhasNome = disp >= LH + 2 * LN + LS + 3 ? 2 : 1;
+    const linhasCorte = Math.max(1, Math.floor((disp - LH - LN * linhasNome - 3) / LS));
+    const cls = `gr-m ${x.estado}${!pilha && disp < LN + LS + 1 ? ' curta' : ''}${passada ? ' passada' : ''}${cobrar ? ' cobrar' : ''}`;
     return html`<button type="button" class=${cls} style=${`top:${top}px;height:${h}px;--c:${cor}`} aria-label=${rot}
         onClick=${() => abrir(DetalheMarcacao, { m: x })}>
-      ${curta
-        ? html`<span class="t">${hora(x.inicio, TZ)}</span><span class="c">${x.nome}</span>`
-        : html`<span class="t">${hora(x.inicio, TZ)}–${hora(x.fim, TZ)}
-            ${x.origem === 'online' ? html`<${Icone} n="online" title="Marcada online" />` : null}
-            ${x.notas_cliente || x.cliente_notas || x.notas_internas ? html`<${Icone} n="nota" />` : null}
-            ${x.estado === 'concluida' && x.cobrada ? html`<${Icone} n="ok" style="color:var(--ok)" />` : null}</span>
-          <span class="c">${x.nome}</span>${h >= 52 ? html`<span class="s">${x.servico}</span>` : null}`}
+      ${pilha
+        ? html`<span class="l"><span class="h">${hora(x.inicio, TZ)}–${hora(x.fim, TZ)}</span>${icones}</span>
+          <span class="c v" style=${`--n:${linhasNome}`}>${x.nome}</span>
+          <span class="s v" style=${`--n:${linhasCorte}`}>${x.servico}</span>`
+        : disp >= LN + LS + 1
+          ? html`<span class="l"><span class="h">${hora(x.inicio, TZ)}</span><span class="c">${x.nome}</span></span>
+            <span class="l"><span class="s">${x.servico}</span>${icones}</span>`
+          : html`<span class="h">${hora(x.inicio, TZ)}</span><span class="c">${x.nome}</span><span class="s">${x.servico}</span>`}
     </button>`;
   };
 
@@ -251,8 +264,8 @@ export function Agenda({ titulo }) {
           <span></span></button>`)}
     </div>`;
   } else {
-    const colunas = `48px repeat(${visiveis.length}, minmax(${visiveis.length > 2 ? 110 : 140}px, 1fr))`;
-    corpo = html`<div class="gr" style=${`grid-template-columns:${colunas};min-width:${48 + visiveis.length * 110}px`}>
+    const colunas = `44px repeat(${visiveis.length}, minmax(${visiveis.length > 2 ? 110 : 140}px, 1fr))`;
+    corpo = html`<div class="gr" style=${`grid-template-columns:${colunas};min-width:${44 + visiveis.length * 110}px`}>
       <div class="gr-cab" style=${`grid-column:1/-1;grid-template-columns:${colunas}`}>
         <div></div>
         ${visiveis.map((e) => html`<div><span class="bola" style=${`background:${e.cor}`}></span>${e.nome.split(' ')[0]}</div>`)}
@@ -282,7 +295,7 @@ export function Agenda({ titulo }) {
             return html`<button type="button" class="gr-b" style=${`top:${(a - ini) * PPM}px;height:${(z - a) * PPM - 2}px`}
               onClick=${(ev) => { ev.stopPropagation(); abrir(DetalheBloqueio, { b }); }}><${Icone} n="cadeado" t="13" /> <b>${b.motivo || 'Bloqueado'}</b></button>`;
           })}
-          ${doDia.filter((x) => x.equipa_id === e.id).map((x) => mostrarMarcacao(x, x.duracao_min * PPM < 36))}
+          ${doDia.filter((x) => x.equipa_id === e.id).map((x) => mostrarMarcacao(x))}
           ${dia === hoje && agoraMin >= ini && agoraMin <= fim ? html`<div class="gr-agora" style=${`top:${(agoraMin - ini) * PPM}px`}></div>` : null}
         </div>`;
       })}
