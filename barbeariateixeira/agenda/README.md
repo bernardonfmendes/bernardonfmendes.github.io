@@ -61,7 +61,7 @@ Demonstração local: `demo/montar.sh` (copia a PGlite para `vendor/pglite/`, qu
 
 **6. Ligar o site e a app**: preencher `js/config.js` (URL do projeto e chave publicável). Sem isto, continua em demonstração.
 
-**7. Rever com o Miguel na app** (Mais): horários reais e pausas de almoço, tempos e preços, antecedência e limite para cancelar, email de aviso de cada marcação online, link da Google para pedir opiniões (e ligar a opção).
+**7. Rever com o Miguel na app** (Mais). Já vêm do Miguel (7 dez) e estão no `05_dados_teixeira.sql`: pausa das 13h30 às 15h (terça a sexta), marcar online até 30 min antes, mudar ou cancelar até 1 h antes. Falta confirmar: a pausa à segunda e o sábado (Google 10h–13h, Cylex 10h–16h), tempos e preços, email de aviso de cada marcação online, link da Google para pedir opiniões (e ligar a opção).
 
 **8. Testar a sério**: marcar no site com o email do Bernardo (chega a confirmação?), ver a marcação aparecer sozinha na app noutro telemóvel, mudar e cancelar pelo link, cobrar, ver a caixa e os relatórios.
 

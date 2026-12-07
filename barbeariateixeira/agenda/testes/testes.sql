@@ -65,7 +65,9 @@ begin
   h := publico_horas(current_setting('t.corte')::uuid, current_setting('t.miguel')::uuid, current_setting('t.ter')::date);
   perform pg_temp.ok(h -> 0 ->> 'hora' = '09:30', 'terça começa às 9h30, veio ' || (h -> 0 ->> 'hora'));
   perform pg_temp.ok(h -> -1 ->> 'hora' = '18:30', 'último corte de 20 min às 18h30, veio ' || (h -> -1 ->> 'hora'));
-  perform pg_temp.ok(jsonb_array_length(h) = 37, 'terça: 37 começos de 15 em 15 min, vieram ' || jsonb_array_length(h));
+  perform pg_temp.ok(jsonb_array_length(h) = 30, 'terça com pausa das 13h30 às 15h: 15 começos de manhã e 15 à tarde, vieram ' || jsonb_array_length(h));
+  perform pg_temp.ok(h @> '[{"hora":"13:00"}]' and not h @> '[{"hora":"13:15"}]', 'pausa: o corte de 20 min das 13h00 cabe antes da pausa, o das 13h15 já não');
+  perform pg_temp.ok(not h @> '[{"hora":"14:00"}]' and h @> '[{"hora":"15:00"}]', 'pausa: nada às 14h00, volta às 15h00');
   h := publico_horas(current_setting('t.corte')::uuid, null, current_setting('t.ter')::date);
   perform pg_temp.ok(jsonb_array_length(h -> 0 -> 'equipa') = 2, 'tanto faz: os dois livres às 9h30');
   h := publico_horas(current_setting('t.corte')::uuid, null, current_setting('t.dom')::date);
@@ -149,9 +151,9 @@ begin
   perform pg_temp.espera_erro(format('select publico_cancelar(%L)', current_setting('t.token1')), 'estado');
   perform pg_temp.espera_erro('select publico_ver(''abc'')', 'token');
   perform pg_temp.espera_erro(format('select publico_ver(%L)', repeat('0', 64)), 'token');
-  -- marcação para daqui a 1 h já não se cancela online
+  -- limite de 1 h: daqui a 50 min já não se cancela online
   insert into marcacoes (equipa_id, periodo, servico_nome, preco_cent, duracao_min, nome, token)
-  values (current_setting('t.tomas')::uuid, tstzrange(now() + interval '1 hour', now() + interval '80 minutes'),
+  values (current_setting('t.tomas')::uuid, tstzrange(now() + interval '50 minutes', now() + interval '70 minutes'),
           'Corte', 1700, 20, 'Tardio', repeat('a', 64));
   perform pg_temp.espera_erro(format('select publico_cancelar(%L)', repeat('a', 64)), 'tarde');
 end $$;

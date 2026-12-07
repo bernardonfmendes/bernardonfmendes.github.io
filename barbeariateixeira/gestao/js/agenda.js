@@ -184,9 +184,10 @@ export function Agenda({ titulo }) {
     const ts = [...tr].map((t) => [minDe(t.inicio), minDe(t.fim)]).sort((p, q) => p[0] - q[0]);
     const r = [];
     let k = ini;
-    for (const [a0, a1] of ts) { if (a0 > k) r.push([k, a0]); k = Math.max(k, a1); }
-    if (k < fim) r.push([k, fim]);
-    return ts.length ? r : [[ini, fim]];
+    // o intervalo entre dois períodos do mesmo dia é a pausa (almoço); antes do 1.º e depois do último é fora do horário
+    ts.forEach(([a0, a1], i) => { if (a0 > k) r.push([k, a0, i ? 'Pausa' : 'Fora do horário']); k = Math.max(k, a1); });
+    if (k < fim) r.push([k, fim, 'Fora do horário']);
+    return ts.length ? r : [[ini, fim, 'Fora do horário']];
   };
   const fmtH = (m) => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
 
@@ -277,8 +278,8 @@ export function Agenda({ titulo }) {
         const tr = turnos.filter((t) => t.equipa_id === e.id);
         const lv = livres(e, tr);
         return html`<div class="gr-col" style=${`height:${altura}px`}>
-          ${foraDoHorario(tr).map(([a0, a1]) => html`
-            <div class="gr-fora" style=${`top:${(a0 - ini) * PPM}px;height:${(a1 - a0) * PPM}px`}>${(a1 - a0) >= 30 ? 'Fora do horário' : ''}</div>`)}
+          ${foraDoHorario(tr).map(([a0, a1, rot]) => html`
+            <div class="gr-fora" style=${`top:${(a0 - ini) * PPM}px;height:${(a1 - a0) * PPM}px`}>${(a1 - a0) >= 15 ? rot : ''}</div>`)}
           <div class="gr-linhas">${Array.from({ length: 49 }, (_, i) => i * 30).filter((m) => m > ini && m < fim).map((m) => html`
             <i class=${m % 60 ? 'meia' : ''} style=${`top:${(m - ini) * PPM}px`}></i>`)}</div>
           ${lv.sobras.map(([a0, a1]) => html`<div class="gr-sobra" aria-hidden="true" style=${`top:${(a0 - ini) * PPM + 1}px;height:${Math.max(2, (a1 - a0) * PPM - 2)}px`}></div>`)}

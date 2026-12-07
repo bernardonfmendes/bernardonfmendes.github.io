@@ -275,7 +275,7 @@ h2{font-size:clamp(46px,6.4vw,84px);color:var(--ink)}
 .hours{list-style:none;margin:0;padding:0;align-self:start;border:2px solid var(--line);border-radius:4px}
 .hours li{display:flex;justify-content:space-between;gap:16px;padding:15px 20px;border-top:1px solid var(--line)}
 .hours li:first-child{border-top:0}
-.hours li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours li span:last-child{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .hours li.today{background:var(--yel);color:var(--navy);font-weight:600}
 .hours .cap{display:block;padding:16px 20px 4px;color:var(--mut);font-size:14px;border:0}
 @media (max-width:860px){.visit .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -294,7 +294,7 @@ h2{font-size:clamp(46px,6.4vw,84px);color:var(--ink)}
     </div>
     <ul class="hours" aria-label="Horário">
       <li data-d="1"><span>Segunda</span><span>13h00 – 19h00</span></li>
-      <li data-d="2 3 4 5"><span>Terça a sexta</span><span>9h30 – 19h00</span></li>
+      <li data-d="2 3 4 5"><span>Terça a sexta</span><span>9h30 – 13h30<br>15h00 – 19h00</span></li>
       <li data-d="6"><span>Sábado</span><span>10h00 – 13h00</span></li>
       <li data-d="0"><span>Domingo</span><span>Fechado</span></li>
       <li class="cap">Em feriados o horário pode mudar. A marcação online mostra sempre as vagas reais.</li>
@@ -369,7 +369,7 @@ h2{font-size:clamp(46px,6.4vw,84px);color:var(--ink)}
   <p class="bk-f">Dúvidas ou um pedido especial? <a href="tel:+351924424847">Liga 924&nbsp;424&nbsp;847</a></p>
 </dialog>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarberShop","name":"Barbearia Teixeira","telephone":"+351924424847","address":{"@type":"PostalAddress","streetAddress":"Rua Ernesto Veiga de Oliveira 10C","postalCode":"2780-052","addressLocality":"Oeiras","addressCountry":"PT"},"url":"https://bernardonfmendes.github.io/barbeariateixeira/","sameAs":["https://www.instagram.com/barbeariateixeira.oeiras/","https://www.facebook.com/barbeariadoteixeiraoeiras1989/"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"13:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"09:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"13:00"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarberShop","name":"Barbearia Teixeira","telephone":"+351924424847","address":{"@type":"PostalAddress","streetAddress":"Rua Ernesto Veiga de Oliveira 10C","postalCode":"2780-052","addressLocality":"Oeiras","addressCountry":"PT"},"url":"https://bernardonfmendes.github.io/barbeariateixeira/","sameAs":["https://www.instagram.com/barbeariateixeira.oeiras/","https://www.facebook.com/barbeariadoteixeiraoeiras1989/"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"13:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"09:30","closes":"13:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"15:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"13:00"}]}</script>
 <script>
 {
 /* [nome, descrição, minutos, euros]. Com a agenda ligada, a lista é refeita com os serviços e preços da app. */
@@ -465,7 +465,8 @@ import("./agenda/js/config.js").then(async c=>{
 }).catch(()=>{});
 
 /* aberto ou fechado, à hora de Lisboa */
-const H={1:[13,19],2:[9.5,19],3:[9.5,19],4:[9.5,19],5:[9.5,19],6:[10,13],0:null};
+// períodos de cada dia (0 = domingo); terça a sexta com pausa das 13h30 às 15h
+const H={1:[[13,19]],2:[[9.5,13.5],[15,19]],3:[[9.5,13.5],[15,19]],4:[[9.5,13.5],[15,19]],5:[[9.5,13.5],[15,19]],6:[[10,13]],0:null};
 const DIA=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const hh=h=>`${Math.floor(h)}h${h%1?String(Math.round(h%1*60)).padStart(2,"0"):""}`;
 function agora(){
@@ -473,12 +474,14 @@ function agora(){
   return {d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday),t:+p.hour+ +p.minute/60};
 }
 function estado(){
-  const {d,t}=agora(),h=H[d],el=$("estado");
+  const {d,t}=agora(),P=H[d]||[],el=$("estado");
   document.querySelectorAll(".hours li[data-d]").forEach(li=>li.classList.toggle("today",li.dataset.d.split(" ").includes(String(d))));
-  if(h&&t>=h[0]&&t<h[1]){el.textContent=`Aberto agora, fecha às ${hh(h[1])}`;el.classList.add("open");return}
+  const ja=P.find(([a,b])=>t>=a&&t<b);
+  if(ja){el.textContent=ja===P[P.length-1]?`Aberto agora, fecha às ${hh(ja[1])}`:`Aberto agora, pausa às ${hh(ja[1])}`;el.classList.add("open");return}
   el.classList.remove("open");
-  if(h&&t<h[0]){el.textContent=`Fechado, abre hoje às ${hh(h[0])}`;return}
-  for(let k=1;k<8;k++){const n=(d+k)%7;if(H[n]){el.textContent=`Fechado, abre ${k==1?"amanhã":DIA[n]} às ${hh(H[n][0])}`;return}}
+  const prox=P.find(([a])=>t<a);
+  if(prox){el.textContent=prox===P[0]?`Fechado, abre hoje às ${hh(prox[0])}`:`Em pausa, volta às ${hh(prox[0])}`;return}
+  for(let k=1;k<8;k++){const n=(d+k)%7;if(H[n]){el.textContent=`Fechado, abre ${k==1?"amanhã":DIA[n]} às ${hh(H[n][0][0])}`;return}}
 }
 estado();setInterval(estado,60000);
 

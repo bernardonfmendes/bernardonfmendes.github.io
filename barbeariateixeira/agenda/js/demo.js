@@ -4,7 +4,7 @@
 import { PGlite } from '../vendor/pglite/index.js';
 import { AgendaErro } from './api.js';
 
-const VERSAO = '2026-12-07.1';
+const VERSAO = '2026-12-07.3';
 const FICHEIROS = ['sql/demo/00_auth.sql', 'sql/01_esquema.sql', 'sql/02_funcoes.sql', 'sql/03_permissoes.sql',
                    'sql/05_dados_teixeira.sql', 'sql/demo/dados_exemplo.sql'];
 const CONTAS = {
