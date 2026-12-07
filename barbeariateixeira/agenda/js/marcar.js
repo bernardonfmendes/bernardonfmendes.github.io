@@ -366,6 +366,7 @@ function Dados({ servico, equipa, vaga, negocio, aoMarcar, aoOcupada }) {
 export function abrirMarcacao(el, { servico, aoFechar } = {}) {
   porCss();
   render(null, el);
+  el.textContent = '';
   render(html`<${Marcacao} servicoInicial=${servico} aoFechar=${aoFechar} key=${Date.now()} />`, el);
 }
 export function fecharMarcacao(el) { render(null, el); }

@@ -17,23 +17,39 @@ const ler = (k) => { try { return localStorage.getItem(k); } catch { return null
 const guardar = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* sem armazenamento */ } };
 const hojeLisboa = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon' }).format(new Date());
 
+// Onde o servidor não serve ficheiros .data (a página de demonstração na Claude), o pacote
+// da PGlite vem comprimido dentro de um .js. No GitHub, a PGlite vai buscar o pglite.data.
+async function pacoteDados() {
+  try {
+    const m = await import('../vendor/pglite/pglite-dados.js');
+    const bytes = Uint8Array.from(atob(m.DADOS_GZ), (c) => c.charCodeAt(0));
+    return await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+  } catch { return undefined; }
+}
+// Os .sql vão como .sql.txt onde o servidor não serve .sql (a mesma página onde vem o pacote em .js).
+let sqlEmTxt = false;
+async function lerSql(f) {
+  for (const nome of sqlEmTxt ? [f + '.txt', f] : [f, f + '.txt']) {
+    try { const r = await fetch(new URL(nome, BASE)); if (r.ok) return await r.text(); } catch { /* tenta o seguinte */ }
+  }
+  throw new AgendaErro(`Não consegui ler ${f}.`, 'demo');
+}
+
 export async function criarDemo(progresso = () => {}) {
   progresso('A preparar a base de dados…');
+  const fsBundle = await pacoteDados();
+  sqlEmTxt = !!fsBundle;
   let db;
   try {
-    db = await PGlite.create('idb://agenda-teixeira-demo', { relaxedDurability: false });
+    db = await PGlite.create('idb://agenda-teixeira-demo', { relaxedDurability: false, fsBundle });
   } catch {
-    db = await PGlite.create();
+    db = await PGlite.create({ fsBundle });
   }
 
   async function carregar() {
     progresso('A criar a agenda de demonstração…');
     await db.exec('drop schema if exists public cascade; create schema public; drop schema if exists auth cascade;');
-    for (const f of FICHEIROS) {
-      const r = await fetch(new URL(f, BASE));
-      if (!r.ok) throw new AgendaErro(`Não consegui ler ${f}.`, 'demo');
-      await db.exec(await r.text());
-    }
+    for (const f of FICHEIROS) await db.exec(await lerSql(f));
     await db.query('create table demo_meta (versao text, dia text)');
     await db.query('insert into demo_meta values ($1, $2)', [VERSAO, hojeLisboa()]);
   }
