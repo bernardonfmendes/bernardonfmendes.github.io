@@ -7,6 +7,8 @@ _MARCA = re.compile(r'<!-- xbase-selo -->.*?<!-- /xbase-selo -->', re.S)
 
 
 def selo_xbase(s: str) -> str:
+    if '<!-- xbase-sem-selo -->' in s:  # o site da própria xbase não leva o selo
+        return s
     if _MARCA.search(s):
         return _MARCA.sub(lambda m: SELO, s, count=1)
     i = s.rfind('</footer>')
