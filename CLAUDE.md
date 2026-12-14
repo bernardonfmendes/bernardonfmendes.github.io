@@ -36,4 +36,4 @@ redes sociais. Não o abras a todos os robôs.
 Pedido do Bernardo (14 dez 2026): todas as propostas levam no rodapé o selo "Powered by xbase"
 (a marca dele). O `otimizar.py` põe-no sozinho dentro do último `<footer>` (passo
 `ferramentas/selo_xbase.py`): herda a cor do texto do rodapé e o símbolo leva o azul e o laranja
-da marca. Para mudar o selo, muda o `SELO` nesse ficheiro e volta a correr o `otimizar.py`.
+da marca. Fica sempre centrado na largura da página (pedido do Bernardo). Para mudar o selo, muda o `SELO` nesse ficheiro e volta a correr o `otimizar.py`.
