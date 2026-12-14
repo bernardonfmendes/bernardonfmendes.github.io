@@ -30,3 +30,10 @@ isso ao Bernardo.
 
 O `robots.txt` deixa as propostas fora do Google mas permite as pré-visualizações nas
 redes sociais. Não o abras a todos os robôs.
+
+## Selo "Powered by xbase"
+
+Pedido do Bernardo (14 dez 2026): todas as propostas levam no rodapé o selo "Powered by xbase"
+(a marca dele). O `otimizar.py` põe-no sozinho dentro do último `<footer>` (passo
+`ferramentas/selo_xbase.py`): herda a cor do texto do rodapé e o símbolo leva o azul e o laranja
+da marca. Para mudar o selo, muda o `SELO` nesse ficheiro e volta a correr o `otimizar.py`.
