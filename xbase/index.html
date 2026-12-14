@@ -62,12 +62,13 @@ p{margin:0}
 /* topo */
 .topo{position:sticky;top:0;z-index:20;background:rgba(12,17,26,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha-esc)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.topo .logo{display:block;padding:5px 0}
 .topo .logo img{height:34px;width:auto}
 .topo nav{display:flex;gap:26px;align-items:center}
 .topo nav a{color:var(--cinza-esc);text-decoration:none;font-size:15px}
 .topo nav a:hover{color:var(--branco)}
 .topo nav a.btn,.topo nav a.btn:hover{color:var(--tinta)}
-.topo .btn{min-height:42px;padding:0 16px;font-size:15px}
+.topo .btn{min-height:44px;padding:0 16px;font-size:15px}
 @media (max-width:880px){.topo nav .lnk{display:none}}
 
 /* herói */
@@ -82,12 +83,29 @@ p{margin:0}
 .palco .xis{position:absolute;inset:0;margin:auto;width:118%;left:-9%;top:4%;opacity:.95}
 .telemovel{position:absolute;width:236px;aspect-ratio:390/844;border-radius:38px;border:9px solid #1E2633;background:#000;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}
 .telemovel img{width:100%;height:100%;object-fit:cover;object-position:top}
+/* telemóveis do herói em 3D: frente, costas e as duas laterais que dão a espessura */
+.tel3d{position:absolute;width:236px;aspect-ratio:390/844;perspective:1100px;--r:38px;--b:9px;--e:18px}
+.giro{position:absolute;inset:0;transform-style:preserve-3d}
+.giro > *{position:absolute;inset:0;border-radius:var(--r)}
+.lado{inset:auto !important;top:calc(var(--r)*.6) !important;bottom:calc(var(--r)*.6) !important;width:var(--e);border-radius:calc(var(--e)/2) !important;background:linear-gradient(90deg,#273142,#4A5A74 45%,#5B6C88 55%,#273142)}
+.lado.e{left:calc(var(--e)/-2);transform:rotateY(90deg)}
+.lado.d{right:calc(var(--e)/-2);transform:rotateY(90deg)}
+.frente,.costas{backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.frente{transform:translateZ(calc(var(--e)/2));border:var(--b) solid #1E2633;background:#000;overflow:hidden}
+.frente img{width:100%;height:100%;object-fit:cover;object-position:top}
+.costas{transform:rotateY(180deg) translateZ(calc(var(--e)/2));display:grid;place-items:center;background:radial-gradient(120% 80% at 30% 15%,#2B3749,#111821)}
+.costas svg{width:44%;height:auto}
+.costas .cam{position:absolute;top:6%;left:9%;width:27%;aspect-ratio:1;border-radius:28%;background:#0C121A;box-shadow:inset 0 0 0 1px #34425A}
+.costas .cam::before,.costas .cam::after{content:"";position:absolute;width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#41526E,#05080C 62%);box-shadow:0 0 0 2px #1C2533}
+.costas .cam::before{top:11%;left:11%}
+.costas .cam::after{bottom:11%;right:11%}
 .palco .t1{left:8%;top:0;transform:rotate(-4deg)}
 .palco .t2{right:6%;top:58px;transform:rotate(5deg)}
 @media (max-width:880px){
   .heroi .wrap{grid-template-columns:1fr;padding:56px 0 0;gap:8px}
   .palco{height:430px;margin-top:20px}
   .telemovel{width:180px;border-width:7px;border-radius:30px}
+  .tel3d{width:180px;--r:30px;--b:7px;--e:14px}
   .palco .t1{left:calc(50% - 172px)}
   .palco .t2{right:calc(50% - 172px);top:46px}
 }
@@ -98,6 +116,17 @@ p{margin:0}
   @keyframes entra{from{opacity:0;transform:scale(.92)}}
   @keyframes sobe{from{opacity:0;transform:translateY(40px) rotate(-4deg)}}
   @keyframes sobe2{from{opacity:0;transform:translateY(40px) rotate(5deg)}}
+}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .palco .giro{animation:volta linear both;animation-timeline:scroll(root);animation-range:0px 560px}
+    .palco .t2 .giro{animation-name:volta-inv}
+    @keyframes volta{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+    @keyframes volta-inv{from{transform:rotateY(0deg)}to{transform:rotateY(-360deg)}}
+  }
+  @media (prefers-reduced-motion:no-preference) and (max-width:880px){
+    .palco .giro{animation-range:0px 760px}
+  }
 }
 
 /* secções */
@@ -180,7 +209,7 @@ section{scroll-margin-top:76px}
 .trabalho ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
 .trabalho li{display:flex;gap:12px;color:#E6EBF1}
 .trabalho li::before{content:"";flex:none;width:8px;height:8px;margin-top:10px;border-radius:50%;background:var(--azul)}
-.trabalho .ver{display:inline-block;margin-top:26px;color:var(--azul);font-weight:500}
+.trabalho .ver{display:inline-block;margin-top:16px;padding:10px 0;color:var(--azul);font-weight:500}
 .trabalho .ver:hover{color:var(--branco)}
 @media (max-width:860px){
   .trabalho,.trabalho.inv{grid-template-columns:1fr;gap:36px}
@@ -261,7 +290,7 @@ section{scroll-margin-top:76px}
 .pedido .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
 .pedido .intro{color:#C3CCD7}
 .pedido .direto{margin-top:30px;color:var(--cinza-esc);font-size:15px}
-.pedido .direto a{color:var(--branco);font-weight:500;font-size:20px;text-decoration:none;display:inline-block;margin-top:4px}
+.pedido .direto a{color:var(--branco);font-weight:500;font-size:20px;text-decoration:none;display:inline-block;padding:6px 0}
 .pedido .direto a:hover{color:var(--azul)}
 form{background:var(--tinta-2);border:1px solid var(--linha-esc);border-radius:18px;padding:30px;display:grid;gap:20px}
 label,.legenda{font-size:15px;font-weight:500;color:#E6EBF1}
@@ -350,8 +379,8 @@ footer a{color:var(--branco)}
     </div>
     <div class="palco" aria-hidden="true">
       <svg class="xis" viewBox="-18 -18 336 286"><defs><mask id="folga" maskUnits="userSpaceOnUse" x="-40" y="-40" width="380" height="330"><rect x="-40" y="-40" width="380" height="330" fill="#fff"/><path d="M17,15 L91,15 L283,235 L209,235 Z" fill="none" stroke="#000" stroke-width="42" stroke-linejoin="miter"/></mask></defs><path d="M209,15 L283,15 L91,235 L17,235 Z" fill="none" stroke="#FF6B35" stroke-width="30" stroke-linejoin="miter" mask="url(#folga)"/><path d="M17,15 L91,15 L283,235 L209,235 Z" fill="none" stroke="#3FA9F5" stroke-width="30" stroke-linejoin="miter"/></svg>
-      <div class="telemovel t1"><img src="img/teix-hero.webp" alt="" width="585" height="1266"></div>
-      <div class="telemovel t2"><img src="img/pl-hero.webp" alt="" width="585" height="1266"></div>
+      <div class="tel3d t1"><div class="giro"><i class="lado e"></i><i class="lado d"></i><div class="costas"><span class="cam"></span><svg viewBox="0 0 300 250" aria-hidden="true"><mask id="xc1"><rect x="-20" y="-20" width="340" height="290" fill="#fff"/><path d="M6,0 L110,0 L300,250 L196,250 Z" fill="#000" stroke="#000" stroke-width="26"/></mask><path d="M196,0 L300,0 L110,250 L6,250 Z" fill="#FF6B35" mask="url(#xc1)"/><path d="M6,0 L110,0 L300,250 L196,250 Z" fill="#3FA9F5"/></svg></div><div class="frente"><img src="img/teix-hero.webp" alt="" width="585" height="1266"></div></div></div>
+      <div class="tel3d t2"><div class="giro"><i class="lado e"></i><i class="lado d"></i><div class="costas"><span class="cam"></span><svg viewBox="0 0 300 250" aria-hidden="true"><mask id="xc2"><rect x="-20" y="-20" width="340" height="290" fill="#fff"/><path d="M6,0 L110,0 L300,250 L196,250 Z" fill="#000" stroke="#000" stroke-width="26"/></mask><path d="M196,0 L300,0 L110,250 L6,250 Z" fill="#FF6B35" mask="url(#xc2)"/><path d="M6,0 L110,0 L300,250 L196,250 Z" fill="#3FA9F5"/></svg></div><div class="frente"><img src="img/pl-hero.webp" alt="" width="585" height="1266"></div></div></div>
     </div>
   </div>
 </section>
