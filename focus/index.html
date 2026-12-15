@@ -3,7 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Focus Sushi &amp; Steak · Sushi e carne grelhada no Complexo de Ténis, em Nova Oeiras</title>
+<script>
+/* Consentimento da Google (Consent Mode v2), como pediu a equipa de anúncios a 15 dez 2026:
+   tudo recusado até o visitante carregar em "Aceitar". A escolha fica em localStorage, na chave
+   focus-cookie-consent (a mesma do site atual, para quem já escolheu não ter de escolher outra vez). */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied',
+  wait_for_update: 500
+});
+gtag('set', 'ads_data_redaction', true);
+gtag('set', 'url_passthrough', true);
+(function () {
+  var escolha = null;
+  try { escolha = localStorage.getItem('focus-cookie-consent'); } catch (e) {}
+  if (escolha === 'accepted') {
+    gtag('consent', 'update', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted'
+    });
+    dataLayer.push({event: 'consent_accepted'});
+  }
+})();
+</script>
+<script>
+/* Google Tag Manager GTM-WTHXVNSR: o único código da Google no site. Só arranca no domínio oficial,
+   para que as visitas à demonstração não entrem no Analytics nem no Google Ads do restaurante. */
+if (/^(www\.)?focussushiandsteak\.pt$/.test(location.hostname)) {
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WTHXVNSR');
+}
+</script>
+<title>Focus Sushi &amp; Steak em Oeiras · Sushi, steak e All You Can Eat</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Focus Sushi &amp; Steak">
 <meta property="og:title" content="Focus Sushi &amp; Steak">
@@ -211,7 +251,26 @@ footer{background:var(--azul-fundo);color:rgba(255,255,255,.82);padding:56px 0 c
 @media (min-width:900px){.rodape{grid-template-columns:auto 1fr auto;gap:36px}}
 .selo-focus{width:76px;height:76px}
 footer a{color:var(--branco)}
-.demo-note{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.62)}
+.legal{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:26px;font-size:14px}
+.legal a,.legal button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:rgba(255,255,255,.82);font:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px;cursor:pointer}
+@media (hover:hover) and (pointer:fine){.legal a:hover,.legal button:hover{color:var(--branco);text-decoration-color:currentColor}}
+.demo-note{margin-top:14px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.62)}
+
+/* reservas: enquanto a janela da UMAI carrega */
+.btn[aria-busy=true]{cursor:progress;opacity:.75}
+
+/* aviso de cookies: Aceitar e Recusar com o mesmo peso */
+.cookies{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;padding:16px 16px 14px;border-radius:var(--raio);background:var(--azul-fundo);color:rgba(255,255,255,.88);box-shadow:0 18px 50px rgba(0,0,0,.4);font-size:14px;line-height:1.45}
+.cookies[hidden]{display:none}
+@media (min-width:701px){.cookies{left:auto;right:24px;bottom:24px;max-width:420px;padding:20px;font-size:15px;line-height:1.5}}
+.cookies-t{font:700 22px/1 Saira,sans-serif;text-transform:uppercase;letter-spacing:.01em;color:var(--branco);margin-bottom:6px}
+.cookies a{color:var(--branco);text-underline-offset:3px}
+.cookies-acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cookies .btn{min-height:44px;padding:0 16px;background:rgba(255,255,255,.1);color:var(--branco);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+@media (hover:hover) and (pointer:fine){.cookies .btn:hover{background:rgba(255,255,255,.22)}}
+html.com-cookies .barra{transform:translateY(140%)}
+html.com-cookies{scroll-padding-bottom:240px}
+@media (prefers-reduced-motion:no-preference){.cookies:not([hidden]){animation:subir var(--dur-3) var(--ease-out) both}}
 
 /* barra de reserva no telemóvel */
 .barra{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;padding:8px;border-radius:999px;background:var(--azul-fundo);box-shadow:0 14px 40px rgba(0,0,0,.35);
@@ -244,7 +303,18 @@ footer a{color:var(--branco)}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript). LANÇAMENTO: tirar este comentário quando o site passar para focussushiandsteak.pt.
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WTHXVNSR" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+-->
 <a class="saltar" href="#cozinha"><span data-l="pt">Saltar para a carta</span><span data-l="en">Skip to the menu</span></a>
+<section class="cookies" id="cookies" aria-labelledby="cookies-t" hidden>
+  <p class="cookies-t" id="cookies-t">Cookies</p>
+  <p><span data-l="pt">Com a sua autorização, usamos cookies da Google e das redes sociais para medir visitas e anúncios. A ementa e as reservas funcionam na mesma se recusar. <a href="politica-de-cookies.html">Política de cookies</a></span><span data-l="en">With your permission, we use Google and social media cookies to measure visits and ads. The menu and bookings work just the same if you decline. <a href="politica-de-cookies.html" hreflang="pt">Cookie policy (in Portuguese)</a></span></p>
+  <div class="cookies-acoes">
+    <button class="btn" type="button" data-cookies="rejected"><span data-l="pt">Recusar</span><span data-l="en">Decline</span></button>
+    <button class="btn" type="button" data-cookies="accepted"><span data-l="pt">Aceitar</span><span data-l="en">Accept</span></button>
+  </div>
+</section>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 1159 642"><path fill="currentColor" fill-rule="evenodd" d="M 111 9.305 C 94.430 10.708, 77.413 14.786, 70 19.129 C 69.175 19.612, 66.332 21.244, 63.683 22.754 C 44.542 33.667, 27.103 51.884, 18.103 70.368 C 7.485 92.177, 8.561 60.207, 8.236 363.500 L 7.951 629.500 10.086 631.250 C 12.024 632.838, 15.242 632.999, 44.861 632.985 C 63.671 632.976, 78.136 632.568, 79 632.022 C 80.309 631.194, 80.568 619.336, 81.038 538.787 C 81.454 467.553, 81.870 445.587, 82.862 442.500 C 93.264 410.137, 104.908 394.077, 131 376.108 C 144.490 366.817, 165.688 359.668, 183.500 358.403 C 188.450 358.051, 193.513 357.131, 194.750 356.358 L 197 354.954 197 324.977 C 197 286.693, 199.815 290.446, 173 292.976 C 164.261 293.801, 145.978 297.355, 136.615 300.050 C 124.303 303.594, 96.331 317.394, 88.612 323.732 C 87.024 325.036, 84.774 325.967, 83.612 325.801 L 81.500 325.500 81.500 215 L 81.500 104.500 84.107 98.941 C 87.179 92.391, 96.386 82.572, 101.433 80.463 C 110.826 76.539, 115.299 76.116, 149.757 75.900 L 183.523 75.687 194.512 80.427 C 226.080 94.045, 231.210 96.106, 232.786 95.803 C 234.368 95.498, 234.519 92.233, 234.741 53.486 C 234.879 29.447, 234.592 10.888, 234.070 10.069 C 233.026 8.431, 128.942 7.785, 111 9.305 M 95 22.469 C 92.525 23.230, 86 25.221, 80.500 26.894 C 63.071 32.195, 46.884 44.567, 35.750 61.097 C 33.138 64.976, 31 68.807, 31 69.610 C 31 70.413, 30.292 72.150, 29.427 73.471 C 28.562 74.791, 28 77.137, 28.177 78.685 C 28.484 81.361, 28.692 81.203, 32.390 75.500 C 44.260 57.191, 52.672 48.158, 64.136 41.411 C 65.154 40.812, 66.777 39.610, 67.743 38.740 C 68.709 37.870, 71.975 36.192, 75 35.011 C 78.025 33.830, 81.429 32.263, 82.565 31.530 C 83.701 30.796, 86.176 29.735, 88.065 29.171 C 93.799 27.460, 103.094 23.318, 103.303 22.381 C 103.623 20.947, 99.822 20.987, 95 22.469 M 301 143.957 C 279.457 147.874, 267.860 152.826, 251.345 165.160 C 235.780 176.785, 222.942 192.619, 216.033 208.716 C 207.842 227.798, 208.500 212.146, 208.500 388 L 208.500 544.500 210.667 552 C 215.482 568.669, 223.060 582.848, 233.207 594.176 C 237.583 599.060, 253.839 612.983, 258.105 615.500 C 281.616 629.370, 296.617 633.495, 323 633.346 C 349.962 633.193, 371.818 626.129, 391.430 611.228 C 397.659 606.495, 415 589.444, 415 588.052 C 415 587.625, 416.391 585.526, 418.091 583.388 C 419.791 581.249, 423.107 575.450, 425.461 570.500 C 429.320 562.383, 430.345 558.718, 433.571 541.500 C 435.149 533.079, 434.118 237.622, 432.478 228.161 C 430.245 215.287, 426.446 204.974, 421.016 197.049 C 420.055 195.647, 417.633 191.948, 415.634 188.829 C 408.095 177.070, 391.601 163.111, 375.415 154.790 C 353.421 143.484, 325.754 139.456, 301 143.957 M 538.556 144.018 C 528.589 145.811, 520.354 148.045, 514.216 150.622 C 512.410 151.380, 510.314 152, 509.559 152 C 505.935 152, 483.988 168.260, 475.188 177.465 C 460.125 193.221, 455.089 202.543, 447.886 228 C 446.113 234.267, 445.295 524.042, 447.013 537.500 C 450.912 568.053, 462.626 587.727, 490.257 610.129 C 499.194 617.375, 519.967 626.316, 536.946 630.226 C 549.362 633.085, 668.617 634.240, 671.330 631.527 C 672.818 630.039, 673 626.490, 673 598.952 L 673 568.046 670.750 566.583 C 668.839 565.341, 659.610 565.125, 609.432 565.150 L 550.364 565.179 543.932 562.481 C 535.959 559.136, 526.401 550.119, 522.345 542.115 L 519.500 536.500 519.500 387 C 519.500 256.422, 519.690 237.032, 521 233.799 C 523.678 227.193, 534.244 216.498, 541.740 212.806 L 548.454 209.500 609.477 209 C 643.040 208.725, 671.030 208.156, 671.677 207.736 C 673.722 206.409, 673.514 145.657, 671.458 143.600 C 668.918 141.061, 552.972 141.426, 538.556 144.018 M 688.096 143.384 C 687.238 144.418, 687.021 195.265, 687.235 344.634 L 687.523 544.500 690.344 553.450 C 693.122 562.267, 700.220 576.839, 704.375 582.256 C 713.325 593.926, 722.998 603.437, 731.854 609.276 C 733.859 610.598, 736.809 612.539, 738.409 613.590 C 767.947 632.983, 809.933 636.445, 845.643 622.432 C 852.200 619.860, 865.841 612.448, 867.500 610.557 C 868.050 609.930, 870.077 608.455, 872.004 607.279 C 875.741 604.999, 888.913 591.666, 895.459 583.536 C 902.491 574.803, 910.143 555.905, 912.054 542.553 C 913.698 531.068, 913.703 145.552, 912.060 143.572 C 910.539 141.740, 844.840 141.184, 842 142.979 C 840.677 143.815, 840.469 166.942, 840.234 339.522 L 839.967 535.117 836.978 541.709 C 822.824 572.924, 777.956 573.390, 760.827 542.500 L 757.500 536.500 757 340.500 C 756.725 232.700, 756.136 143.938, 755.691 143.250 C 754.444 141.323, 689.700 141.451, 688.096 143.384 M 1018.500 145.483 C 978.812 151.858, 945.391 178.005, 930.923 214 C 922.234 235.619, 922.112 285.342, 930.674 315.500 C 933.367 324.985, 942.814 345.178, 947.594 351.664 C 962.178 371.457, 982.487 391.096, 1009.468 411.500 C 1020.076 419.522, 1035.693 431.670, 1047.050 440.734 C 1061.101 451.948, 1072.543 466.457, 1077.642 479.526 C 1081.662 489.833, 1082.533 530.260, 1078.963 540.831 C 1075.782 550.247, 1069.125 557.647, 1059.390 562.588 C 1051.932 566.374, 1051.824 566.395, 1039.695 566.414 C 1026.190 566.435, 1023.585 565.708, 1014.326 559.334 C 1008.551 555.358, 1004.443 550.661, 1000.899 543.980 C 998.681 539.799, 998.488 538.130, 998.011 519 C 997.730 507.725, 997.136 497.938, 996.691 497.250 C 995.704 495.725, 928.420 495.449, 926.031 496.960 C 923.025 498.861, 924.122 539.851, 927.533 553.093 C 931.006 566.578, 937.031 577.886, 947.321 590.235 C 964.951 611.392, 986.520 624.725, 1012.500 630.526 C 1023.708 633.029, 1025.622 633.170, 1041.500 632.669 C 1058.218 632.142, 1062.367 631.486, 1076.140 627.200 C 1103.286 618.751, 1128.156 597.504, 1141.201 571.618 C 1150.009 554.141, 1150.275 552.598, 1150.737 516.286 C 1151.246 476.243, 1150.746 472.913, 1140.643 449.090 C 1134.043 433.529, 1116.340 410.368, 1101.592 398 C 1097.985 394.975, 1095.026 392.177, 1095.017 391.782 C 1095.001 391.116, 1090.829 387.799, 1078.940 379 C 1070.166 372.506, 1054.537 360.610, 1049 356.209 C 1045.975 353.805, 1041.700 350.412, 1039.500 348.669 C 1032.750 343.321, 1014.931 325.723, 1012.139 321.647 C 999.962 303.871, 998 296.122, 998 265.809 C 998 235.180, 998.764 232.166, 1008.902 222.809 C 1018.990 213.498, 1025.408 210.885, 1038.714 210.673 C 1054.270 210.425, 1062.859 214.163, 1072.406 225.338 C 1079.637 233.802, 1081 239.476, 1081 261.107 L 1081 278.954 1083.489 280.585 C 1085.692 282.028, 1089.575 282.169, 1117.262 281.808 C 1134.468 281.583, 1149.098 281.058, 1149.773 280.641 C 1151.763 279.411, 1151.469 235.335, 1149.422 228.088 C 1146.220 216.750, 1145.712 215.342, 1142.001 207.500 C 1134.676 192.025, 1122.726 176.996, 1110.934 168.429 C 1108.717 166.818, 1105.320 164.288, 1103.385 162.806 C 1084.788 148.567, 1047.136 140.883, 1018.500 145.483 M 318.500 208.077 C 316.850 208.454, 313.341 208.817, 310.703 208.882 C 302.705 209.079, 292.406 215.425, 285.670 224.306 C 277.412 235.192, 277.806 226.264, 278.213 393 C 278.557 533.878, 278.616 537.626, 280.533 542.524 C 284.466 552.569, 290.846 559.333, 301.218 564.455 C 308.062 567.835, 309.132 568.061, 319 568.222 C 338.612 568.543, 352.034 560.121, 359.199 543 L 361.500 537.500 361.792 393.500 C 361.986 297.650, 361.735 246.854, 361.041 241.587 C 359.987 233.584, 357.702 228.393, 352.076 221.214 C 345.368 212.655, 328.070 205.887, 318.500 208.077"/></symbol></svg>
 
 <header class="cab" id="cab">
@@ -257,7 +327,7 @@ footer a{color:var(--branco)}
       <a href="#visitar"><span data-l="pt">Onde estamos</span><span data-l="en">Find us</span></a>
     </nav>
     <button class="lingua" type="button" id="lingua" aria-label="Read in English"><span data-l="pt">EN</span><span data-l="en">PT</span></button>
-    <a class="btn btn-mostarda" href="https://reservation.umai.io/pt/widget/focus-sushi-and-steak" target="_blank" rel="noopener" data-x="reservar"><span data-l="pt">Reservar</span><span data-l="en">Book</span></a>
+    <a class="btn btn-mostarda" href="https://reservation.umai.io/pt/widget/focus-sushi-and-steak" target="_blank" rel="noopener" data-x="reservar" data-reservar><span data-l="pt">Reservar</span><span data-l="en">Book</span></a>
   </div>
 </header>
 
@@ -271,11 +341,11 @@ footer a{color:var(--branco)}
     <p class="hud"><span class="estado" data-now id="estado"><i class="ponto" aria-hidden="true"></i><span data-l="pt">Todos os dias, das 12h às 23h</span><span data-l="en">Every day, 12:00 to 23:00</span></span><span>★ 4,7 · <span data-l="pt">1839 opiniões</span><span data-l="en">1,839 reviews</span></span></p>
     <div class="mira">
       <i class="canto c1" aria-hidden="true"></i><i class="canto c2" aria-hidden="true"></i><i class="canto c3" aria-hidden="true"></i><i class="canto c4" aria-hidden="true"></i>
-      <h1 id="h1"><span translate="no">Sushi &amp; Steak</span><small><span data-l="pt">no Complexo de Ténis, em Nova Oeiras</span><span data-l="en">at the tennis courts in Nova Oeiras</span></small></h1>
+      <h1 id="h1"><span class="sr" translate="no">Focus </span><span translate="no">Sushi &amp; Steak</span> <small><span data-l="pt">e All You Can Eat, no Complexo de Ténis, em Nova Oeiras</span><span data-l="en">and All You Can Eat, at the tennis courts in Nova Oeiras</span></small></h1>
     </div>
     <p class="lead"><span data-l="pt">Sushi de fusão, carne grelhada e cocktails, com esplanada virada para os campos de ténis.</span><span data-l="en">Fusion sushi, grilled steak and cocktails, with a terrace overlooking the tennis courts.</span></p>
     <div class="ctas" id="ctas-heroi">
-      <a class="btn btn-mostarda" href="https://reservation.umai.io/pt/widget/focus-sushi-and-steak" target="_blank" rel="noopener" data-x="reservar"><span data-l="pt">Reservar mesa</span><span data-l="en">Book a table</span></a>
+      <a class="btn btn-mostarda" href="https://reservation.umai.io/pt/widget/focus-sushi-and-steak" target="_blank" rel="noopener" data-x="reservar" data-reservar><span data-l="pt">Reservar mesa</span><span data-l="en">Book a table</span></a>
       <a class="btn btn-claro" href="https://api-green.qpiato.com/client/links/6ab2acd3dd7eaf2bd975d570" target="_blank" rel="noopener" data-x="menu"><span data-l="pt">Ver ementa</span><span data-l="en">See the menu</span></a>
     </div>
   </div>
@@ -366,7 +436,7 @@ footer a{color:var(--branco)}
     <figure><img src="img/sushi-900.webp" srcset="img/sushi-900.webp 900w, img/sushi-1600.webp 1600w" sizes="(min-width: 900px) 620px, 100vw" alt="Prato de sushi, sashimi e niguiri numa mesa de mármore, junto ao banco azul" width="900" height="600" loading="lazy" decoding="async"></figure>
     <div>
       <h2 class="titulo" id="t-ayce">All You Can Eat</h2>
-      <p class="intro"><span data-l="pt">Sushi sem contar as peças. Pergunte as condições quando reservar.</span><span data-l="en">Sushi without counting the pieces. Ask about the details when you book.</span></p>
+      <p class="intro"><span data-l="pt">A oferta mais pedida da casa: entradas, sushi e maminha grelhada, à vontade. Só na sala. Pergunte o preço e as condições quando reservar.</span><span data-l="en">The most popular deal in the house: starters, sushi and grilled tri-tip, as much as you like. Dine-in only. Ask about the price and details when you book.</span></p>
       <div class="qr">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
         <div>
@@ -386,7 +456,7 @@ footer a{color:var(--branco)}
       <p class="natal"><span data-l="pt">Menus de grupo de Natal desde</span><span data-l="en">Christmas group menus from</span> <b>24 €</b></p>
       <div class="acoes">
         <a class="btn btn-azul" href="tel:+351934430161"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h-2a1 1 0 0 0-1 1.1 16.5 16.5 0 0 0 15.8 15.8 1 1 0 0 0 1.1-1v-2l-3.6-1.5-1.8 1.8a12 12 0 0 1-4.8-4.8l1.8-1.8z"/></svg><span data-l="pt">Ligar 934 430 161</span><span data-l="en">Call +351 934 430 161</span></a>
-        <a class="btn btn-linha" href="https://reservation.umai.io/pt/widget/focus-sushi-and-steak" target="_blank" rel="noopener" data-x="reservar"><span data-l="pt">Reservar online</span><span data-l="en">Book online</span></a>
+        <a class="btn btn-linha" href="https://reservation.umai.io/pt/widget/focus-sushi-and-steak" target="_blank" rel="noopener" data-x="reservar" data-reservar><span data-l="pt">Reservar online</span><span data-l="en">Book online</span></a>
       </div>
     </div>
     <ul class="beber" aria-label="Para beber à mesa">
@@ -433,13 +503,19 @@ footer a{color:var(--branco)}
       <p><span translate="no">Focus Sushi &amp; Steak</span> · Complexo de Ténis, Rua Arthur Brandão, 2780-193 Oeiras · <a href="tel:+351934430161">934 430 161</a></p>
       <a href="https://www.instagram.com/focus.sushiandsteak/" target="_blank" rel="noopener">@focus.sushiandsteak</a>
     </div>
+    <nav class="legal" aria-label="Informação legal">
+      <a href="politica-de-privacidade.html"><span data-l="pt">Política de privacidade</span><span data-l="en">Privacy policy</span></a>
+      <a href="politica-de-cookies.html"><span data-l="pt">Política de cookies</span><span data-l="en">Cookie policy</span></a>
+      <button type="button" id="gerir-cookies"><span data-l="pt">Gerir cookies</span><span data-l="en">Manage cookies</span></button>
+      <a href="https://www.livroreclamacoes.pt/Inicio" target="_blank" rel="noopener"><span data-l="pt">Livro de Reclamações</span><span data-l="en">Complaints book</span></a>
+    </nav>
     <p class="demo-note" role="note"><span data-l="pt">Proposta de demonstração para o Focus Sushi &amp; Steak. Não é o site oficial. Fotografias e preços da ementa digital do Focus, em dezembro de 2026.</span><span data-l="en">Demo proposal for Focus Sushi &amp; Steak. Not the official website. Photos and prices from Focus's digital menu, December 2026.</span></p>
   </div>
 <!-- xbase-selo --><style>.xbase-selo{display:inline-flex;align-items:center;gap:.4em;font-size:13px;line-height:1;opacity:.75;text-decoration:none;color:inherit;white-space:nowrap}.xbase-selo .xb-s{height:1.05em;width:auto}.xbase-selo .xb-w{height:1.05em;width:auto;margin-left:-.05em}.xbase-linha{display:flex;justify-content:center;padding:14px 0 6px}</style><div class="xbase-linha"><span class="xbase-selo" role="img" aria-label="Powered by xbase">Powered by <svg class="xb-s" viewBox="0 0 300 250" aria-hidden="true"><mask id="xbm"><rect x="-20" y="-20" width="340" height="290" fill="#fff"/><path d="M6,0 L110,0 L300,250 L196,250 Z" fill="#000" stroke="#000" stroke-width="26"/></mask><path d="M196,0 L300,0 L110,250 L6,250 Z" fill="#FF6B35" mask="url(#xbm)"/><path d="M6,0 L110,0 L300,250 L196,250 Z" fill="#3FA9F5"/></svg><svg class="xb-w" viewBox="0 0 989 253" aria-hidden="true"><path transform="translate(-3.38,250) scale(0.33784)" d="M311 -279 489 0H360L241 -187L129 0H10L188 -271L10 -551H139L258 -364L370 -551H489ZM872 -560Q945 -560 1004.0 -525.0Q1063 -490 1097.0 -425.5Q1131 -361 1131 -278Q1131 -195 1097.0 -129.5Q1063 -64 1003.5 -27.5Q944 9 872 9Q808 9 758.5 -16.0Q709 -41 680 -80V0H566V-740H680V-469Q709 -509 759.5 -534.5Q810 -560 872 -560ZM847 -461Q804 -461 765.5 -439.0Q727 -417 703.5 -375.0Q680 -333 680 -276Q680 -219 703.5 -176.5Q727 -134 765.5 -112.0Q804 -90 847 -90Q891 -90 929.5 -112.5Q968 -135 991.5 -178.0Q1015 -221 1015 -278Q1015 -335 991.5 -376.5Q968 -418 929.5 -439.5Q891 -461 847 -461ZM1458 -560Q1523 -560 1571.5 -534.5Q1620 -509 1649 -471V-551H1764V0H1649V-82Q1620 -43 1570.0 -17.0Q1520 9 1456 9Q1385 9 1326.0 -27.5Q1267 -64 1232.5 -129.5Q1198 -195 1198 -278Q1198 -361 1232.5 -425.0Q1267 -489 1326.5 -524.5Q1386 -560 1458 -560ZM1482 -461Q1438 -461 1400.0 -439.5Q1362 -418 1338.5 -376.5Q1315 -335 1315 -278Q1315 -221 1338.5 -178.0Q1362 -135 1400.5 -112.5Q1439 -90 1482 -90Q1526 -90 1564.0 -112.0Q1602 -134 1625.5 -176.5Q1649 -219 1649 -276Q1649 -333 1625.5 -375.0Q1602 -417 1564.0 -439.0Q1526 -461 1482 -461ZM1876 -169H1994Q1997 -134 2027.5 -110.5Q2058 -87 2104 -87Q2152 -87 2178.5 -105.5Q2205 -124 2205 -153Q2205 -184 2175.5 -199.0Q2146 -214 2082 -232Q2020 -249 1981.0 -265.0Q1942 -281 1913.5 -314.0Q1885 -347 1885 -401Q1885 -445 1911.0 -481.5Q1937 -518 1985.5 -539.0Q2034 -560 2097 -560Q2191 -560 2248.5 -512.5Q2306 -465 2310 -383H2196Q2193 -420 2166.0 -442.0Q2139 -464 2093 -464Q2048 -464 2024.0 -447.0Q2000 -430 2000 -402Q2000 -380 2016.0 -365.0Q2032 -350 2055.0 -341.5Q2078 -333 2123 -320Q2183 -304 2221.5 -287.5Q2260 -271 2288.0 -239.0Q2316 -207 2317 -154Q2317 -107 2291.0 -70.0Q2265 -33 2217.5 -12.0Q2170 9 2106 9Q2041 9 1989.5 -14.5Q1938 -38 1908.0 -78.5Q1878 -119 1876 -169ZM2933 -233H2512Q2517 -167 2561.0 -127.0Q2605 -87 2669 -87Q2761 -87 2799 -164H2922Q2897 -88 2831.5 -39.5Q2766 9 2669 9Q2590 9 2527.5 -26.5Q2465 -62 2429.5 -126.5Q2394 -191 2394 -276Q2394 -361 2428.5 -425.5Q2463 -490 2525.5 -525.0Q2588 -560 2669 -560Q2747 -560 2808.0 -526.0Q2869 -492 2903.0 -430.5Q2937 -369 2937 -289Q2937 -258 2933 -233ZM2818 -325Q2817 -388 2773.0 -426.0Q2729 -464 2664 -464Q2605 -464 2563.0 -426.5Q2521 -389 2513 -325Z" fill="currentColor"/></svg></span></div><!-- /xbase-selo --></footer>
 
 <div class="barra" id="barra" aria-hidden="true">
   <a class="btn btn-claro" href="https://api-green.qpiato.com/client/links/6ab2acd3dd7eaf2bd975d570" target="_blank" rel="noopener" data-x="menu" tabindex="-1"><span data-l="pt">Ementa</span><span data-l="en">Menu</span></a>
-  <a class="btn btn-mostarda" href="https://reservation.umai.io/pt/widget/focus-sushi-and-steak" target="_blank" rel="noopener" data-x="reservar" tabindex="-1"><span data-l="pt">Reservar mesa</span><span data-l="en">Book a table</span></a>
+  <a class="btn btn-mostarda" href="https://reservation.umai.io/pt/widget/focus-sushi-and-steak" target="_blank" rel="noopener" data-x="reservar" data-reservar tabindex="-1"><span data-l="pt">Reservar mesa</span><span data-l="en">Book a table</span></a>
 </div>
 
 <script>
@@ -509,18 +585,117 @@ footer a{color:var(--branco)}
   // Topo com fundo depois do herói; barra de reserva no telemóvel quando os botões do herói saem do ecrã
   var cab = document.getElementById('cab'), barra = document.getElementById('barra');
   var ctas = document.getElementById('ctas-heroi');
-  var pend = false;
+  var pend = false, passouHeroi = false;
   function topo() { pend = false; cab.classList.toggle('cheio', window.scrollY > 24); }
   addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(topo); } }, { passive: true });
   topo();
+  // No telemóvel, no máximo duas camadas fixas: enquanto o aviso de cookies está aberto, a barra espera.
+  function mostrarBarra() {
+    var ver = passouHeroi && !html.classList.contains('com-cookies');
+    barra.classList.toggle('ver', ver);
+    barra.setAttribute('aria-hidden', String(!ver));
+    barra.querySelectorAll('a').forEach(function (a) { a.tabIndex = ver ? 0 : -1; });
+  }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (e) {
-      var ver = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
-      barra.classList.toggle('ver', ver);
-      barra.setAttribute('aria-hidden', String(!ver));
-      barra.querySelectorAll('a').forEach(function (a) { a.tabIndex = ver ? 0 : -1; });
+      passouHeroi = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+      mostrarBarra();
     }).observe(ctas);
   }
+
+  // Cookies (ponto 4 da equipa de anúncios): Aceitar e Recusar ligados ao Consent Mode v2.
+  // As escolhas e os eventos são os que eles pediram; Recusar depois de ter aceitado também retira o consentimento.
+  var CHAVE = 'focus-cookie-consent';
+  var aviso = document.getElementById('cookies'), voltarA = null;
+  function escolhaGuardada() { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }
+  function abrirAviso(foco) {
+    aviso.hidden = false;
+    html.classList.add('com-cookies');
+    mostrarBarra();
+    if (foco) aviso.querySelector('button').focus();
+  }
+  aviso.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cookies]');
+    if (!b) return;
+    var v = b.getAttribute('data-cookies'), antes = escolhaGuardada();
+    try { localStorage.setItem(CHAVE, v); } catch (x) {}
+    if (v === 'accepted') {
+      gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+      dataLayer.push({ event: 'consent_accepted' });
+    } else {
+      if (antes === 'accepted') gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+      dataLayer.push({ event: 'consent_rejected' });
+    }
+    aviso.hidden = true;
+    html.classList.remove('com-cookies');
+    mostrarBarra();
+    if (voltarA) { voltarA.focus(); voltarA = null; }
+  });
+  document.getElementById('gerir-cookies').addEventListener('click', function () { voltarA = this; abrirAviso(true); });
+  if (location.hash === '#cookies') { abrirAviso(true); }
+  else if (!escolhaGuardada()) { abrirAviso(false); }
+
+  // Reservas (ponto 6): a reserva abre a janela da UMAI por cima da página.
+  // O script da UMAI só carrega quando alguém vai reservar (passa o rato, toca ou foca um botão "Reservar"),
+  // para não entrar em todas as visitas. Se não carregar, o botão abre a página da UMAI, como antes.
+  var UMAI_CHAVE = '938e276f-b671-4e6f-8547-2e81f46124fe';
+  var umai = 0, esperas = [], ultimo = null; // umai: 0 por carregar, 1 a carregar, 2 pronto, -1 falhou
+  // O widget da UMAI carrega por conta própria a GTM do restaurante (GTM-WTHXVNSR, que este site já carrega
+  // no domínio oficial, com o consentimento) e a GTM da própria UMAI (GTM-5G4ZRD6), com pixels da Meta e
+  // da TikTok, sem olhar ao aviso de cookies. Este ouvinte, registado antes do script dela, trava esses dois
+  // pedidos. Os eventos da reserva continuam a chegar ao dataLayer.
+  addEventListener('message', function (e) {
+    if (e.origin !== 'https://widget.letsumai.com') return;
+    var d = e.data;
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
+    if (!d || d.source !== 'umai-widget') return;
+    if (d.type === 'venue-gtm' || d.type === 'umai-gtm') e.stopImmediatePropagation();
+    else if (d.type === 'close-request' && ultimo) {
+      var b = ultimo;
+      setTimeout(function () { if (b.offsetParent !== null) b.focus({ preventScroll: true }); }, 60);
+    }
+  });
+  function carregarUmai() {
+    if (umai) return;
+    umai = 1;
+    var s = document.createElement('script');
+    s.src = 'https://widget.letsumai.com/dist/embed.min.js';
+    s.async = true;
+    s.setAttribute('data-api-key', UMAI_CHAVE);
+    s.setAttribute('data-widget-type', 'reservation');
+    s.setAttribute('data-language', html.getAttribute('data-lang') === 'en' ? 'en' : 'pt');
+    s.setAttribute('data-frame-embed', 'modal');
+    s.setAttribute('data-floating-button-is-enabled', 'false');
+    function fim(ok) { umai = ok && window.umaiWidget ? 2 : -1; esperas.splice(0).forEach(function (f) { f(); }); }
+    s.onload = function () { fim(true); };
+    s.onerror = function () { fim(false); };
+    document.head.appendChild(s);
+  }
+  function abrirUmai(a) {
+    try { window.umaiWidget.openWidget(); } catch (x) { location.href = a.href; }
+  }
+  document.querySelectorAll('[data-reservar]').forEach(function (a) {
+    a.addEventListener('pointerenter', carregarUmai);
+    a.addEventListener('focus', carregarUmai);
+    a.addEventListener('touchstart', carregarUmai, { passive: true });
+    a.addEventListener('click', function (e) {
+      if (umai === -1 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return; // segue o link
+      e.preventDefault();
+      ultimo = a;
+      if (umai === 2) { abrirUmai(a); return; }
+      a.setAttribute('aria-busy', 'true');
+      var feito = false;
+      function seguir() {
+        if (feito) return;
+        feito = true;
+        a.removeAttribute('aria-busy');
+        if (umai === 2) abrirUmai(a); else location.href = a.href;
+      }
+      setTimeout(seguir, 6000);
+      esperas.push(seguir);
+      carregarUmai();
+    });
+  });
 })();
 </script>
 <!-- xbase-estatisticas --><script src="https://xbase-gestao.xbase.workers.dev/x.js" data-site="focus" defer></script><!-- /xbase-estatisticas -->

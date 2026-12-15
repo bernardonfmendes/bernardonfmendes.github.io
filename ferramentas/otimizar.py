@@ -195,8 +195,10 @@ def gerar_og(site: pathlib.Path, porta: int):
         pg.goto(f'http://127.0.0.1:{porta}/{site.name}/', wait_until='load')
         # Na imagem: sem a faixa de "proposta de demonstração" (o site continua a mostrá-la)
         # e sem o estado "aberto/fechado", que ficaria congelado na pré-visualização.
+        # O aviso de cookies também não entra na imagem.
         pg.add_style_tag(content='.demo-note{display:none!important}.hero{min-height:100vh!important}'
-                                 '.status,[data-now]{visibility:hidden!important}')
+                                 '.status,[data-now]{visibility:hidden!important}'
+                                 '#cookies,.cookies{display:none!important}')
         pg.wait_for_timeout(2500)
         png = pg.screenshot()
         b.close()
