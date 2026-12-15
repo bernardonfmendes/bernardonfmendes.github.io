@@ -209,10 +209,10 @@ section{position:relative}
 .ayce-tudo{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:34em}
 .ayce-tudo li{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--azul-fundo);color:var(--branco);font-size:15px;font-weight:600}
 .ayce-nota{margin-top:12px;font-size:15px;font-weight:600;color:rgba(15,30,41,.8)}
-/* chuva de sushi em 3D: no computador ocupa a metade direita (no lugar da fotografia);
-   no telemóvel cai por trás do título e do preço. Sem WebGL fica a fotografia. */
+/* chuva de sushi (fotografias recortadas): no computador ocupa a metade direita (no lugar da
+   fotografia); no telemóvel cai na faixa da fotografia, por cima do título. Sem JS fica a fotografia. */
 .chuva{position:absolute;z-index:0;pointer-events:none}
-.chuva canvas,.chuva-tel canvas{display:block;width:100%;height:100%}
+.chuva .peca,.chuva-tel .peca{position:absolute;left:0;top:0;height:auto;max-width:none;will-change:transform;-webkit-user-select:none;user-select:none;filter:drop-shadow(0 14px 16px rgba(70,40,0,.3))}
 .chuva-tel{display:none}
 @media (min-width:900px){
   .chuva{top:0;bottom:0;right:0;width:50%;-webkit-mask-image:linear-gradient(to right,transparent,#000 9%),linear-gradient(to bottom,transparent,#000 12%,#000 85%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%),linear-gradient(to bottom,transparent,#000 12%,#000 85%,transparent);mask-composite:intersect}
@@ -223,7 +223,7 @@ section{position:relative}
   .ayce .ayce-grelha figure{order:-1;aspect-ratio:4/3}
   .chuva-tel{display:block;position:absolute;inset:-34px -20px -18px;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 84%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 84%,transparent)}
   .ayce.com-chuva figure{overflow:visible;box-shadow:none}
-  .ayce.com-chuva figure img,.ayce.com-chuva figure .mira-p{visibility:hidden}
+  .ayce.com-chuva figure img:not(.peca),.ayce.com-chuva figure .mira-p{visibility:hidden}
 }
 .ayce-grelha{display:grid;gap:40px;align-items:center}
 @media (min-width:900px){.ayce-grelha{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:64px}}
@@ -730,9 +730,9 @@ html.com-cookies{scroll-padding-bottom:240px}
   function abrirUmai(a) {
     try { window.umaiWidget.openWidget(); } catch (x) { location.href = a.href; }
   }
-  // Chuva de sushi (pedido do Bernardo, 15 dez): peças em 3D a cair na secção do All You Can Eat.
-  // O código (Three.js, ~150 KB comprimido) só carrega quando a secção se aproxima do ecrã,
-  // só desenha enquanto se vê, e com "reduzir movimento" fica uma imagem parada.
+  // Chuva de sushi (pedido do Bernardo, 15 dez): fotografias das peças (Higgsfield) a cair na secção
+  // do All You Can Eat. Só carrega depois de a página abrir e quando a secção está perto, só se mexe
+  // enquanto se vê, e com "reduzir movimento" as peças ficam paradas.
   var secAyce = document.getElementById('all-you-can-eat');
   var largo = window.matchMedia('(min-width: 900px)').matches;
   var palco = document.getElementById(largo ? 'chuva' : 'chuva-tel');
@@ -744,7 +744,7 @@ html.com-cookies{scroll-padding-bottom:240px}
       if (aCarregar) return;
       aCarregar = true;
       import('./js/chuva.js').then(function (m) {
-        return m.iniciarChuva(palco, { pecas: largo ? 18 : 11, parado: quieto, dprMax: largo ? 1.5 : 1.75, largo: largo });
+        return m.iniciarChuva(palco, { pecas: largo ? 10 : 8, parado: quieto, largo: largo });
       }).then(function (c) {
         if (!c) return;
         chuva = c;
