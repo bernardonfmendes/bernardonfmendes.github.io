@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NZr0u0+k9gia/3tdQrcAwopm31PrRNC4X3PgRsIrcz0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NZr0u0+k9gia/3tdQrcAwopm31PrRNC4X3PgRsIrcz0=' https://xbase-gestao.xbase.workers.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://cckgrpmspyurgmbgtjdu.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>xbase · Sites e apps à medida para pequenos negócios</title>
 <meta name="description" content="Sites à medida, marcações online, apps de backoffice e dashboards para pequenos negócios, em todo o país. Peça a demo grátis do seu site pelo WhatsApp.">
@@ -343,7 +343,7 @@ details p{padding:0 40px 24px 0;color:var(--cinza)}
 footer{background:var(--tinta);color:var(--cinza-esc);border-top:1px solid var(--linha-esc);padding:48px 0 calc(48px + env(safe-area-inset-bottom))}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
 footer img{height:30px;width:auto}
-footer p{font-size:14px}
+footer p{font-size:14px}.nota-visitas{flex-basis:100%;font-size:12.5px;opacity:.8}
 footer a{color:var(--branco)}
 
 /* botão flutuante: escondido no herói e no formulário */
@@ -627,6 +627,7 @@ footer a{color:var(--branco)}
   <div class="wrap">
     <img src="img/logo-escuro.svg" alt="xbase" width="107" height="30" loading="lazy">
     <p>Sites e apps à medida para pequenos negócios, em todo o país.<br>xbase, por Bernardo Mendes. WhatsApp <a href="https://wa.me/351929387561" target="_blank" rel="noopener">929 387 561</a></p>
+    <p class="nota-visitas">Este site conta as visitas sem cookies: não guarda nada no seu aparelho nem o seu endereço IP.</p>
   </div>
 </footer>
 
@@ -707,5 +708,6 @@ footer a{color:var(--branco)}
   }
 })();
 </script>
+<!-- xbase-estatisticas --><script src="https://xbase-gestao.xbase.workers.dev/x.js" data-site="xbase" defer></script><!-- /xbase-estatisticas -->
 </body>
 </html>

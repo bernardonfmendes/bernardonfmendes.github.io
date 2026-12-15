@@ -26,6 +26,14 @@ isso ao Bernardo.
 - Antes de publicar uma proposta nova ou muito mudada: revê-a com o skill
   `web-design-guidelines` e corrige o que encontrares, antes de correr o `otimizar.py`.
 
+## Estatísticas (sem cookies)
+
+O `otimizar.py` põe também o script de estatísticas da xbase antes do `</body>` (passo
+`ferramentas/estatisticas_xbase.py`), com `data-site` igual ao nome da pasta, e junta ao CSP o que for
+preciso. Uma proposta nova só conta visitas depois de ter a sua linha em `xbase_sites` (app xbase · Gestão,
+`sql/dados-estatisticas.sql`). O `og.jpg` do site da xbase é feito à parte: se o `otimizar.py` o refizer,
+repõe-no com `git checkout -- xbase/og.jpg`.
+
 ## robots.txt
 
 O `robots.txt` deixa as propostas fora do Google mas permite as pré-visualizações nas

@@ -21,6 +21,7 @@ import base64, hashlib, html, http.server, io, json, pathlib, re, sys, threading
 from PIL import Image
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from selo_xbase import selo_xbase
+from estatisticas_xbase import estatisticas_xbase
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 URL_BASE = "https://bernardonfmendes.github.io"
@@ -257,6 +258,7 @@ def otimizar(site: pathlib.Path, porta: int):
     s = cabecalho(s, fontes) if (dims or fontes) else s
     s = meta_og(site, s)
     s = selo_xbase(s)
+    s = estatisticas_xbase(s, site.name)
     limpar_orfaos(site, s)
     pagina.write_text(s, encoding='utf-8')
     og = gerar_og(site, porta) if not (site / 'og.jpg').exists() or s != s0 else (site / 'og.jpg').stat().st_size
