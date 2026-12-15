@@ -1,14 +1,16 @@
 // Chuva de sushi do All You Can Eat (Focus). Carregado só quando a secção se aproxima do ecrã.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { aleatorio, criarMateriais, criarPecas, TIPOS } from './pecas.js';
+import { aleatorio, criarMateriais, criarPeca, criarPecas, definirQualidade, TIPOS } from './pecas.js';
 
 /**
  * palco: elemento onde fica o canvas (ocupa o tamanho do elemento)
  * opc.pecas: quantas peças; opc.parado: true = uma imagem fixa (reduzir movimento);
  * opc.tempo: para testes, desenha só o instante indicado (segundos) e para.
  */
-export function iniciarChuva(palco, opc = {}) {
+export async function iniciarChuva(palco, opc = {}) {
+  // o trabalho é repartido em bocados, para não prender a página enquanto se faz scroll
+  const folga = () => new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(() => ok(), { timeout: 120 }) : setTimeout(ok, 16)));
   const r = aleatorio(opc.semente || 2026);
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
@@ -41,8 +43,11 @@ export function iniciarChuva(palco, opc = {}) {
   const camara = new THREE.PerspectiveCamera(28, 1, 0.5, 120);
   camara.position.set(0, 0, opc.largo ? 30 : 21); // no telemóvel, mais perto: peças maiores na faixa
 
+  definirQualidade(!!opc.largo);
   const M = criarMateriais(r);
-  const modelos = criarPecas(M, r);
+  await folga();
+  const modelos = {};
+  for (const tipo of TIPOS) { modelos[tipo] = criarPeca(tipo, M, r); await folga(); }
 
   // peças a cair
   const n = opc.pecas || 18;
@@ -120,6 +125,9 @@ export function iniciarChuva(palco, opc = {}) {
 
   const ro = new ResizeObserver(() => { medir(); if (!ligado) desenhar(); });
   ro.observe(palco);
+
+  // compila os shaders sem bloquear (quando o browser deixa)
+  if (renderer.compileAsync) { try { await renderer.compileAsync(cena, camara); } catch (e) { /* segue */ } }
 
   if (typeof opc.tempo === 'number') {
     // testes: avança até ao instante pedido em passos de 1/60 s e desenha uma vez

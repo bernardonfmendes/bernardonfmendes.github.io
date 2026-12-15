@@ -194,33 +194,51 @@ export function criarMateriais(r) {
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _x = new THREE.Vector3(1, 0, 0);
 const _t = new THREE.Vector3(), _b = new THREE.Vector3(), _rot = new THREE.Matrix4();
 
-// grãos espalhados por uma superfície: amostra(r) devolve [ponto, normal]
+// qualidade dos grãos: menos faces no telemóvel
+let SEG = [8, 6];
+export function definirQualidade(alta) { SEG = alta ? [8, 6] : [6, 4]; }
+
+// grãos espalhados por uma superfície: amostra(r) devolve [ponto, normal].
+// Escreve tudo de uma vez em arrays (sem clonar geometrias), para ser rápido.
+const _nm = new THREE.Matrix3(), _v = new THREE.Vector3();
 function graos(n, amostra, r, opc = {}) {
-  const base = new THREE.SphereGeometry(1, 8, 6);
+  const base = new THREE.SphereGeometry(1, SEG[0], SEG[1]);
+  const bp = base.attributes.position.array, bn = base.attributes.normal.array, bi = base.index.array;
+  const nv = bp.length / 3, ni = bi.length;
+  const pos = new Float32Array(n * nv * 3), nor = new Float32Array(n * nv * 3), cor = new Float32Array(n * nv * 3);
+  const idx = new Uint32Array(n * ni);
   const tam = opc.tamanho || [0.155, 0.072, 0.068];
-  const lista = [];
   for (let i = 0; i < n; i++) {
     const [p, nrm] = amostra(r);
-    // direção ao longo da superfície, ao acaso
     _t.set(r() - 0.5, r() - 0.5, r() - 0.5).cross(nrm).normalize();
     if (_t.lengthSq() < 0.01) _t.set(1, 0, 0);
     _b.crossVectors(nrm, _t).normalize();
     _rot.makeBasis(_t, nrm, _b);
     _q.setFromRotationMatrix(_rot);
-    const g = base.clone();
     const k = entre(r, 0.82, 1.15);
     _s.set(tam[0] * k, tam[1] * entre(r, 0.85, 1.1), tam[2] * entre(r, 0.85, 1.1));
     const fundo = entre(r, -0.03, 0.04);
     p.addScaledVector(nrm, fundo);
     _m.compose(p, _q, _s);
-    g.applyMatrix4(_m);
+    _nm.getNormalMatrix(_m);
     const tom = entre(r, 0.8, 0.94) * (fundo < 0 ? 0.86 : 1), quente = entre(r, 0.01, 0.04);
-    const cores = new Float32Array(g.attributes.position.count * 3);
-    for (let v = 0; v < cores.length; v += 3) { cores[v] = tom; cores[v + 1] = tom - quente * 0.6; cores[v + 2] = tom - quente * 1.6; }
-    g.setAttribute('color', new THREE.BufferAttribute(cores, 3));
-    lista.push(g);
+    const o = i * nv;
+    for (let v = 0; v < nv; v++) {
+      _v.set(bp[v * 3], bp[v * 3 + 1], bp[v * 3 + 2]).applyMatrix4(_m);
+      pos[(o + v) * 3] = _v.x; pos[(o + v) * 3 + 1] = _v.y; pos[(o + v) * 3 + 2] = _v.z;
+      _v.set(bn[v * 3], bn[v * 3 + 1], bn[v * 3 + 2]).applyMatrix3(_nm).normalize();
+      nor[(o + v) * 3] = _v.x; nor[(o + v) * 3 + 1] = _v.y; nor[(o + v) * 3 + 2] = _v.z;
+      cor[(o + v) * 3] = tom; cor[(o + v) * 3 + 1] = tom - quente * 0.6; cor[(o + v) * 3 + 2] = tom - quente * 1.6;
+    }
+    for (let j = 0; j < ni; j++) idx[i * ni + j] = bi[j] + o;
   }
-  return mergeGeometries(lista);
+  base.dispose();
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(cor, 3));
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
+  return g;
 }
 
 // superelipsoide (bloco de arroz do nigiri): forma arredondada, base achatada
@@ -503,6 +521,13 @@ function temaki(M, r) {
 }
 
 export const TIPOS = ['nigiriSalmao', 'uramaki', 'nigiriAtum', 'gunkan', 'hosomaki', 'temaki', 'sashimi', 'tamago'];
+
+const FABRICA = {
+  nigiriSalmao: (M, r) => nigiri(M, r, M.salmao),
+  nigiriAtum: (M, r) => nigiri(M, r, M.atum),
+  tamago, sashimi, hosomaki, uramaki, gunkan, temaki,
+};
+export function criarPeca(tipo, M, r) { return FABRICA[tipo](M, r); }
 
 export function criarPecas(M, r) {
   return {
