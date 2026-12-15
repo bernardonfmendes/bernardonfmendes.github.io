@@ -47,7 +47,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Focus Sushi &amp; Steak">
 <meta property="og:title" content="Focus Sushi &amp; Steak">
-<meta property="og:description" content="Sushi de fusão, carne grelhada e cocktails no Complexo de Ténis de Oeiras. Almoço de segunda a sexta, All You Can Eat e esplanada virada para os campos.">
+<meta property="og:description" content="All You Can Eat a 29 €, todos os dias: entradas, sushi e maminha grelhada à vontade. Sushi de fusão, carne grelhada e cocktails no Complexo de Ténis de Oeiras.">
 <meta property="og:url" content="https://bernardonfmendes.github.io/focus/">
 <meta property="og:image" content="https://bernardonfmendes.github.io/focus/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -56,7 +56,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:image:alt" content="Focus Sushi &amp; Steak: página inicial do site">
 <meta property="og:locale" content="pt_PT">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Sushi de fusão, carne grelhada e cocktails no Complexo de Ténis de Oeiras. Almoço de segunda a sexta, All You Can Eat e esplanada virada para os campos.">
+<meta name="description" content="All You Can Eat a 29 €, todos os dias: entradas, sushi e maminha grelhada à vontade. Sushi de fusão, carne grelhada e cocktails no Complexo de Ténis de Oeiras.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#132D3E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231D4159'/%3E%3Ctext x='32' y='43' font-family='Arial Narrow,Arial,sans-serif' font-size='30' font-weight='700' fill='%23fff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
@@ -203,16 +203,36 @@ section{position:relative}
 .foto-almoco img{width:100%;height:100%;object-fit:cover}
 
 /* All You Can Eat */
-.ayce{background:var(--azul-fundo);color:var(--branco);overflow:clip}
-.ayce-grelha{display:grid;gap:36px;align-items:center}
-@media (min-width:900px){.ayce-grelha{grid-template-columns:minmax(0,1.15fr) 1fr;gap:64px}}
-.ayce figure{margin:0;border-radius:calc(var(--raio) + 6px);overflow:hidden;aspect-ratio:3/2}
+/* All You Can Eat: a faixa mais forte da página, cor das cadeiras da sala, logo a seguir ao herói */
+.ayce{background:var(--mostarda);color:var(--tinta);overflow:clip}
+.ayce-grelha{display:grid;gap:40px;align-items:center}
+@media (min-width:900px){.ayce-grelha{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:64px}}
+.ayce .titulo{max-width:none}
+.ayce-preco{display:flex;align-items:flex-end;gap:16px;margin-top:6px}
+.ayce-preco b{font:700 clamp(132px,24vw,240px)/.78 Saira,"Arial Narrow",sans-serif;letter-spacing:-.01em;color:var(--azul-fundo);font-variant-numeric:tabular-nums}
+.ayce-preco b small{font-size:.42em;vertical-align:.95em;margin-left:.04em}
+.ayce-preco > span{padding-bottom:.4em;font:600 clamp(18px,2vw,22px)/1.25 Figtree,sans-serif}
+.ayce .intro{margin-top:22px;color:rgba(15,30,41,.86)}
+.ayce .acoes{margin-top:26px}
+.ayce figure{position:relative;margin:0;border-radius:calc(var(--raio) + 6px);overflow:hidden;aspect-ratio:4/5;box-shadow:0 24px 60px rgba(15,30,41,.28)}
+@media (max-width:899px){.ayce figure{aspect-ratio:3/2}}
 .ayce figure img{width:100%;height:100%;object-fit:cover}
-.ayce .intro{color:rgba(255,255,255,.82)}
-.qr{margin-top:34px;padding:22px;border-radius:var(--raio);background:rgba(255,255,255,.07);display:flex;gap:18px;align-items:flex-start}
-.qr svg{width:44px;height:44px;flex:none;color:var(--mostarda)}
-.qr h3{font-size:30px;text-transform:uppercase}
-.qr p{margin-top:6px;color:rgba(255,255,255,.82)}
+.ayce .mira-p{position:absolute;inset:16px;pointer-events:none}
+.ayce .mira-p .canto{width:24px;height:24px;border-color:var(--mostarda)}
+.qr{margin-top:30px;padding:20px;border-radius:var(--raio);background:rgba(255,255,255,.26);display:flex;gap:18px;align-items:flex-start}
+.qr svg{width:44px;height:44px;flex:none;color:var(--azul-fundo)}
+.qr h3{font-size:30px;text-transform:uppercase;color:var(--azul-fundo)}
+.qr p{margin-top:6px;color:rgba(15,30,41,.82)}
+
+/* selo do All You Can Eat no herói (leva à secção) */
+.selo-ayce{position:absolute;top:0;right:0;translate:4% -76%;rotate:-9deg;z-index:2;display:grid;place-content:center;justify-items:center;width:clamp(112px,12vw,150px);aspect-ratio:1;border-radius:50%;background:var(--mostarda);color:var(--tinta);text-align:center;text-decoration:none;line-height:1;box-shadow:inset 0 0 0 5px var(--mostarda),inset 0 0 0 6.5px rgba(15,30,41,.45),0 14px 34px rgba(0,0,0,.35);touch-action:manipulation}
+@media (min-width:701px){.selo-ayce{translate:0 -86%}}
+@media (min-width:1200px){.selo-ayce{translate:74% -58%}}
+.selo-t{font:700 clamp(13px,1.3vw,16px)/1 Saira,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.selo-p{font:700 clamp(46px,5vw,62px)/.9 Saira,"Arial Narrow",sans-serif;margin:3px 0 1px}
+.selo-p small{font-size:.5em;vertical-align:.7em;margin-left:.04em}
+.selo-d{font:600 clamp(11px,1vw,13px)/1 Figtree,sans-serif}
+@media (hover:hover) and (pointer:fine){.selo-ayce{transition:rotate var(--dur-2) var(--ease-out),scale var(--dur-2) var(--ease-out)}.selo-ayce:hover{rotate:-3deg;scale:1.05}}
 
 /* grupos */
 .grupos{background:var(--marmore)}
@@ -287,6 +307,8 @@ html.com-cookies{scroll-padding-bottom:240px}
   .canto{animation:mira .9s var(--ease-out) .35s both}
   .mira h1,.lead,.ctas,.hud{animation:subir .8s var(--ease-out) both}
   .lead{animation-delay:.12s}.ctas{animation-delay:.2s}.hud{animation-delay:.3s}
+  .selo-ayce{animation:carimbo .55s var(--ease-out) 1.05s both}
+  @keyframes carimbo{from{opacity:0;scale:1.7}to{opacity:1;scale:1}}
   @keyframes focar{from{opacity:0}to{opacity:1}}
   @keyframes mira{0%{transform:scale(1.9);opacity:0;border-color:var(--branco)}70%{opacity:1;border-color:var(--branco)}100%{transform:none;opacity:1;border-color:var(--mostarda)}}
   .c1{transform-origin:0 0}.c2{transform-origin:100% 0}.c3{transform-origin:0 100%}.c4{transform-origin:100% 100%}
@@ -321,6 +343,7 @@ html.com-cookies{scroll-padding-bottom:240px}
   <div class="envolve cab-in">
     <a class="marca" href="#topo" aria-label="Focus Sushi &amp; Steak, início"><svg viewBox="0 0 1159 642" aria-hidden="true"><use href="#logo"/></svg></a>
     <nav aria-label="Secções">
+      <a href="#all-you-can-eat" translate="no">All You Can Eat</a>
       <a href="#cozinha"><span data-l="pt">Carta</span><span data-l="en">Menu</span></a>
       <a href="#almoco"><span data-l="pt">Almoço</span><span data-l="en">Lunch</span></a>
       <a href="#grupos"><span data-l="pt">Grupos</span><span data-l="en">Groups</span></a>
@@ -342,12 +365,32 @@ html.com-cookies{scroll-padding-bottom:240px}
     <div class="mira">
       <i class="canto c1" aria-hidden="true"></i><i class="canto c2" aria-hidden="true"></i><i class="canto c3" aria-hidden="true"></i><i class="canto c4" aria-hidden="true"></i>
       <h1 id="h1"><span class="sr" translate="no">Focus </span><span translate="no">Sushi &amp; Steak</span> <small><span data-l="pt">e All You Can Eat, no Complexo de Ténis, em Nova Oeiras</span><span data-l="en">and All You Can Eat, at the tennis courts in Nova Oeiras</span></small></h1>
+      <a class="selo-ayce" href="#all-you-can-eat" data-x="ayce"><span class="selo-t" translate="no">All You Can Eat</span><span class="selo-p">29<small>€</small></span><span class="selo-d"><span data-l="pt">todos os dias</span><span data-l="en">every day</span></span></a>
     </div>
     <p class="lead"><span data-l="pt">Sushi de fusão, carne grelhada e cocktails, com esplanada virada para os campos de ténis.</span><span data-l="en">Fusion sushi, grilled steak and cocktails, with a terrace overlooking the tennis courts.</span></p>
     <div class="ctas" id="ctas-heroi">
       <a class="btn btn-mostarda" href="https://reservation.umai.io/pt/widget/focus-sushi-and-steak" target="_blank" rel="noopener" data-x="reservar" data-reservar><span data-l="pt">Reservar mesa</span><span data-l="en">Book a table</span></a>
       <a class="btn btn-claro" href="https://api-green.qpiato.com/client/links/6ab2acd3dd7eaf2bd975d570" target="_blank" rel="noopener" data-x="menu"><span data-l="pt">Ver ementa</span><span data-l="en">See the menu</span></a>
     </div>
+  </div>
+</section>
+
+<section class="ayce bloco" id="all-you-can-eat" aria-labelledby="t-ayce">
+  <div class="envolve ayce-grelha">
+    <div class="ayce-texto">
+      <h2 class="titulo" id="t-ayce" translate="no">All You Can Eat</h2>
+      <p class="ayce-preco"><b>29<small>&nbsp;€</small></b><span><span data-l="pt">por pessoa,<br>todos os dias</span><span data-l="en">per person,<br>every day</span></span></p>
+      <p class="intro"><span data-l="pt">A oferta mais pedida da casa: entradas, sushi e maminha grelhada, à vontade. Só na sala.</span><span data-l="en">The most popular deal in the house: starters, sushi and grilled tri-tip, as much as you like. Dine-in only.</span></p>
+      <div class="acoes"><a class="btn btn-azul" href="https://reservation.umai.io/pt/widget/focus-sushi-and-steak" target="_blank" rel="noopener" data-x="reservar" data-reservar><span data-l="pt">Reservar mesa</span><span data-l="en">Book a table</span></a></div>
+      <div class="qr">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+        <div>
+          <h3><span data-l="pt">Pede-se no telemóvel</span><span data-l="en">Order from your phone</span></h3>
+          <p><span data-l="pt">Cada mesa tem um QR code: a ementa abre no telemóvel, com fotografias dos pratos, e dá para pedir e pagar por lá.</span><span data-l="en">Every table has a QR code: the menu opens on your phone, with photos of the dishes, and you can order and pay from there.</span></p>
+        </div>
+      </div>
+    </div>
+    <figure><img src="img/sushi-900.webp" srcset="img/sushi-900.webp 900w, img/sushi-1600.webp 1600w" sizes="(min-width: 900px) 560px, 100vw" alt="Prato de sushi, sashimi e niguiri numa mesa de mármore, junto ao banco azul" width="900" height="600" loading="lazy" decoding="async"><span class="mira-p" aria-hidden="true"><i class="canto c1"></i><i class="canto c2"></i><i class="canto c3"></i><i class="canto c4"></i></span></figure>
   </div>
 </section>
 
@@ -430,24 +473,6 @@ html.com-cookies{scroll-padding-bottom:240px}
     <figure class="foto-almoco"><picture><source media="(max-width: 899px)" srcset="img/sala-900.webp 900w, img/sala-1600.webp 1600w" sizes="100vw"><img src="img/burger-600.webp" srcset="img/burger-600.webp 600w, img/burger-1000.webp 1000w" sizes="440px" alt="A sala do Focus e uma das mesas de mármore" width="600" height="900" loading="lazy" decoding="async"></picture></figure>
   </div>
 </section>
-
-<section class="ayce bloco" id="all-you-can-eat" aria-labelledby="t-ayce">
-  <div class="envolve ayce-grelha">
-    <figure><img src="img/sushi-900.webp" srcset="img/sushi-900.webp 900w, img/sushi-1600.webp 1600w" sizes="(min-width: 900px) 620px, 100vw" alt="Prato de sushi, sashimi e niguiri numa mesa de mármore, junto ao banco azul" width="900" height="600" loading="lazy" decoding="async"></figure>
-    <div>
-      <h2 class="titulo" id="t-ayce">All You Can Eat</h2>
-      <p class="intro"><span data-l="pt">A oferta mais pedida da casa: entradas, sushi e maminha grelhada, à vontade. Só na sala. Pergunte o preço e as condições quando reservar.</span><span data-l="en">The most popular deal in the house: starters, sushi and grilled tri-tip, as much as you like. Dine-in only. Ask about the price and details when you book.</span></p>
-      <div class="qr">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
-        <div>
-          <h3><span data-l="pt">Pede-se no telemóvel</span><span data-l="en">Order from your phone</span></h3>
-          <p><span data-l="pt">Cada mesa tem um QR code: a ementa abre no telemóvel, com fotografias dos pratos, e dá para pedir e pagar por lá.</span><span data-l="en">Every table has a QR code: the menu opens on your phone, with photos of the dishes, and you can order and pay from there.</span></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="grupos bloco" id="grupos" aria-labelledby="t-grupos">
   <div class="envolve grupos-grelha">
     <div>
