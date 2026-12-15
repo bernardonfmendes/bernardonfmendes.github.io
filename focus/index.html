@@ -47,7 +47,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Focus Sushi &amp; Steak">
 <meta property="og:title" content="Focus Sushi &amp; Steak">
-<meta property="og:description" content="All You Can Eat a 29 €, todos os dias: entradas, sushi e maminha grelhada à vontade. Sushi de fusão, carne grelhada e cocktails no Complexo de Ténis de Oeiras.">
+<meta property="og:description" content="All You Can Eat a 29 €, todos os dias: toda a carta à vontade, do sushi à maminha e às sobremesas. Sushi de fusão, carne grelhada e cocktails no Complexo de Ténis de Oeiras.">
 <meta property="og:url" content="https://bernardonfmendes.github.io/focus/">
 <meta property="og:image" content="https://bernardonfmendes.github.io/focus/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -56,7 +56,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:image:alt" content="Focus Sushi &amp; Steak: página inicial do site">
 <meta property="og:locale" content="pt_PT">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="All You Can Eat a 29 €, todos os dias: entradas, sushi e maminha grelhada à vontade. Sushi de fusão, carne grelhada e cocktails no Complexo de Ténis de Oeiras.">
+<meta name="description" content="All You Can Eat a 29 €, todos os dias: toda a carta à vontade, do sushi à maminha e às sobremesas. Sushi de fusão, carne grelhada e cocktails no Complexo de Ténis de Oeiras.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#132D3E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231D4159'/%3E%3Ctext x='32' y='43' font-family='Arial Narrow,Arial,sans-serif' font-size='30' font-weight='700' fill='%23fff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
@@ -204,7 +204,27 @@ section{position:relative}
 
 /* All You Can Eat */
 /* All You Can Eat: a faixa mais forte da página, cor das cadeiras da sala, logo a seguir ao herói */
-.ayce{background:var(--mostarda);color:var(--tinta);overflow:clip}
+.ayce{position:relative;background:var(--mostarda);color:var(--tinta);overflow:clip}
+.ayce-grelha{position:relative;z-index:1}
+.ayce-tudo{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:34em}
+.ayce-tudo li{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--azul-fundo);color:var(--branco);font-size:15px;font-weight:600}
+.ayce-nota{margin-top:12px;font-size:15px;font-weight:600;color:rgba(15,30,41,.8)}
+/* chuva de sushi em 3D: no computador ocupa a metade direita (no lugar da fotografia);
+   no telemóvel cai por trás do título e do preço. Sem WebGL fica a fotografia. */
+.chuva{position:absolute;z-index:0;pointer-events:none}
+.chuva canvas,.chuva-tel canvas{display:block;width:100%;height:100%}
+.chuva-tel{display:none}
+@media (min-width:900px){
+  .chuva{top:0;bottom:0;right:0;width:50%;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 85%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 85%,transparent)}
+  .ayce.com-chuva figure{visibility:hidden}
+}
+@media (max-width:899px){
+  .chuva{display:none}
+  .ayce .ayce-grelha figure{order:-1;aspect-ratio:4/3}
+  .chuva-tel{display:block;position:absolute;inset:-34px -20px -18px;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 84%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 84%,transparent)}
+  .ayce.com-chuva figure{overflow:visible;box-shadow:none}
+  .ayce.com-chuva figure img,.ayce.com-chuva figure .mira-p{visibility:hidden}
+}
 .ayce-grelha{display:grid;gap:40px;align-items:center}
 @media (min-width:900px){.ayce-grelha{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:64px}}
 .ayce .titulo{max-width:none}
@@ -215,7 +235,6 @@ section{position:relative}
 .ayce .intro{margin-top:22px;color:rgba(15,30,41,.86)}
 .ayce .acoes{margin-top:26px}
 .ayce figure{position:relative;margin:0;border-radius:calc(var(--raio) + 6px);overflow:hidden;aspect-ratio:4/5;box-shadow:0 24px 60px rgba(15,30,41,.28)}
-@media (max-width:899px){.ayce figure{aspect-ratio:3/2}}
 .ayce figure img{width:100%;height:100%;object-fit:cover}
 .ayce .mira-p{position:absolute;inset:16px;pointer-events:none}
 .ayce .mira-p .canto{width:24px;height:24px;border-color:var(--mostarda)}
@@ -376,11 +395,23 @@ html.com-cookies{scroll-padding-bottom:240px}
 </section>
 
 <section class="ayce bloco" id="all-you-can-eat" aria-labelledby="t-ayce">
+  <div class="chuva" id="chuva" aria-hidden="true"></div>
   <div class="envolve ayce-grelha">
     <div class="ayce-texto">
       <h2 class="titulo" id="t-ayce" translate="no">All You Can Eat</h2>
       <p class="ayce-preco"><b>29<small>&nbsp;€</small></b><span><span data-l="pt">por pessoa,<br>todos os dias</span><span data-l="en">per person,<br>every day</span></span></p>
-      <p class="intro"><span data-l="pt">A oferta mais pedida da casa: entradas, sushi e maminha grelhada, à vontade. Só na sala.</span><span data-l="en">The most popular deal in the house: starters, sushi and grilled tri-tip, as much as you like. Dine-in only.</span></p>
+      <p class="intro"><span data-l="pt">Toda a carta, à vontade. É a oferta mais pedida da casa, só na sala.</span><span data-l="en">The whole menu, as much as you like. Our most popular deal, dine-in only.</span></p>
+      <ul class="ayce-tudo" aria-label="Incluído no All You Can Eat">
+        <li><span data-l="pt">Entradas</span><span data-l="en">Starters</span></li>
+        <li><span data-l="pt">Tacos</span><span data-l="en">Tacos</span></li>
+        <li><span data-l="pt">Temakis</span><span data-l="en">Temaki</span></li>
+        <li>Sushi</li>
+        <li><span data-l="pt">Combinados</span><span data-l="en">Platters</span></li>
+        <li><span data-l="pt">Maminha</span><span data-l="en">Tri-tip</span></li>
+        <li><span data-l="pt">Carnes</span><span data-l="en">Steaks</span></li>
+        <li><span data-l="pt">Sobremesas</span><span data-l="en">Desserts</span></li>
+      </ul>
+      <p class="ayce-nota"><span data-l="pt">Bebidas não incluídas.</span><span data-l="en">Drinks not included.</span></p>
       <div class="acoes"><a class="btn btn-azul" href="https://reservation.umai.io/pt/widget/focus-sushi-and-steak" target="_blank" rel="noopener" data-x="reservar" data-reservar><span data-l="pt">Reservar mesa</span><span data-l="en">Book a table</span></a></div>
       <div class="qr">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
@@ -390,7 +421,7 @@ html.com-cookies{scroll-padding-bottom:240px}
         </div>
       </div>
     </div>
-    <figure><img src="img/sushi-900.webp" srcset="img/sushi-900.webp 900w, img/sushi-1600.webp 1600w" sizes="(min-width: 900px) 560px, 100vw" alt="Prato de sushi, sashimi e niguiri numa mesa de mármore, junto ao banco azul" width="900" height="600" loading="lazy" decoding="async"><span class="mira-p" aria-hidden="true"><i class="canto c1"></i><i class="canto c2"></i><i class="canto c3"></i><i class="canto c4"></i></span></figure>
+    <figure><div class="chuva-tel" id="chuva-tel" aria-hidden="true"></div><img src="img/sushi-900.webp" srcset="img/sushi-900.webp 900w, img/sushi-1600.webp 1600w" sizes="(min-width: 900px) 560px, 100vw" alt="Prato de sushi, sashimi e niguiri numa mesa de mármore, junto ao banco azul" width="900" height="600" loading="lazy" decoding="async"><span class="mira-p" aria-hidden="true"><i class="canto c1"></i><i class="canto c2"></i><i class="canto c3"></i><i class="canto c4"></i></span></figure>
   </div>
 </section>
 
@@ -699,6 +730,42 @@ html.com-cookies{scroll-padding-bottom:240px}
   function abrirUmai(a) {
     try { window.umaiWidget.openWidget(); } catch (x) { location.href = a.href; }
   }
+  // Chuva de sushi (pedido do Bernardo, 15 dez): peças em 3D a cair na secção do All You Can Eat.
+  // O código (Three.js, ~150 KB comprimido) só carrega quando a secção se aproxima do ecrã,
+  // só desenha enquanto se vê, e com "reduzir movimento" fica uma imagem parada.
+  var secAyce = document.getElementById('all-you-can-eat');
+  var largo = window.matchMedia('(min-width: 900px)').matches;
+  var palco = document.getElementById(largo ? 'chuva' : 'chuva-tel');
+  var poupar = navigator.connection && navigator.connection.saveData;
+  if (secAyce && palco && 'IntersectionObserver' in window && !poupar) {
+    var chuva = null, aCarregar = false, avista = false;
+    var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function carregar() {
+      if (aCarregar) return;
+      aCarregar = true;
+      import('./js/chuva.js').then(function (m) {
+        chuva = m.iniciarChuva(palco, { pecas: largo ? 18 : 11, parado: quieto, dprMax: largo ? 1.5 : 1.75, largo: largo });
+        if (!chuva) return;
+        secAyce.classList.add('com-chuva');
+        if (avista) chuva.ligar();
+      }).catch(function () {});
+    }
+    // carrega quando a secção está a menos de um ecrã, mas nunca antes de a página acabar de abrir
+    function quandoAberta(f) { if (document.readyState === 'complete') f(); else addEventListener('load', f, { once: true }); }
+    new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) quandoAberta(carregar);
+    }, { rootMargin: '100% 0px' }).observe(secAyce);
+    // só desenha enquanto a chuva está à vista
+    new IntersectionObserver(function (e) {
+      avista = e[0].isIntersecting;
+      if (chuva) { if (avista) chuva.ligar(); else chuva.desligar(); }
+    }).observe(palco);
+    document.addEventListener('visibilitychange', function () {
+      if (!chuva) return;
+      if (document.hidden) chuva.desligar(); else if (avista) chuva.ligar();
+    });
+  }
+
   document.querySelectorAll('[data-reservar]').forEach(function (a) {
     a.addEventListener('pointerenter', carregarUmai);
     a.addEventListener('focus', carregarUmai);
