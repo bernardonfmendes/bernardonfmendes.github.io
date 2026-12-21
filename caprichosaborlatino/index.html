@@ -60,7 +60,8 @@ a{color:inherit}
 .brand .mark{width:34px;height:auto;flex:none}
 .brand span{font-family:var(--display);font-size:1.15rem;font-weight:700;letter-spacing:0}
 .nav nav{display:flex;gap:1.8rem;margin-left:auto}
-.nav nav a{text-decoration:none;font-size:.95rem;opacity:.86}
+.nav nav a{text-decoration:none;font-size:.95rem;opacity:.86;white-space:nowrap}
+@media (max-width:960px){.nav nav{display:none}.nav .lang{margin-left:auto}}
 .nav nav a:hover{opacity:1}
 .lang{display:flex;gap:.1rem;font-size:.82rem}
 .lang button{font:inherit;color:inherit;background:none;border:0;padding:.3rem .45rem;cursor:pointer;opacity:.55;letter-spacing:.04em}
