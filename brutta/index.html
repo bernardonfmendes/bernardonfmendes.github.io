@@ -272,10 +272,12 @@ a,button{touch-action:manipulation}/* ---------- Brutta: forno a lenha ---------
 .hero.custom{background:var(--bg);color:var(--ink)}
 .hero.custom .nav{color:var(--ink)}
 .hero.custom .nav .book{border-color:var(--accent);color:var(--accent)}
-.br-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-top:clamp(1.5rem,5vh,3.5rem);padding-bottom:clamp(3.5rem,9vh,6.5rem)}
-.br-name{margin:0;display:flex;flex-direction:column;gap:.4rem}
-.br-name .display{text-shadow:0 0 .5em rgba(238,107,45,.55),0 .06em 0 #7A3415;font-size:clamp(4rem,6.6vw,6.4rem);line-height:.84;color:var(--accent);letter-spacing:.01em;text-transform:uppercase}
-.br-sub{font-family:"Yellowtail",cursive;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--ink);padding-left:.4em;line-height:1;transform:rotate(-3deg);transform-origin:left}
+.br-hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(15rem,25vw,21rem);grid-template-areas:"text ph" "name name";column-gap:clamp(2rem,6vw,6rem);align-items:center;padding-top:clamp(1rem,3vh,2.5rem)}
+.br-hero-text{grid-area:text;max-width:34rem}
+.br-hero-text .br-lead{margin-top:0}
+.br-name{grid-area:name;position:relative;z-index:2;margin:clamp(-6rem,-7vw,-3rem) 0 -.16em;display:block;line-height:.8;pointer-events:none}
+.br-name .display{text-shadow:0 0 .5em rgba(238,107,45,.55),0 .06em 0 #7A3415;display:block;font-size:clamp(6rem,17.4vw,16.5rem);line-height:.8;color:var(--accent);letter-spacing:.005em;text-transform:uppercase}
+.br-sub{position:absolute;left:.12em;top:-1.05em;font-family:"Yellowtail",cursive;font-size:clamp(1.8rem,3.4vw,3rem);color:var(--ink);line-height:1;transform:rotate(-4deg);transform-origin:left;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .br-logo{margin:0}.br-logo img{width:min(100%,24rem);height:auto}
 .br-lead{font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:600;font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.15;margin:1.5rem 0 0;color:var(--ink);letter-spacing:-.01em}
 .br-tag{color:var(--muted);font-size:clamp(1.02rem,1.35vw,1.15rem);line-height:1.55;max-width:46ch;margin:.8rem 0 1rem}
@@ -285,9 +287,9 @@ a,button{touch-action:manipulation}/* ---------- Brutta: forno a lenha ---------
 .br-btn-ghost{color:var(--ink);background:transparent;border-color:rgba(244,239,230,.4)}
 .br-btn svg,.br-btn-ghost svg{width:1.1rem;height:1.1rem}
 @media (hover:hover) and (pointer:fine){.br-btn:hover{background:#F5844E}.br-btn-ghost:hover{border-color:var(--accent)}}
-.br-hero-ph{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:var(--radius);background:var(--bg-2);box-shadow:0 2.5rem 5rem -1.5rem rgba(238,107,45,.45)}
+.br-hero-ph{grid-area:ph;position:relative;z-index:1;margin:0;transform:rotate(3deg);outline:.55rem solid #F4EFE6;aspect-ratio:4/5;overflow:hidden;border-radius:var(--radius);background:var(--bg-2);box-shadow:0 2.5rem 5rem -1.5rem rgba(238,107,45,.45)}
 .br-hero-ph img{width:100%;height:100%;object-fit:cover}
-@media (max-width:899px){.br-hero{grid-template-columns:1fr}.br-name .display{font-size:clamp(3.6rem,19vw,5.4rem)}.br-hero-ph{order:-1;aspect-ratio:4/3;max-height:44svh}}
+@media (max-width:899px){.br-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"ph" "name" "text";padding-top:1.2rem}.br-hero-ph{width:72%;justify-self:end;margin-right:.6rem;aspect-ratio:4/5;max-height:46svh}.br-name{margin:-2.6rem 0 1.4rem}.br-name .display{font-size:clamp(3.6rem,20.5vw,7rem)}.br-sub{font-size:1.8rem}}
 
 /* Da massa ao forno */
 .br-massa{background:var(--bg-2);border-top:1px solid var(--line)}
@@ -342,22 +344,30 @@ a,button{touch-action:manipulation}/* ---------- Brutta: forno a lenha ---------
 .br-story p{font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.6;max-width:54ch}
 
 /* Horário */
-.br-visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:end}
+.br-visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
 .br-visit .sec-title{color:var(--ink);text-transform:uppercase}
 .br-visit .status{margin-top:.8rem}
-.br-week{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;max-width:30rem}
-.br-week li{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.6rem .2rem;border:1px solid var(--line);border-radius:var(--radius);font-size:.85rem}
-.br-week b{font-weight:600}
-.br-week span{color:var(--muted);font-size:.75rem}
-.br-week li.off{border-style:dashed;opacity:.55}
-.br-week li.is-today{border-color:var(--accent);background:rgba(238,107,45,.14)}
-.br-hours{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.4rem;margin:1.2rem 0 0;font-variant-numeric:tabular-nums}
+/* a placa de esmalte pendurada na porta */
+.br-plaque{position:relative;justify-self:center;width:min(100%,26rem);margin-top:3.2rem;padding:1.8rem 1.9rem 1.6rem;background:#F4EFE6;color:#17120F;border-radius:1.1rem;box-shadow:inset 0 0 0 .4rem #F4EFE6,inset 0 0 0 .55rem #17120F,0 2rem 3rem -1.6rem rgba(0,0,0,.7);transform:rotate(-2deg);transform-origin:50% -3rem}
+.br-plaque::before{content:"";position:absolute;left:18%;right:18%;top:-3rem;height:3rem;background:linear-gradient(to top right,transparent calc(50% - 1px),#8C7B6B calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) left/50% 100% no-repeat,linear-gradient(to top left,transparent calc(50% - 1px),#8C7B6B calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) right/50% 100% no-repeat}
+.br-plaque::after{content:"";position:absolute;left:50%;top:-3.35rem;width:.7rem;height:.7rem;margin-left:-.35rem;border-radius:50%;background:#B9A894}
+.br-plaque .sec-title{color:#17120F;text-align:center;font-size:clamp(2rem,3.4vw,2.8rem);margin:0 0 1rem}
+.br-week{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums}
+.br-week li{display:flex;justify-content:space-between;gap:1rem;padding:.42rem .5rem;border-bottom:1px dashed rgba(23,18,15,.25);font-size:1rem}
+.br-week b{font-weight:700}
+.br-week span{color:#4A3F37}
+.br-week li.off span{color:#B3261E;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+.br-week li.is-today{background:rgba(238,107,45,.18);border-radius:.4rem}
+.br-plaque .br-hours{margin:1rem 0 0;font-size:.88rem;color:#4A3F37}
+.br-plaque .br-hours dt{color:#4A3F37}
+.br-visit-info .status{margin-top:0}
+.br-hours{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.2rem;margin:1.2rem 0 0;font-variant-numeric:tabular-nums}
 .br-hours dt{color:var(--muted)}.br-hours dd{margin:0}
 .br-where{font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:600;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1;margin:0}
 .br-visit address{font-style:normal;color:var(--muted);margin-top:.4rem}
 .br-links{list-style:none;padding:0;margin:1.1rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 .br-links a{color:var(--ink);text-underline-offset:.2em}
-@media (max-width:899px){.br-visit-grid{grid-template-columns:1fr}}
+@media (max-width:899px){.br-visit-grid{grid-template-columns:1fr}.br-plaque{width:calc(100% - 1.2rem);transform:rotate(-1.4deg)}}
 
 /* Rodapé */
 .br-foot{background:var(--foot-bg);color:var(--foot-ink);padding:clamp(2.5rem,6vw,4rem) 0 calc(5.5rem + env(safe-area-inset-bottom))}
@@ -389,7 +399,7 @@ a,button{touch-action:manipulation}/* ---------- Brutta: forno a lenha ---------
   </div>
 <div class="wrap br-hero" id="top">
   <div class="br-hero-text">
-<h1 class="br-name" translate="no"><span class="display">Brutta</span><span class="br-sub"><span data-l="pt">Solo pizza</span><span data-l="en">Solo pizza</span></span></h1>    <p class="br-lead display"><span data-l="pt">Feia por fora. Uma nuvem por dentro.</span><span data-l="en">Ugly on the outside. A cloud inside.</span></p>
+    <p class="br-lead display"><span data-l="pt">Feia por fora. Uma nuvem por dentro.</span><span data-l="en">Ugly on the outside. A cloud inside.</span></p>
     <p class="br-tag"><span data-l="pt">Massa de 48 horas, forno a lenha e o toque de Nápoles do chef Rosario Corsa, do Pátio Antico. Na Avenida Patrão Joaquim Lopes, em Paço de Arcos.</span><span data-l="en">48-hour dough, a wood-fired oven and the Neapolitan touch of chef Rosario Corsa, of Pátio Antico. On Avenida Patrão Joaquim Lopes, Paço de Arcos.</span></p>
     <p class="status" data-hours='["Tu-Su 12:00-15:00", "Tu-Su 19:00-22:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
     <div class="br-actions">
@@ -397,7 +407,7 @@ a,button{touch-action:manipulation}/* ---------- Brutta: forno a lenha ---------
 <a class="btn br-btn-ghost" href="https://www.ubereats.com/pt/store/brutta-pizzeria-napoletana/G0H3mOCHRaeVF32RekQ3zw" target="_blank" rel="noopener"><span data-l="pt">Pedir na </span><span data-l="en">Order on </span>Uber Eats</a>    </div>
   </div>
   <figure class="br-hero-ph"><img style="--ar:585/731" src="img/f51d6305ea.webp" alt="A fachada da Brutta, com o letreiro aceso" fetchpriority="high" onerror="this.remove()"></figure>
-</div></header>
+<h1 class="br-name" translate="no"><span class="display">Brutta</span><span class="br-sub"><span data-l="pt">Solo pizza</span><span data-l="en">Solo pizza</span></span></h1></div></header>
 
 
 <main>
@@ -463,13 +473,13 @@ a,button{touch-action:manipulation}/* ---------- Brutta: forno a lenha ---------
 
 <section class="sec br-visit" id="visitar" aria-labelledby="visit-title">
   <div class="wrap br-visit-grid">
-    <div>
+    <div class="br-plaque">
       <h2 class="sec-title display" id="visit-title"><span data-l="pt">Horário</span><span data-l="en">Opening hours</span></h2>
-      <p class="status status-lg" data-hours='["Tu-Su 12:00-15:00", "Tu-Su 19:00-22:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
       <ol class="br-week" data-week><li data-day="1" class="off"><b><span data-l="pt">Seg</span><span data-l="en">Mon</span></b><span><span data-l="pt">Fechado</span><span data-l="en">Closed</span></span></li><li data-day="2"><b><span data-l="pt">Ter</span><span data-l="en">Tue</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="3"><b><span data-l="pt">Qua</span><span data-l="en">Wed</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="4"><b><span data-l="pt">Qui</span><span data-l="en">Thu</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="5"><b><span data-l="pt">Sex</span><span data-l="en">Fri</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="6"><b><span data-l="pt">Sáb</span><span data-l="en">Sat</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="0"><b><span data-l="pt">Dom</span><span data-l="en">Sun</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li></ol>
       <dl class="br-hours"><dt><span data-l="pt">Terça a domingo</span><span data-l="en">Tuesday to Sunday</span></dt><dd>12h–15h e 19h–22h</dd><dt><span data-l="pt">Segunda</span><span data-l="en">Monday</span></dt><dd><span data-l="pt">Fechado</span><span data-l="en">Closed</span></dd></dl>
     </div>
-    <div>
+    <div class="br-visit-info">
+      <p class="status status-lg" data-hours='["Tu-Su 12:00-15:00", "Tu-Su 19:00-22:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
       <p class="br-where display">Av. Patrão Joaquim Lopes, 4</p>
       <address>2770-134 Paço de Arcos · <span data-l="pt">ao lado do Pátio Antico</span><span data-l="en">next to Pátio Antico</span></address>
       <div class="br-actions">

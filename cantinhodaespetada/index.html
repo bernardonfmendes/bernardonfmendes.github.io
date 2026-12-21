@@ -271,15 +271,18 @@ a,button{touch-action:manipulation}/* ---------- Cantinho da Espetada: o espeto 
 .hero.custom{background:var(--bg);color:var(--ink)}
 .hero.custom .nav{color:var(--ink)}
 .es-script{font-family:"Yellowtail",cursive;font-weight:400;letter-spacing:0;text-transform:none}
-.es-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-top:clamp(1.5rem,5vh,3.5rem);padding-bottom:clamp(3rem,8vh,6rem)}
+.es-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(16rem,22rem) minmax(0,1fr);grid-template-areas:"l ph r" "l seal r";column-gap:clamp(2rem,4.5vw,4.5rem);align-items:center;padding-top:clamp(.5rem,2vh,1.5rem);padding-bottom:clamp(3rem,7vh,5rem)}
+.es-tri-l{grid-area:l;justify-self:end;text-align:right;max-width:27rem}
+.es-tri-l .es-lead{margin:0}
+.es-tri-l .es-tag{margin-left:auto}
+.es-tri-r{grid-area:r;justify-self:start;max-width:23rem}
+.es-tri-r .status{margin-top:0}
+.es-tri-r .es-actions{flex-direction:column;align-items:flex-start;margin-top:1.2rem}
+.es-seal{grid-area:seal;justify-self:center;position:relative;z-index:2;margin:-5.2rem 0 0;width:clamp(8.5rem,11vw,10.5rem);aspect-ratio:1;border-radius:50%;background:var(--bg);border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 1rem 2rem -1rem rgba(30,42,68,.5)}
+.es-seal img{width:78%;height:auto}
 .es-lockup{position:relative;margin:0;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:.9;padding:.5em 0 1.1em}
 .es-lockup .es-script{font-size:clamp(2.2rem,4.6vw,4rem);margin:0 0 -.12em .08em;position:relative;z-index:1}
 .es-big{font-size:clamp(3.4rem,7.4vw,7.4rem);text-transform:uppercase;letter-spacing:.005em;position:relative;z-index:1;color:var(--ink)}
-.es-stick{position:absolute;left:58%;top:0;bottom:.7em;width:clamp(4px,.5vw,7px);background:var(--ink);border-radius:4px;z-index:0;transform-origin:top;animation:es-stick 1s .25s cubic-bezier(.2,.7,.2,1) both}
-.es-stick::before{content:"";position:absolute;left:50%;top:-1.1em;width:1.35em;height:1.35em;border:clamp(4px,.5vw,7px) solid var(--ink);border-radius:50%;transform:translateX(-50%);font-size:clamp(1rem,2vw,1.6rem)}
-.es-stick::after{content:"";position:absolute;left:50%;bottom:-.9em;border-left:clamp(5px,.6vw,9px) solid transparent;border-right:clamp(5px,.6vw,9px) solid transparent;border-top:1em solid var(--ink);transform:translateX(-50%);font-size:clamp(1rem,2vw,1.6rem)}
-@keyframes es-stick{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.es-logo{margin:0}.es-logo img{width:min(100%,30rem);height:auto}
 .es-lead{font-size:clamp(1.5rem,2.6vw,2.2rem);margin:.8rem 0 0;line-height:1.1}
 .es-tag{font-size:clamp(1.02rem,1.4vw,1.18rem);line-height:1.55;color:var(--muted);max-width:44ch;margin:.9rem 0 0}
 .es-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
@@ -290,15 +293,21 @@ a,button{touch-action:manipulation}/* ---------- Cantinho da Espetada: o espeto 
 @media (hover:hover) and (pointer:fine){.es-actions .btn-accent:hover{background:#2C3D63}.es-actions .btn-ghost:hover{background:var(--ink);color:var(--bg)}}
 .es-deliv{margin:1.1rem 0 0;font-size:.95rem;color:var(--muted)}
 .es-deliv a,.es-note a,.es-links a{color:var(--ink);font-weight:600;text-underline-offset:.2em}
-.es-hero-ph{position:relative;margin:0;aspect-ratio:4/5;border-radius:999px 999px 1.4rem 1.4rem;overflow:hidden;background:var(--bg-2);box-shadow:0 2.5rem 4rem -2rem rgba(30,42,68,.45)}
+.es-hero-ph{grid-area:ph;position:relative;margin:0;aspect-ratio:3/4;border-radius:999px;overflow:hidden;background:var(--bg-2);box-shadow:0 2.5rem 4rem -2rem rgba(30,42,68,.45);outline:3px solid var(--ink);outline-offset:6px}
 .es-hero-ph img{width:100%;height:100%;object-fit:cover}
 .es-glow{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(0deg,rgba(217,98,43,.55),rgba(217,98,43,0));mix-blend-mode:multiply;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.es-glow{animation:es-ember 3.2s ease-in-out infinite alternate}}
 @keyframes es-ember{from{opacity:.55}to{opacity:1}}
 @media (max-width:899px){
-  .es-hero{grid-template-columns:1fr;gap:2.2rem}
+  .es-hero{grid-template-columns:1fr;grid-template-areas:"ph" "seal" "l" "r";row-gap:0;text-align:center;padding-top:.4rem}
+  .es-hero-ph{aspect-ratio:5/4;max-height:46svh;width:100%;border-radius:999px 999px 1.4rem 1.4rem;outline-offset:4px}
+  .es-seal{margin-top:-3.6rem;width:7.4rem}
+  .es-tri-l,.es-tri-r{justify-self:center;text-align:center;max-width:34rem}
+  .es-tri-l .es-lead{margin-top:1rem}
+  .es-tri-l .es-tag{margin-inline:auto}
+  .es-tri-r .status{margin-top:1rem}
+  .es-tri-r .es-actions{flex-direction:row;justify-content:center}
   .es-big{font-size:clamp(3.4rem,15.5vw,6rem)}
-  .es-hero-ph{order:-1;aspect-ratio:5/4;border-radius:1.4rem;max-height:52svh}
 }
 
 /* O espeto */
@@ -361,15 +370,26 @@ a,button{touch-action:manipulation}/* ---------- Cantinho da Espetada: o espeto 
 /* Quando abre / onde estamos */
 .es-visit{padding:clamp(5rem,12vw,9rem) 0;border-top:1px solid var(--line)}
 .es-visit-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2.5rem,6vw,6rem);align-items:start}
-.es-week{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.4rem}
-.es-week li{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:1rem .2rem;border:2px solid var(--line);border-radius:1rem;text-align:center;font-size:.85rem}
-.es-week li b{font-family:var(--display);font-weight:400;font-size:1.05rem}
-.es-week li.off{color:var(--muted);border-style:dashed}
-.es-week li.is-today{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+/* os dias enfiados num espeto: os dias fechados ficam vazios */
+.es-week{position:relative;list-style:none;margin:clamp(2.5rem,6vw,4rem) 0 0;padding:0 2.6rem 0 3.4rem;display:flex;justify-content:space-between;gap:.4rem}
+.es-week::before{content:"";position:absolute;left:1.6rem;right:0;top:2.3rem;height:6px;margin-top:-3px;border-radius:3px;background:linear-gradient(90deg,#8A8F99,#C8CCD3 40%,#8A8F99);clip-path:polygon(0 0,calc(100% - 1.6rem) 0,100% 50%,calc(100% - 1.6rem) 100%,0 100%)}
+.es-week::after{content:"";position:absolute;left:0;top:2.3rem;width:1.7rem;height:1.7rem;margin-top:-.85rem;border:5px solid #8A8F99;border-radius:50%}
+.es-week li{position:relative;display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;font-size:.85rem;color:var(--muted)}
+.es-week li b{display:grid;place-items:center;width:4.6rem;height:4.6rem;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 35% 30%,#9C4630,#5A2014 72%);color:#FBF1E1;font-family:var(--display);font-weight:400;font-size:1.05rem;box-shadow:0 .7rem 1.2rem -.7rem rgba(30,42,68,.6)}
+.es-week li:nth-child(even) b{background:radial-gradient(circle at 35% 30%,#E0A35B,#A8612A 72%)}
+.es-week li.off b{background:var(--bg);color:var(--muted);border:2px dashed var(--line);box-shadow:none}
+.es-week li.is-today b{outline:3px solid #D9622B;outline-offset:4px}
+.es-week li.is-today{color:var(--ink);font-weight:700}
 .es-where h3{font-size:1.5rem;margin:0 0 .8rem}
 .es-where address{font-style:normal;font-size:1.15rem;line-height:1.5}
 .es-links{list-style:none;margin:1.4rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
-@media (max-width:899px){.es-visit-grid{grid-template-columns:1fr}.es-week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:899px){.es-visit-grid{grid-template-columns:1fr}
+  .es-week{flex-direction:column;padding:2.4rem 0 2rem;gap:.7rem}
+  .es-week::before{left:1.95rem;right:auto;top:1.4rem;bottom:0;width:6px;height:auto;margin:0 0 0 -3px;background:linear-gradient(0deg,#8A8F99,#C8CCD3 40%,#8A8F99);clip-path:polygon(0 0,100% 0,100% calc(100% - 1.4rem),50% 100%,0 calc(100% - 1.4rem))}
+  .es-week::after{left:1.95rem;top:0;margin:0 0 0 -.85rem}
+  .es-week li{flex-direction:row;gap:1rem;font-size:.95rem}
+  .es-week li b{width:3.9rem;height:3.9rem;font-size:.95rem}
+}
 
 /* Rodapé */
 .es-foot{background:var(--foot-bg);color:var(--foot-ink);padding:clamp(3.5rem,8vw,6rem) 0 calc(2.5rem + env(safe-area-inset-bottom))}
@@ -400,20 +420,22 @@ a,button{touch-action:manipulation}/* ---------- Cantinho da Espetada: o espeto 
     <a class="book" href="tel:+351928380063"><span data-l="pt">Reservar mesa</span><span data-l="en">Book a table</span></a>
   </div>
 <div class="wrap es-hero" id="top">
-  <div class="es-hero-text">
-<h1 class="es-logo"><img style="--ar:570/583" src="img/ec7307b696.webp" alt="Cantinho da Espetada"></h1>
+  <div class="es-tri-l">
     <p class="es-lead display"><span data-l="pt">Espetos na brasa, em Paço de Arcos.</span><span data-l="en">Skewers on the embers, in Paço de Arcos.</span></p>
     <p class="es-tag"><span data-l="pt">Espetos de carne, frango, linguiça cuiabana, coração e queijo coalho, assados na brasa, com farofa da casa e vinagrete.</span><span data-l="en">Beef, chicken, Cuiabá sausage, chicken heart and coalho cheese skewers, grilled over embers, with house farofa and vinaigrette.</span></p>
+  </div>
+  <figure class="es-hero-ph">
+    <img style="--ar:1200/1500" src="img/b83b76a38e.webp" alt="Espetadas de carne, frango com bacon e coração" fetchpriority="high" onerror="this.remove()">
+    <span class="es-glow" aria-hidden="true"></span>
+  </figure>
+<h1 class="es-logo es-seal"><img style="--ar:570/583" src="img/ec7307b696.webp" alt="Cantinho da Espetada"></h1>
+  <div class="es-tri-r">
     <p class="status" data-hours='["Mo 12:00-22:00", "We-Sa 12:00-22:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
     <div class="es-actions">
       <a class="btn btn-accent" href="tel:+351928380063"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></svg><span data-l="pt">Ligar</span><span data-l="en">Call</span> 928 380 063</a>
       <a class="btn btn-ghost" href="#menu"><span data-l="pt">Ver os espetos</span><span data-l="en">See the skewers</span></a>
     </div>
 <p class="es-deliv"><span data-l="pt">Para casa:</span><span data-l="en">Delivery:</span> <a href="https://food.bolt.eu/pt-pt/386-lisbon/p/195328-cantinho-da-espetada/" target="_blank" rel="noopener">Bolt Food</a> · <a href="https://glovo.go.link/open?link_type=store&amp;store_id=575456" target="_blank" rel="noopener">Glovo</a></p>  </div>
-  <figure class="es-hero-ph">
-    <img style="--ar:1200/1500" src="img/b83b76a38e.webp" alt="Espetadas de carne, frango com bacon e coração" fetchpriority="high" onerror="this.remove()">
-    <span class="es-glow" aria-hidden="true"></span>
-  </figure>
 </div></header>
 
 
@@ -469,7 +491,6 @@ a,button{touch-action:manipulation}/* ---------- Cantinho da Espetada: o espeto 
     <div>
       <h2 class="sec-title display" id="visit-title"><span data-l="pt">Quando abre</span><span data-l="en">Opening hours</span></h2>
       <p class="status status-lg" data-hours='["Mo 12:00-22:00", "We-Sa 12:00-22:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
-      <ol class="es-week" data-week><li data-day="1"><b><span data-l="pt">Seg</span><span data-l="en">Mon</span></b><span>12h–22h</span></li><li data-day="2" class="off"><b><span data-l="pt">Ter</span><span data-l="en">Tue</span></b><span><span data-l="pt">Fechado</span><span data-l="en">Closed</span></span></li><li data-day="3"><b><span data-l="pt">Qua</span><span data-l="en">Wed</span></b><span>12h–22h</span></li><li data-day="4"><b><span data-l="pt">Qui</span><span data-l="en">Thu</span></b><span>12h–22h</span></li><li data-day="5"><b><span data-l="pt">Sex</span><span data-l="en">Fri</span></b><span>12h–22h</span></li><li data-day="6"><b><span data-l="pt">Sáb</span><span data-l="en">Sat</span></b><span>12h–22h</span></li><li data-day="0" class="off"><b><span data-l="pt">Dom</span><span data-l="en">Sun</span></b><span><span data-l="pt">Fechado</span><span data-l="en">Closed</span></span></li></ol>
     </div>
     <div class="es-where">
       <h3 class="display"><span data-l="pt">Onde estamos</span><span data-l="en">Where we are</span></h3>
@@ -481,6 +502,9 @@ a,button{touch-action:manipulation}/* ---------- Cantinho da Espetada: o espeto 
       <ul class="es-links">
 <li><a href="https://wa.me/qr/OZOD6Q73SZKHK1" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/cantinhodaespetada_/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://food.bolt.eu/pt-pt/386-lisbon/p/195328-cantinho-da-espetada/" target="_blank" rel="noopener">Bolt Food</a></li><li><a href="https://glovo.go.link/open?link_type=store&amp;store_id=575456" target="_blank" rel="noopener">Glovo</a></li>      </ul>
     </div>
+  </div>
+  <div class="wrap">
+      <ol class="es-week" data-week><li data-day="1"><b><span data-l="pt">Seg</span><span data-l="en">Mon</span></b><span>12h–22h</span></li><li data-day="2" class="off"><b><span data-l="pt">Ter</span><span data-l="en">Tue</span></b><span><span data-l="pt">Fechado</span><span data-l="en">Closed</span></span></li><li data-day="3"><b><span data-l="pt">Qua</span><span data-l="en">Wed</span></b><span>12h–22h</span></li><li data-day="4"><b><span data-l="pt">Qui</span><span data-l="en">Thu</span></b><span>12h–22h</span></li><li data-day="5"><b><span data-l="pt">Sex</span><span data-l="en">Fri</span></b><span>12h–22h</span></li><li data-day="6"><b><span data-l="pt">Sáb</span><span data-l="en">Sat</span></b><span>12h–22h</span></li><li data-day="0" class="off"><b><span data-l="pt">Dom</span><span data-l="en">Sun</span></b><span><span data-l="pt">Fechado</span><span data-l="en">Closed</span></span></li></ol>
   </div>
 </section>
 

@@ -272,13 +272,16 @@ a,button{touch-action:manipulation}/* ---------- Astrolábio: latão sobre carta
 .hero.custom{background:var(--bg);color:var(--ink);position:relative;overflow:hidden}
 /* Linhas de rumo, como numa carta portulano */
 .hero.custom::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background:repeating-conic-gradient(from 0deg at 72% 58%,rgba(201,163,91,.22) 0 .25deg,transparent .25deg 11.25deg)}
+  background:repeating-conic-gradient(from -90deg at 50% 100%,rgba(201,163,91,.22) 0 .25deg,transparent .25deg 11.25deg)}
 .hero.custom>*{position:relative}
 .hero.custom .nav{color:var(--ink)}
 .hero.custom .nav .book{border-color:var(--accent);color:var(--accent)}
-.as-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-top:clamp(1.5rem,5vh,3.5rem);padding-bottom:clamp(3.5rem,9vh,6.5rem)}
+.as-hero{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(.5rem,2vh,1.5rem)}
+.as-hero-text{display:flex;flex-direction:column;align-items:center;max-width:42rem}
+.as-hero-text .as-tag{margin-inline:auto}
+.as-hero-text .as-actions{justify-content:center}
 .as-name{margin:0;font-size:clamp(4rem,9.5vw,8.6rem);line-height:.9;color:var(--ink);letter-spacing:-.01em}
-.as-logo{margin:0}.as-logo img{width:min(100%,20rem);height:auto}
+.as-logo{margin:0}.as-logo img{width:clamp(8rem,10vw,10rem);height:auto}
 .as-foot .foot-logo{width:min(12rem,50vw)}
 .as-coords{margin:.8rem 0 0;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.08em;font-size:.95rem}
 .as-lead{font-style:italic;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.1;margin:1.4rem 0 0}
@@ -291,7 +294,7 @@ a,button{touch-action:manipulation}/* ---------- Astrolábio: latão sobre carta
 @media (hover:hover) and (pointer:fine){.as-btn:hover{background:#D9B675}.as-btn-ghost:hover{border-color:var(--accent);color:var(--accent)}}
 
 /* O instrumento */
-.as-instrument{position:relative;width:min(100%,32rem);justify-self:center;aspect-ratio:440/470}
+.as-instrument{--w:clamp(34rem,60vw,52rem);position:relative;flex:none;width:var(--w);aspect-ratio:440/470;margin-top:clamp(1.8rem,4vh,3rem);margin-bottom:calc(var(--w) * -.6)}
 .as-plate{position:absolute;left:22.27%;top:27.23%;width:55.45%;aspect-ratio:1/1;margin:0;border-radius:50%;overflow:hidden;background:var(--bg-2)}
 .as-plate img{width:100%;height:100%;object-fit:cover}
 .as-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -303,7 +306,7 @@ a,button{touch-action:manipulation}/* ---------- Astrolábio: latão sobre carta
 .as-alidade rect,.as-alidade circle{fill:var(--accent);stroke:#8E6E32;stroke-width:1.5}
 .as-alidade .as-pin{fill:var(--bg);stroke:none}
 .as-alidade rect:first-child{fill:rgba(201,163,91,.92)}
-@media (max-width:899px){.as-logo img{width:min(52vw,12rem)}.as-hero{grid-template-columns:1fr}.as-instrument{order:-1;width:min(58vw,14rem);margin-top:.5rem}.hero.custom::before{background:repeating-conic-gradient(from 0deg at 50% 22%,rgba(201,163,91,.22) 0 .35deg,transparent .35deg 11.25deg)}}
+@media (max-width:899px){.as-logo img{width:min(40vw,8.5rem)}.as-hero{grid-template-columns:1fr}.as-instrument{--w:150vw}.hero.custom::before{background:repeating-conic-gradient(from -90deg at 50% 100%,rgba(201,163,91,.22) 0 .35deg,transparent .35deg 11.25deg)}}
 
 /* A carta */
 .as-menu{background:var(--bg-2);border-top:1px solid var(--line)}
@@ -327,22 +330,26 @@ a,button{touch-action:manipulation}/* ---------- Astrolábio: latão sobre carta
 
 /* Horário */
 .as-visit{background:var(--bg-2);border-top:1px solid var(--line)}
-.as-visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:end}
+.as-visit-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
 .as-visit .sec-title{color:var(--ink)}
 .as-visit .status{margin-top:.8rem}
-.as-week{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;max-width:30rem}
-.as-week li{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.6rem .2rem;border:1px solid var(--line);border-radius:var(--radius);font-size:.85rem}
-.as-week b{font-weight:600}
-.as-week span{color:var(--muted);font-size:.75rem}
-.as-week li.off{border-style:dashed;opacity:.55}
-.as-week li.is-today{border-color:var(--accent);background:rgba(201,163,91,.12)}
-.as-hours{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.4rem;margin:1.2rem 0 0;font-variant-numeric:tabular-nums}
+.as-dial-wrap{position:relative;justify-self:center;--d:clamp(17rem,25vw,22rem);width:var(--d);aspect-ratio:1}
+.as-dial{position:absolute;inset:0;list-style:none;margin:0;padding:0;border-radius:50%;border:2px solid var(--accent);box-shadow:inset 0 0 0 .55rem var(--bg-2),inset 0 0 0 calc(.55rem + 1px) rgba(201,163,91,.4);background:repeating-conic-gradient(from -1deg,rgba(201,163,91,.4) 0 1deg,transparent 1deg 10deg)}
+.as-dial li{--i:0;position:absolute;left:50%;top:50%;width:4.4rem;height:4.4rem;margin:-2.2rem 0 0 -2.2rem;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;background:var(--bg-2);border:1px solid rgba(201,163,91,.55);font-size:.82rem;transform:rotate(calc(var(--i) * 51.43deg)) translateY(calc(var(--d) / -2 + 3.2rem)) rotate(calc(var(--i) * -51.43deg))}
+.as-dial li:nth-child(1){--i:0}.as-dial li:nth-child(2){--i:1}.as-dial li:nth-child(3){--i:2}.as-dial li:nth-child(4){--i:3}.as-dial li:nth-child(5){--i:4}.as-dial li:nth-child(6){--i:5}.as-dial li:nth-child(7){--i:6}
+.as-dial b{font-weight:600}
+.as-dial span{color:var(--muted);font-size:.68rem}
+.as-dial li.off{border-style:dashed;opacity:.5}
+.as-dial li.is-today{background:var(--accent);border-color:var(--accent);color:#0E1B24}
+.as-dial li.is-today span{color:#0E1B24}
+.as-rose{position:absolute;left:50%;top:50%;width:30%;margin:-15% 0 0 -15%;fill:var(--accent);opacity:.85}
+.as-hours{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.4rem;margin:0 0 1.8rem;font-variant-numeric:tabular-nums}
 .as-hours dt{color:var(--muted)}.as-hours dd{margin:0}
 .as-where{font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.1;margin:0}
 .as-visit address{font-style:normal;color:var(--muted);margin-top:.4rem}
 .as-links{list-style:none;padding:0;margin:1.1rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 .as-links a{color:var(--ink);text-underline-offset:.2em}
-@media (max-width:899px){.as-visit-grid{grid-template-columns:1fr}}
+@media (max-width:899px){.as-visit-grid{grid-template-columns:1fr}.as-dial-wrap{--d:min(84vw,19rem)}.as-dial li{width:3.9rem;height:3.9rem;margin:-1.95rem 0 0 -1.95rem}}
 
 /* Rodapé */
 .as-foot{background:var(--foot-bg);color:var(--foot-ink);padding:clamp(2.5rem,6vw,4rem) 0 calc(5.5rem + env(safe-area-inset-bottom))}
@@ -438,13 +445,14 @@ a,button{touch-action:manipulation}/* ---------- Astrolábio: latão sobre carta
 
 <section class="sec as-visit" id="visitar" aria-labelledby="visit-title">
   <div class="wrap as-visit-grid">
+    <div class="as-dial-wrap">
+      <ol class="as-week as-dial" data-week><li data-day="1"><b><span data-l="pt">Seg</span><span data-l="en">Mon</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="2"><b><span data-l="pt">Ter</span><span data-l="en">Tue</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="3" class="off"><b><span data-l="pt">Qua</span><span data-l="en">Wed</span></b><span><span data-l="pt">Fechado</span><span data-l="en">Closed</span></span></li><li data-day="4"><b><span data-l="pt">Qui</span><span data-l="en">Thu</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="5"><b><span data-l="pt">Sex</span><span data-l="en">Fri</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="6"><b><span data-l="pt">Sáb</span><span data-l="en">Sat</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="0"><b><span data-l="pt">Dom</span><span data-l="en">Sun</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li></ol>
+      <svg class="as-rose" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-47 6-6 47 0 6 6 0 47-6 6-47 0-6-6Z"/><path d="M0-28 3-3 28 0 3 3 0 28-3 3-28 0-3-3Z" transform="rotate(45)" opacity=".55"/><circle r="4"/></svg>
+    </div>
     <div>
       <h2 class="sec-title display" id="visit-title"><span data-l="pt">Horário</span><span data-l="en">Opening hours</span></h2>
       <p class="status status-lg" data-hours='["Mo-Tu 12:30-16:00", "Mo-Tu 19:30-23:00", "Th-Su 12:30-16:00", "Th-Su 19:30-23:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
-      <ol class="as-week" data-week><li data-day="1"><b><span data-l="pt">Seg</span><span data-l="en">Mon</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="2"><b><span data-l="pt">Ter</span><span data-l="en">Tue</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="3" class="off"><b><span data-l="pt">Qua</span><span data-l="en">Wed</span></b><span><span data-l="pt">Fechado</span><span data-l="en">Closed</span></span></li><li data-day="4"><b><span data-l="pt">Qui</span><span data-l="en">Thu</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="5"><b><span data-l="pt">Sex</span><span data-l="en">Fri</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="6"><b><span data-l="pt">Sáb</span><span data-l="en">Sat</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="0"><b><span data-l="pt">Dom</span><span data-l="en">Sun</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li></ol>
       <dl class="as-hours"><dt><span data-l="pt">Todos os dias, menos quarta</span><span data-l="en">Every day except Wednesday</span></dt><dd>12h30–16h e 19h30–23h</dd><dt><span data-l="pt">Quarta-feira</span><span data-l="en">Wednesday</span></dt><dd><span data-l="pt">Fechado</span><span data-l="en">Closed</span></dd></dl>
-    </div>
-    <div>
       <p class="as-where display">Praça Guilherme Gomes Fernandes, 7</p>
       <address>2770-077 Paço de Arcos · <span data-l="pt">junto à Marginal</span><span data-l="en">by the Marginal</span></address>
       <div class="as-actions">

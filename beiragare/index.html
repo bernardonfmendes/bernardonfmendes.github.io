@@ -272,7 +272,10 @@ a,button{touch-action:manipulation}/* ---------- Beira Gare: a estação -------
 .hero.custom{background:var(--bg);color:var(--ink)}
 .hero.custom .nav{color:var(--ink)}
 .hero.custom .nav .book{border-color:var(--ink);color:var(--ink)}
-.bg-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-top:clamp(1.5rem,5vh,3.5rem);padding-bottom:clamp(3.5rem,9vh,6.5rem)}
+.bg-hero{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"sign text" "board board";column-gap:clamp(2rem,5vw,5rem);align-items:center;padding-top:clamp(1.5rem,4vh,3rem);padding-bottom:clamp(3rem,8vh,5.5rem)}
+.bg-sign,.bg-logo{grid-area:sign}
+.bg-hero-text{grid-area:text;max-width:36rem}
+.bg-hero-text .bg-lead{margin-top:0}
 /* Placa de azulejo, como os nomes das estações */
 .bg-sign{margin:0;display:inline-block;padding:.9rem;background:#fff;border-radius:6px;
   background-image:linear-gradient(90deg,rgba(16,40,74,.08) 1px,transparent 1px),linear-gradient(rgba(16,40,74,.08) 1px,transparent 1px);background-size:3.2rem 3.2rem;
@@ -289,7 +292,7 @@ a,button{touch-action:manipulation}/* ---------- Beira Gare: a estação -------
 @media (hover:hover) and (pointer:fine){.bg-btn:hover{background:var(--ink);border-color:var(--ink)}.bg-btn-ghost:hover{border-color:var(--ink)}}
 
 /* Quadro de partidas */
-.bg-board-wrap{position:relative;display:grid}
+.bg-board-wrap{grid-area:board;position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(14rem,24vw,21rem);gap:1rem;margin-top:clamp(2rem,5vh,3.2rem)}
 .bg-board{position:relative;z-index:2;background:#14171C;color:#F2B705;border-radius:8px;padding:1rem 1rem 1.2rem;box-shadow:0 2rem 3.5rem -1.5rem rgba(10,20,40,.6),inset 0 0 0 2px #2A2F38}
 .bg-board-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:#E8ECF2;padding:.2rem .3rem .8rem;border-bottom:1px solid #2A2F38}
 .bg-clock{font-variant-numeric:tabular-nums;color:#F2B705;letter-spacing:.06em}
@@ -299,11 +302,13 @@ a,button{touch-action:manipulation}/* ---------- Beira Gare: a estação -------
 .bg-flap{flex:1;min-width:0;text-overflow:clip}
 .bg-st{color:#7FD38B;flex:none;min-width:6.5em;text-align:right}
 .bg-rows li:first-child .bg-st{color:#F2B705}
-.bg-hero-ph{position:relative;z-index:1;justify-self:end;width:80%;margin-top:-1.4rem;aspect-ratio:16/10;margin:0;overflow:hidden;border-radius:var(--radius);background:var(--bg-2);box-shadow:0 1.4rem 2.6rem -1.2rem rgba(10,20,40,.5)}
-.bg-hero-ph img{width:100%;height:100%;object-fit:cover}
+.bg-hero-ph{position:relative;z-index:1;margin:0;min-height:12rem;overflow:hidden;border-radius:var(--radius);background:var(--bg-2);box-shadow:0 1.4rem 2.6rem -1.2rem rgba(10,20,40,.5)}
+.bg-hero-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:899px){
-  .bg-hero{grid-template-columns:1fr}
-  .bg-hero-ph{width:100%;margin-top:-1rem}
+  .bg-hero{grid-template-columns:1fr;grid-template-areas:"sign" "text" "board"}
+  .bg-hero .bg-sign,.bg-hero .bg-logo{justify-self:start;margin-bottom:1.6rem}
+  .bg-board-wrap{grid-template-columns:1fr}
+  .bg-hero-ph{aspect-ratio:16/10;min-height:0}
   .bg-sign .display{font-size:clamp(2.8rem,13vw,4.4rem)}
 }
 
@@ -373,8 +378,8 @@ a,button{touch-action:manipulation}/* ---------- Beira Gare: a estação -------
     <a class="book" href="tel:+351917636021"><span data-l="pt">Reservar mesa</span><span data-l="en">Book a table</span></a>
   </div>
 <div class="wrap bg-hero" id="top">
-  <div class="bg-hero-text">
-<h1 class="bg-sign" translate="no"><span class="display">Beira Gare</span></h1>    <p class="bg-lead display"><span data-l="pt">O melhor choco da linha, à porta do comboio.</span><span data-l="en">The best cuttlefish on the line, right by the train.</span></p>
+<h1 class="bg-sign" translate="no"><span class="display">Beira Gare</span></h1>  <div class="bg-hero-text">
+    <p class="bg-lead display"><span data-l="pt">O melhor choco da linha, à porta do comboio.</span><span data-l="en">The best cuttlefish on the line, right by the train.</span></p>
     <p class="bg-tag"><span data-l="pt">Cozinha portuguesa de todos os dias, mesmo ao lado da estação de Paço de Arcos: choco frito, arroz de marisco, bacalhau grelhado e bitoque.</span><span data-l="en">Everyday Portuguese cooking right next to Paço de Arcos station: fried cuttlefish, seafood rice, grilled cod and steak with egg.</span></p>
     <p class="status" data-hours='["Mo 12:00-16:00", "Tu-Sa 12:00-23:00", "Su 12:00-16:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
     <div class="bg-actions">

@@ -271,9 +271,24 @@ a,button{touch-action:manipulation}/* ---------- Brasilis: cores e sabores -----
 .hero.custom{background:var(--bg);color:var(--ink)}
 .hero.custom .nav{color:var(--ink)}
 .hero.custom .nav .book{border-color:var(--accent);color:var(--accent)}
-.bz-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-top:clamp(1.5rem,5vh,3.5rem);padding-bottom:clamp(3.5rem,9vh,6.5rem)}
+.bz-hero{display:flex;flex-direction:column;align-items:center;padding-top:clamp(1rem,3vh,2.2rem);padding-bottom:clamp(3rem,8vh,5.5rem)}
+/* o postal: borda de correio aéreo nas cores das penas */
+.bz-card{width:min(100%,60rem);padding:.75rem;background:repeating-linear-gradient(-45deg,#EFA53A 0.0rem 1.1rem,#A6306B 1.1rem 2.2rem,#652D5F 2.2rem 3.3rem,#004F6E 3.3rem 4.4rem,#55A18C 4.4rem 5.5rem,#769939 5.5rem 6.6rem,#E6C53F 6.6rem 7.7rem);border-radius:.5rem;transform:rotate(-1.6deg);box-shadow:0 2.5rem 4rem -2rem rgba(0,0,0,.55)}
+.bz-card-ph,.bz-card-back{background:#FBF6EC}
+.bz-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.bz-card-ph{position:relative;margin:0;min-height:clamp(20rem,40vh,27rem);border-right:2px dashed rgba(15,77,58,.25);padding:1rem}
+.bz-card-ph img{position:absolute;inset:1rem;width:calc(100% - 2rem);height:calc(100% - 2rem);object-fit:cover;object-position:50% 70%}
+.bz-card-back{position:relative;color:#173D2F;padding:clamp(1.4rem,3vw,2.4rem);padding-right:clamp(8.5rem,13vw,10.5rem)}
+.bz-stamp{position:absolute;top:clamp(1rem,2vw,1.6rem);right:clamp(1rem,2vw,1.6rem);margin:0;width:clamp(6.5rem,10vw,8rem);aspect-ratio:4/5;display:grid;place-items:center;background:var(--bg);outline:5px dotted #FBF6EC;outline-offset:-3px;box-shadow:0 0 0 1px rgba(15,77,58,.2);transform:rotate(3deg)}
+.bz-stamp img{width:82%;height:auto}
+.bz-card-back .bz-lead{margin:0;color:#0F4D3A}
+.bz-card-back .bz-tag{color:#40594F}
+.bz-addr{font-style:normal;margin-top:1.4rem;line-height:2.1;color:#173D2F;font-weight:600;background:repeating-linear-gradient(transparent 0 calc(2.1em - 1px),rgba(15,77,58,.28) calc(2.1em - 1px) 2.1em);max-width:22rem}
+.bz-hero-row{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:clamp(1.8rem,4vh,2.6rem)}
+.bz-hero-row .status{margin-top:0}
+.bz-hero-row .bz-actions{justify-content:center;margin-top:1rem}
 .bz-name{margin:0;font-size:clamp(3.4rem,8vw,7.4rem);line-height:.95;letter-spacing:-.03em;color:var(--ink)}
-.bz-logo{margin:0}.bz-logo img{width:min(100%,22rem);height:auto}
+
 .bz-foot .foot-logo{width:min(14rem,56vw)}
 .bz-stripe{display:flex;height:.9rem;margin-top:1.2rem;max-width:30rem;border-radius:999px;overflow:hidden}
 .bz-stripe i{flex:1;background:var(--c)}
@@ -286,9 +301,7 @@ a,button{touch-action:manipulation}/* ---------- Brasilis: cores e sabores -----
 .bz-btn-ghost{color:var(--ink);background:transparent;border-color:rgba(255,248,236,.45)}
 .bz-btn svg,.bz-btn-ghost svg{width:1.1rem;height:1.1rem}
 @media (hover:hover) and (pointer:fine){.bz-btn:hover{background:#FFD465}.bz-btn-ghost:hover{border-color:var(--ink)}}
-.bz-hero-ph{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:var(--radius);background:var(--bg-2);box-shadow:1rem 1rem 0 #E2702A,2rem 2rem 0 #F6C445}
-.bz-hero-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 80%}
-@media (max-width:899px){.bz-logo img{width:min(52vw,11.5rem)}.bz-hero{grid-template-columns:1fr}.bz-hero-ph{order:-1;aspect-ratio:4/3;max-height:42svh;margin-right:1.2rem;box-shadow:.6rem .6rem 0 #E2702A,1.2rem 1.2rem 0 #F6C445}}
+@media (max-width:699px){.bz-card{grid-template-columns:1fr;transform:rotate(-1deg);padding:.55rem}.bz-card-ph{min-height:0;aspect-ratio:4/3;border-right:0;border-bottom:2px dashed rgba(15,77,58,.25)}.bz-card-back{padding:1.3rem 1.2rem 1.4rem;padding-right:1.2rem}.bz-stamp{position:relative;top:auto;right:auto;float:right;width:5.6rem;margin:-.2rem 0 .6rem .9rem}}
 
 /* O leque de amostras */
 .bz-cores{background:#FFF8EC;color:#1E1A0A}
@@ -330,15 +343,21 @@ a,button{touch-action:manipulation}/* ---------- Brasilis: cores e sabores -----
 
 /* Horário */
 .bz-visit{background:var(--bg-2);border-top:1px solid var(--line)}
-.bz-visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:end}
+.bz-visit-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(2.5rem,8vw,8rem);align-items:center}
 .bz-visit .sec-title{color:var(--ink)}
 .bz-visit .status{margin-top:.8rem}
-.bz-week{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;max-width:30rem}
-.bz-week li{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.6rem .2rem;border:1px solid var(--line);border-radius:10px;font-size:.85rem}
+/* a amostra de tinta: um dia por cor das penas do logótipo */
+.bz-sample{justify-self:center;width:20rem;max-width:100%;padding:.7rem .7rem 0;background:#FBF6EC;border-radius:.5rem;box-shadow:0 2rem 3rem -1.8rem rgba(0,0,0,.6);transform:rotate(1.5deg)}
+.bz-week{list-style:none;margin:0;padding:0}
+.bz-week li{position:relative;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1rem;font-size:.98rem}
+.bz-week li:nth-child(1){background:#EFA53A;color:#1E1A0A}.bz-week li:nth-child(2){background:#A6306B;color:#FFF8EC}.bz-week li:nth-child(3){background:#652D5F;color:#FFF8EC}.bz-week li:nth-child(4){background:#004F6E;color:#FFF8EC}.bz-week li:nth-child(5){background:#55A18C;color:#1E1A0A}.bz-week li:nth-child(6){background:#769939;color:#1E1A0A}.bz-week li:nth-child(7){background:#E6C53F;color:#1E1A0A}
 .bz-week b{font-weight:700}
-.bz-week span{color:var(--muted);font-size:.75rem}
-.bz-week li.off{border-style:dashed;opacity:.55}
-.bz-week li.is-today{border-color:var(--accent);background:rgba(246,196,69,.14)}
+.bz-week span{font-size:.85rem;opacity:.85}
+.bz-week li.off{background:repeating-linear-gradient(-45deg,#E4DED2 0 6px,#F3EEE4 6px 12px);color:#5B5446}
+.bz-week li.is-today::before{content:"";position:absolute;left:-1.25rem;top:50%;margin-top:-.55rem;border:.55rem solid transparent;border-left:.7rem solid var(--accent)}
+.bz-week li.is-today b{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:2px}
+.bz-visit .bz-hours{margin-bottom:1.8rem}
+.bz-sample-name{margin:0;padding:.7rem .3rem .8rem;color:#173D2F;font-size:.8rem;font-weight:600;letter-spacing:.02em}
 .bz-hours{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.4rem;margin:1.2rem 0 0;font-variant-numeric:tabular-nums}
 .bz-hours dt{color:var(--muted)}.bz-hours dd{margin:0}
 .bz-where{font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.25;margin:0;letter-spacing:-.01em}
@@ -375,10 +394,16 @@ a,button{touch-action:manipulation}/* ---------- Brasilis: cores e sabores -----
 
   </div>
 <div class="wrap bz-hero" id="top">
-  <div class="bz-hero-text">
-<h1 class="bz-logo"><img style="--ar:704/578" src="img/b5c73d1190.webp" alt="Brasilis"></h1>
-    <p class="bz-lead display"><span data-l="pt">Cores e sabores brasileiros.</span><span data-l="en">Brazilian colours and flavours.</span></p>
-    <p class="bz-tag"><span data-l="pt">Cozinha brasileira em Paço de Arcos, numa esplanada com vista de mar: moqueca, bobó de camarão, maminha, quindim e caipirinhas.</span><span data-l="en">Brazilian cooking in Paço de Arcos, on a terrace with a sea view: moqueca, shrimp bobó, tri-tip, quindim and caipirinhas.</span></p>
+  <div class="bz-card">
+    <figure class="bz-card-ph"><img style="--ar:562/703" src="img/098a2ae027.webp" alt="Prato na mesa, com farofa e vinho tinto, e a sala ao fundo" fetchpriority="high" onerror="this.remove()"></figure>
+    <div class="bz-card-back">
+<h1 class="bz-stamp"><img style="--ar:704/578" src="img/b5c73d1190.webp" alt="Brasilis"></h1>
+      <p class="bz-lead display"><span data-l="pt">Cores e sabores brasileiros.</span><span data-l="en">Brazilian colours and flavours.</span></p>
+      <p class="bz-tag"><span data-l="pt">Cozinha brasileira em Paço de Arcos, numa esplanada com vista de mar: moqueca, bobó de camarão, maminha, quindim e caipirinhas.</span><span data-l="en">Brazilian cooking in Paço de Arcos, on a terrace with a sea view: moqueca, shrimp bobó, tri-tip, quindim and caipirinhas.</span></p>
+      <address class="bz-addr">Rua Instituto Conde de Agrolongo, 13 B<br>2770-080 Paço de Arcos</address>
+    </div>
+  </div>
+  <div class="bz-hero-row">
     <p class="status" data-hours='["Tu-Sa 12:00-22:30", "Su 12:00-15:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
     <div class="bz-actions">
       <a class="btn bz-btn" href="https://www.thefork.pt/restaurante/restaurante-brasilis-r701539" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17.5h2"/></svg><span data-l="pt">Reservar mesa</span><span data-l="en">Book a table</span></a>
@@ -386,7 +411,6 @@ a,button{touch-action:manipulation}/* ---------- Brasilis: cores e sabores -----
       <a class="btn bz-btn-ghost" href="#menu"><span data-l="pt">Ver as cores da carta</span><span data-l="en">See the menu&#39;s colours</span></a>
     </div>
   </div>
-  <figure class="bz-hero-ph"><img style="--ar:562/703" src="img/098a2ae027.webp" alt="Prato na mesa, com farofa e vinho tinto, e a sala ao fundo" fetchpriority="high" onerror="this.remove()"></figure>
 </div></header>
 
 
@@ -433,13 +457,14 @@ a,button{touch-action:manipulation}/* ---------- Brasilis: cores e sabores -----
 
 <section class="sec bz-visit" id="visitar" aria-labelledby="visit-title">
   <div class="wrap bz-visit-grid">
+    <div class="bz-sample">
+      <ol class="bz-week" data-week><li data-day="1" class="off"><b><span data-l="pt">Seg</span><span data-l="en">Mon</span></b><span><span data-l="pt">Fechado</span><span data-l="en">Closed</span></span></li><li data-day="2"><b><span data-l="pt">Ter</span><span data-l="en">Tue</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="3"><b><span data-l="pt">Qua</span><span data-l="en">Wed</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="4"><b><span data-l="pt">Qui</span><span data-l="en">Thu</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="5"><b><span data-l="pt">Sex</span><span data-l="en">Fri</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="6"><b><span data-l="pt">Sáb</span><span data-l="en">Sat</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="0"><b><span data-l="pt">Dom</span><span data-l="en">Sun</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li></ol>
+      <p class="bz-sample-name" aria-hidden="true">Brasilis · <span data-l="pt">cores da semana</span><span data-l="en">colours of the week</span></p>
+    </div>
     <div>
       <h2 class="sec-title display" id="visit-title"><span data-l="pt">Horário</span><span data-l="en">Opening hours</span></h2>
       <p class="status status-lg" data-hours='["Tu-Sa 12:00-22:30", "Su 12:00-15:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
-      <ol class="bz-week" data-week><li data-day="1" class="off"><b><span data-l="pt">Seg</span><span data-l="en">Mon</span></b><span><span data-l="pt">Fechado</span><span data-l="en">Closed</span></span></li><li data-day="2"><b><span data-l="pt">Ter</span><span data-l="en">Tue</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="3"><b><span data-l="pt">Qua</span><span data-l="en">Wed</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="4"><b><span data-l="pt">Qui</span><span data-l="en">Thu</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="5"><b><span data-l="pt">Sex</span><span data-l="en">Fri</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="6"><b><span data-l="pt">Sáb</span><span data-l="en">Sat</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li><li data-day="0"><b><span data-l="pt">Dom</span><span data-l="en">Sun</span></b><span><span data-l="pt">Aberto</span><span data-l="en">Open</span></span></li></ol>
       <dl class="bz-hours"><dt><span data-l="pt">Terça a sábado</span><span data-l="en">Tuesday to Saturday</span></dt><dd>12h–22h30</dd><dt><span data-l="pt">Domingo</span><span data-l="en">Sunday</span></dt><dd>12h–15h</dd><dt><span data-l="pt">Segunda</span><span data-l="en">Monday</span></dt><dd><span data-l="pt">Fechado</span><span data-l="en">Closed</span></dd></dl>
-    </div>
-    <div>
       <p class="bz-where display">Rua Instituto Conde de Agrolongo, 13 B</p>
       <address>2770-080 Paço de Arcos · <span data-l="pt">a subir da estação</span><span data-l="en">up the hill from the station</span></address>
       <div class="bz-actions">

@@ -271,7 +271,16 @@ a,button{touch-action:manipulation}/* ---------- Capricho Sabor Latino: o mapa d
 .hero.custom{background:var(--bg);color:var(--ink)}
 .hero.custom .nav{color:var(--ink)}
 .hero.custom .nav .book{border-color:var(--accent);color:var(--accent)}
-.cl-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-top:clamp(1.5rem,5vh,3.5rem);padding-bottom:clamp(3.5rem,9vh,6.5rem)}
+.cl-hero{position:relative;flex:1;display:flex;align-items:center;min-height:clamp(34rem,78svh,46rem);padding-bottom:clamp(2rem,6vh,4rem)}
+.cl-hero-text{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.cl-hero-text .cl-tag{margin-inline:auto}
+.cl-hero-text .cl-actions{justify-content:center}
+.cl-plate{position:absolute;margin:0;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--bg-2);box-shadow:0 0 0 .7rem #5E6237,0 0 0 calc(.7rem + 2px) rgba(217,184,232,.55),0 2.5rem 4rem -1.5rem rgba(0,0,0,.45)}
+.cl-plate img{width:100%;height:100%;object-fit:cover}
+.cl-plate-a{width:clamp(22rem,36vw,34rem);right:calc(clamp(22rem,36vw,34rem) * -.38);top:2%}
+.cl-plate-b{width:clamp(14rem,22vw,21rem);left:calc(clamp(14rem,22vw,21rem) * -.34);bottom:4%}
+@media (prefers-reduced-motion:no-preference){.cl-plate{animation:cl-in 1.1s .15s cubic-bezier(.2,.7,.2,1) both}.cl-plate-b{animation-delay:.3s}}
+@keyframes cl-in{from{opacity:0;transform:rotate(-14deg) scale(.94)}to{opacity:1;transform:none}}
 .cl-name{margin:0;display:flex;flex-direction:column;line-height:.82}
 .cl-name .display{font-size:clamp(5.2rem,13vw,11.5rem);color:var(--accent);letter-spacing:.02em}
 .cl-script{font-family:"Caveat",cursive;font-weight:600;color:#E9D36E}
@@ -285,9 +294,13 @@ a,button{touch-action:manipulation}/* ---------- Capricho Sabor Latino: o mapa d
 .cl-btn-ghost{color:var(--ink);border-color:rgba(247,240,223,.45);background:transparent}
 .cl-btn svg,.cl-btn-ghost svg{width:1.1rem;height:1.1rem}
 @media (hover:hover) and (pointer:fine){.cl-btn:hover{background:#E8CFF3}.cl-btn-ghost:hover{border-color:var(--ink)}}
-.cl-hero-ph{margin:0;aspect-ratio:1/1;overflow:hidden;border-radius:50%;background:var(--bg-2);box-shadow:0 0 0 .7rem #5E6237,0 0 0 calc(.7rem + 2px) rgba(217,184,232,.55)}
-.cl-hero-ph img{width:100%;height:100%;object-fit:cover}
-@media (max-width:899px){.cl-logo img{width:min(70vw,16rem)}.cl-hero{grid-template-columns:1fr}.cl-hero-ph{order:-1;width:min(60vw,17rem);justify-self:center;margin-top:.4rem}}
+@media (max-width:1100px){.cl-plate-a{right:calc(clamp(22rem,36vw,34rem) * -.55)}.cl-plate-b{left:calc(clamp(14rem,22vw,21rem) * -.5)}}
+@media (max-width:899px){
+  .cl-logo img{width:min(64vw,15rem)}
+  .cl-hero{flex-direction:column;min-height:0;padding-top:min(68vw,17.5rem)}
+  .cl-plate-a{width:min(64vw,16rem);right:-14vw;top:0}
+  .cl-plate-b{width:min(40vw,10rem);left:-8vw;top:min(30vw,7rem);bottom:auto}
+}
 
 /* O mapa */
 .cl-map{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -311,15 +324,25 @@ a,button{touch-action:manipulation}/* ---------- Capricho Sabor Latino: o mapa d
 .cl-story-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,5vw,5rem);align-items:start}
 .cl-story-title{font-family:"Caveat",cursive;font-weight:600;font-size:clamp(2.8rem,5.5vw,4.6rem);line-height:1;color:#E9D36E;margin:0;transform:rotate(-2deg)}
 .cl-story-text p{margin:0 0 1rem;font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.6;max-width:52ch}
-.cl-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:clamp(2.5rem,6vw,4.5rem)}
-.cl-gal figure{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:1.4rem;background:var(--bg-2)}
+.cl-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:clamp(2.5rem,6vw,4.5rem)}
+.cl-gal figure{margin:0;aspect-ratio:5/4;overflow:hidden;border-radius:1.4rem;background:var(--bg-2)}
 .cl-gal figure:nth-child(2){transform:translateY(1.6rem)}
 .cl-gal img{width:100%;height:100%;object-fit:cover}
 @media (max-width:899px){.cl-story-grid{grid-template-columns:1fr}.cl-gal{grid-template-columns:1fr 1fr}.cl-gal figure:nth-child(2){transform:none}.cl-gal figure:nth-child(3){grid-column:1/-1;aspect-ratio:16/10}}
 
 /* Visitar */
 .cl-visit{background:var(--bg-2);border-top:1px solid var(--line)}
-.cl-visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:end}
+.cl-visit-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1.2rem;margin-top:clamp(2rem,4vw,3rem);align-items:stretch}
+.cl-box{padding:clamp(1.6rem,3vw,2.4rem);border-radius:1.6rem}
+.cl-box-k{margin:0;font-family:"Caveat",cursive;font-weight:600;font-size:clamp(2rem,3.4vw,2.8rem);line-height:1}
+.cl-box-t{margin:.6rem 0 0;font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.4;max-width:28ch}
+.cl-box-home{background:var(--accent);color:#2F321A}
+.cl-box-home .cl-btn{background:#2F321A;color:var(--accent);border-color:#2F321A}
+.cl-box-home .cl-more a{color:#2F321A}
+@media (hover:hover) and (pointer:fine){.cl-box-home .cl-btn:hover{background:#41462A}}
+.cl-box-home .cl-btn:focus-visible{outline-color:#2F321A}
+.cl-box-here{border:2px dashed rgba(247,240,223,.35)}
+.cl-box-here .cl-where{margin-top:.8rem}
 .cl-visit .sec-title{color:var(--ink);font-size:clamp(3rem,6vw,5rem);line-height:.95}
 .cl-where{font-size:1.15rem;line-height:1.5;margin:1.2rem 0 0}
 .cl-note{color:var(--muted);margin:.6rem 0 0}
@@ -357,8 +380,9 @@ a,button{touch-action:manipulation}/* ---------- Capricho Sabor Latino: o mapa d
     <a class="book" href="https://www.ubereats.com/pt/store/capricho-sabor-latino/FEsBFbBtTcCg339KlSCgvg" target="_blank" rel="noopener"><span data-l="pt">Encomendar</span><span data-l="en">Order</span></a>
 
   </div>
-<div class="wrap cl-hero" id="top">
-  <div class="cl-hero-text">
+<div class="cl-hero" id="top">
+  <figure class="cl-plate cl-plate-a"><img style="--ar:1000/1000" src="img/3dc54d4443.webp" alt="Arepas, patacones recheados e chips de banana-pão" fetchpriority="high" onerror="this.remove()"></figure>
+<figure class="cl-plate cl-plate-b"><img style="--ar:800/1000" src="img/df715b4644.webp" alt="Camarão com abacate e chips de banana-pão" onerror="this.remove()"></figure>  <div class="wrap cl-hero-text">
 <h1 class="cl-logo"><img style="--ar:414/229" src="img/6168f725cf.webp" alt="Capricho Sabor Latino"></h1>
     <p class="cl-lead"><span data-l="pt">O melhor da América Latina, agora em Lisboa.</span><span data-l="en">The best of Latin America, now in Lisbon.</span></p>
     <p class="cl-tag"><span data-l="pt">Arepas, patacones, empanadas, guacamole e bowls feitos na hora, na zona de restauração do Oeiras Parque.</span><span data-l="en">Arepas, patacones, empanadas, guacamole and bowls made to order, in the Oeiras Parque food court.</span></p>
@@ -368,7 +392,6 @@ a,button{touch-action:manipulation}/* ---------- Capricho Sabor Latino: o mapa d
       <a class="btn cl-btn-ghost" href="#mapa"><span data-l="pt">De onde vem cada prato</span><span data-l="en">Where each dish comes from</span></a>
     </div>
   </div>
-  <figure class="cl-hero-ph"><img style="--ar:1000/1000" src="img/3dc54d4443.webp" alt="Arepas, patacones recheados e chips de banana-pão" fetchpriority="high" onerror="this.remove()"></figure>
 </div></header>
 
 
@@ -395,23 +418,26 @@ a,button{touch-action:manipulation}/* ---------- Capricho Sabor Latino: o mapa d
     <h2 class="cl-story-title" id="cl-s"><span data-l="pt">Um capricho a dois</span><span data-l="en">An indulgence for two</span></h2>
     <div class="cl-story-text"><p><span data-l="pt">O Capricho é da Valentina Rubio e do Diego Espinosa, um casal que quis partilhar com Portugal a cozinha da sua terra.</span><span data-l="en">Capricho belongs to Valentina Rubio and Diego Espinosa, a couple who wanted to share the food of their homeland with Portugal.</span></p><p><span data-l="pt">Começaram em França, em 2020, com o Capricho Bistro Latino, Travellers&#39; Choice do TripAdvisor três anos seguidos.</span><span data-l="en">They started in France in 2020 with Capricho Bistro Latino, a TripAdvisor Travellers&#39; Choice three years in a row.</span></p><p><span data-l="pt">O nome foi escolha do Diego: em espanhol, capricho quer dizer uma pequena indulgência.</span><span data-l="en">The name was Diego&#39;s choice: in Spanish, capricho means a small indulgence.</span></p></div>
   </div>
-<div class="wrap cl-gal" id="menu"><figure><img decoding="async" style="--ar:800/1000" src="img/3f5ef8c57b.webp" alt="Arepas, patacones e tequeños numa caixa para levar" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img decoding="async" style="--ar:800/1000" src="img/5dde1f6366.webp" alt="Guacamole com chips de banana-pão" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img decoding="async" style="--ar:800/1000" src="img/df715b4644.webp" alt="Camarão com abacate e chips de banana-pão" loading="lazy" onerror="this.parentNode.remove()"></figure></div></section>
+<div class="wrap cl-gal" id="menu"><figure><img decoding="async" style="--ar:800/1000" src="img/3f5ef8c57b.webp" alt="Arepas, patacones e tequeños numa caixa para levar" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img decoding="async" style="--ar:800/1000" src="img/5dde1f6366.webp" alt="Guacamole com chips de banana-pão" loading="lazy" onerror="this.parentNode.remove()"></figure></div></section>
 
 <section class="sec cl-visit" id="visitar" aria-labelledby="visit-title">
-  <div class="wrap cl-visit-grid">
-    <div>
-      <h2 class="sec-title display" id="visit-title"><span data-l="pt">Encomende ou venha cá</span><span data-l="en">Order in or come by</span></h2>
-      <p class="cl-where"><span data-l="pt">Av. António Bernardo Cabral de Macedo, 3 (Oeiras Parque)</span><span data-l="en">Av. António Bernardo Cabral de Macedo, 3 (Oeiras Parque)</span><br>2770-219 Oeiras</p>
-      <p class="cl-note"><span data-l="pt">Na zona de restauração do Oeiras Parque, com o horário do centro.</span><span data-l="en">In the Oeiras Parque food court, open with the mall.</span></p>
-    </div>
-    <div>
-      <div class="cl-actions">
-        <a class="btn cl-btn" href="https://www.ubereats.com/pt/store/capricho-sabor-latino/FEsBFbBtTcCg339KlSCgvg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17.5h2"/></svg><span data-l="pt">Encomendar na Uber Eats</span><span data-l="en">Order on Uber Eats</span></a>
-
-        <a class="btn cl-btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Capricho+Sabor+Latino%2C+Oeiras+Parque" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-l="pt">Como chegar</span><span data-l="en">Directions</span></a>
-      </div>
-<p class="cl-more"><a href="https://linktr.ee/caprichosaborlatinomenu" target="_blank" rel="noopener"><span data-l="pt">Também na Glovo e na Bolt Food</span><span data-l="en">Also on Glovo and Bolt Food</span></a></p>      <ul class="cl-links">
+  <div class="wrap">
+    <h2 class="sec-title display" id="visit-title"><span data-l="pt">Encomende ou venha cá</span><span data-l="en">Order in or come by</span></h2>
+    <div class="cl-visit-grid">
+      <div class="cl-box cl-box-home">
+        <p class="cl-box-k"><span data-l="pt">Em casa</span><span data-l="en">At home</span></p>
+        <p class="cl-box-t"><span data-l="pt">A cozinha latina a caminho, pelas apps de entrega.</span><span data-l="en">Latin cooking on its way, through the delivery apps.</span></p>
+        <div class="cl-actions"><a class="btn cl-btn" href="https://www.ubereats.com/pt/store/capricho-sabor-latino/FEsBFbBtTcCg339KlSCgvg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17.5h2"/></svg><span data-l="pt">Encomendar na Uber Eats</span><span data-l="en">Order on Uber Eats</span></a>
+</div>
+<p class="cl-more"><a href="https://linktr.ee/caprichosaborlatinomenu" target="_blank" rel="noopener"><span data-l="pt">Também na Glovo e na Bolt Food</span><span data-l="en">Also on Glovo and Bolt Food</span></a></p>      </div>
+      <div class="cl-box cl-box-here">
+        <p class="cl-box-k"><span data-l="pt">À mesa</span><span data-l="en">At the table</span></p>
+        <p class="cl-where"><span data-l="pt">Av. António Bernardo Cabral de Macedo, 3 (Oeiras Parque)</span><span data-l="en">Av. António Bernardo Cabral de Macedo, 3 (Oeiras Parque)</span><br>2770-219 Oeiras</p>
+        <p class="cl-note"><span data-l="pt">Na zona de restauração do Oeiras Parque, com o horário do centro.</span><span data-l="en">In the Oeiras Parque food court, open with the mall.</span></p>
+        <div class="cl-actions"><a class="btn cl-btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Capricho+Sabor+Latino%2C+Oeiras+Parque" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-l="pt">Como chegar</span><span data-l="en">Directions</span></a></div>
+        <ul class="cl-links">
 <li><a href="https://www.instagram.com/caprichosaborlatino/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.ubereats.com/pt/store/capricho-sabor-latino/FEsBFbBtTcCg339KlSCgvg" target="_blank" rel="noopener">Uber Eats</a></li></ul>
+      </div>
     </div>
   </div>
 </section>

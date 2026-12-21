@@ -271,11 +271,16 @@ a,button{touch-action:manipulation}/* ---------- Dim Sum: a folha do yum cha ---
 .hero.custom{background:var(--bg);color:var(--ink)}
 .hero.custom .nav{color:var(--ink)}
 .hero.custom .nav .book{border-color:var(--accent);color:var(--accent)}
-.ds-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding-top:clamp(1.5rem,5vh,3.5rem);padding-bottom:clamp(3.5rem,9vh,6.5rem)}
+.ds-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"basket basket" "logo logo" "l r";column-gap:0;padding-top:clamp(2.8rem,6vh,4.5rem);padding-bottom:clamp(3rem,7vh,5rem)}
+.ds-logo,.ds-name{grid-area:logo;justify-self:center;margin:1.8rem 0 0}
+.ds-hero-l,.ds-hero-r{border-top:1px solid var(--line);margin-top:clamp(1.6rem,4vh,2.6rem);padding-top:1.4rem}
+.ds-hero-l{grid-area:l;padding-right:2rem}.ds-hero-l .ds-lead{margin-top:0}
+.ds-hero-r{grid-area:r;display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.ds-hero-r .status{margin-top:0}.ds-hero-r .ds-actions{justify-content:flex-end}
 .ds-name{margin:0;display:flex;flex-direction:column;gap:.5rem}
 .ds-name .display{font-size:clamp(4.4rem,10.5vw,9.5rem);line-height:.9;color:var(--ink)}
 .ds-sub{font-size:clamp(.95rem,1.3vw,1.1rem);font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
-.ds-logo{margin:0}.ds-logo img{width:min(100%,24rem);height:auto}
+.ds-logo img{width:clamp(11rem,16vw,14.5rem);height:auto}
 .ds-lead{font-size:clamp(1.5rem,2.5vw,2.1rem);line-height:1.2;margin:1.6rem 0 0;color:var(--ink)}
 .ds-tag{color:var(--muted);font-size:clamp(1.02rem,1.35vw,1.15rem);line-height:1.55;max-width:44ch;margin:.8rem 0 1rem}
 .ds-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
@@ -286,7 +291,7 @@ a,button{touch-action:manipulation}/* ---------- Dim Sum: a folha do yum cha ---
 @media (hover:hover) and (pointer:fine){.ds-btn:hover{background:#B2DA5E}.ds-btn-ghost:hover{border-color:var(--ink)}}
 
 /* O cesto de bambu visto de cima */
-.ds-steam-wrap{position:relative;width:min(100%,30rem);justify-self:center;aspect-ratio:1/1;margin-top:3rem}
+.ds-steam-wrap{grid-area:basket;position:relative;width:clamp(15rem,23vw,20rem);justify-self:center;aspect-ratio:1/1}
 .ds-basket{position:absolute;inset:0;margin:0;border-radius:50%;padding:7%;
   background:repeating-conic-gradient(from 0deg,#C99A5B 0 4deg,#B5844A 4deg 5deg,#D4A866 5deg 9deg,#A87A42 9deg 10deg);
   box-shadow:inset 0 0 0 .5rem #8C6233,inset 0 0 0 1.1rem #C99A5B,inset 0 0 0 1.3rem #8C6233,0 2.5rem 4rem -1.5rem rgba(0,0,0,.55)}
@@ -308,9 +313,11 @@ a,button{touch-action:manipulation}/* ---------- Dim Sum: a folha do yum cha ---
 @keyframes ds-lid{from{transform:translate(-38%,40%) rotate(0deg)}to{transform:translate(0,0) rotate(-14deg)}}
 @keyframes ds-steam{0%{opacity:0;transform:translateY(24px)}35%{opacity:.85}100%{opacity:0;transform:translateY(-26px)}}
 @media (max-width:899px){
-  .ds-hero{grid-template-columns:1fr;padding-top:3.4rem}
-  .ds-logo img{width:min(68vw,15rem)}
-  .ds-steam-wrap{order:-1;width:min(66vw,17rem);margin-top:1.4rem}
+  .ds-hero{grid-template-columns:1fr;grid-template-areas:"basket" "logo" "l" "r";padding-top:3rem}
+  .ds-logo img{width:min(62vw,14rem)}
+  .ds-steam-wrap{width:min(64vw,16.5rem)}
+  .ds-hero-r{align-items:flex-start;text-align:left;border-top:0;margin-top:0;padding-top:.4rem}
+  .ds-hero-r .ds-actions{justify-content:flex-start}
   .ds-seal{width:3.2rem;height:3.2rem;font-size:1rem}
 }
 
@@ -363,11 +370,18 @@ a,button{touch-action:manipulation}/* ---------- Dim Sum: a folha do yum cha ---
 .ds-story p{font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.6;margin:0 auto .8rem;max-width:52ch}
 
 /* Visitar */
-.ds-visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:end}
-.ds-visit .sec-title{color:var(--ink)}
-.ds-visit .status{margin-top:.8rem}
-.ds-hours{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.6rem;margin:1.4rem 0 0}
-.ds-hours dt{color:var(--muted)}.ds-hours dd{margin:0;font-variant-numeric:tabular-nums}
+.ds-visit-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(2.5rem,8vw,8rem);align-items:center}
+/* o talão da casa: papel com picotado, carimbo vermelho */
+.ds-slip{position:relative;justify-self:center;width:min(100%,21rem);padding:2.2rem 1.6rem 2rem;background:#F6F1E6;color:#1B1D1C;transform:rotate(-1.8deg);filter:drop-shadow(0 1.6rem 1.6rem rgba(0,0,0,.45));font-variant-numeric:tabular-nums}
+.ds-slip::before,.ds-slip::after{content:"";position:absolute;left:0;right:0;height:14px}
+.ds-slip::before{top:-13px;background:linear-gradient(-45deg,#F6F1E6 7px,transparent 0) 0 0/14px 14px repeat-x,linear-gradient(45deg,#F6F1E6 7px,transparent 0) 0 0/14px 14px repeat-x}
+.ds-slip::after{bottom:-13px;background:linear-gradient(-135deg,#F6F1E6 7px,transparent 0) 0 0/14px 14px repeat-x,linear-gradient(135deg,#F6F1E6 7px,transparent 0) 0 0/14px 14px repeat-x}
+.ds-slip .sec-title{color:#1B1D1C;font-size:clamp(1.6rem,2.4vw,2rem);text-align:center;margin:0;padding-bottom:.9rem;border-bottom:2px dashed rgba(27,29,28,.3)}
+.ds-slip .status{margin:1rem 0 0;color:#1B1D1C}
+.ds-hours{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.6rem;margin:1rem 0 0}
+.ds-hours dt{color:#5B5E5A}.ds-hours dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.ds-slip-foot{margin:1.2rem 0 0;padding-top:.9rem;border-top:2px dashed rgba(27,29,28,.3);text-align:center;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:#5B5E5A}
+.ds-slip-seal{position:absolute;right:-.9rem;top:-1rem;width:3.6rem;height:3.6rem;display:grid;place-items:center;background:#B8322C;color:#F4EEE3;border-radius:6px;font-size:1.05rem;line-height:1.05;writing-mode:vertical-rl;transform:rotate(8deg);box-shadow:0 .4rem .8rem -.3rem rgba(0,0,0,.5)}
 .ds-where{font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.15;margin:0}
 .ds-visit address{font-style:normal;color:var(--muted);margin-top:.4rem}
 .ds-links{list-style:none;padding:0;margin:1.1rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
@@ -403,16 +417,6 @@ a,button{touch-action:manipulation}/* ---------- Dim Sum: a folha do yum cha ---
     <a class="book" href="tel:+351968012330"><span data-l="pt">Reservar mesa</span><span data-l="en">Book a table</span></a>
   </div>
 <div class="wrap ds-hero" id="top">
-  <div class="ds-hero-text">
-<h1 class="ds-logo"><img style="--ar:941/461" src="img/d34879b39f.webp" alt="Dim Sum"></h1>
-    <p class="ds-lead display"><span data-l="pt">Escolha os cestos, nós tratamos do vapor.</span><span data-l="en">Pick your baskets, we&#39;ll handle the steam.</span></p>
-    <p class="ds-tag"><span data-l="pt">Dim sum ao vapor, pato assado à cantonesa e mesas grandes para a família, junto ao Parque dos Poetas.</span><span data-l="en">Steamed dim sum, Cantonese roast duck and big tables for the whole family, by the Parque dos Poetas.</span></p>
-    <p class="status" data-hours='["Mo-Su 12:00-15:00", "Mo-Su 18:30-23:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
-    <div class="ds-actions">
-      <a class="btn ds-btn" href="tel:+351968012330"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></svg><span data-l="pt">Reservar mesa</span><span data-l="en">Book a table</span> 968 012 330</a>
-      <a class="btn ds-btn-ghost" href="#folha"><span data-l="pt">Fazer a folha</span><span data-l="en">Fill in the sheet</span></a>
-    </div>
-  </div>
   <div class="ds-steam-wrap">
     <figure class="ds-basket">
       <img style="--ar:780/780" src="img/09815f4fa5.webp" alt="Ha kao ao vapor, num cesto de bambu" fetchpriority="high" onerror="this.remove()">
@@ -424,6 +428,18 @@ a,button{touch-action:manipulation}/* ---------- Dim Sum: a folha do yum cha ---
       <path d="M140 150 C 120 122, 160 102, 140 72 S 150 24, 140 8"/>
     </svg>
     <span class="ds-seal" aria-hidden="true">點心</span>
+  </div>
+<h1 class="ds-logo"><img style="--ar:941/461" src="img/d34879b39f.webp" alt="Dim Sum"></h1>
+  <div class="ds-hero-l">
+    <p class="ds-lead display"><span data-l="pt">Escolha os cestos, nós tratamos do vapor.</span><span data-l="en">Pick your baskets, we&#39;ll handle the steam.</span></p>
+    <p class="ds-tag"><span data-l="pt">Dim sum ao vapor, pato assado à cantonesa e mesas grandes para a família, junto ao Parque dos Poetas.</span><span data-l="en">Steamed dim sum, Cantonese roast duck and big tables for the whole family, by the Parque dos Poetas.</span></p>
+  </div>
+  <div class="ds-hero-r">
+    <p class="status" data-hours='["Mo-Su 12:00-15:00", "Mo-Su 18:30-23:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
+    <div class="ds-actions">
+      <a class="btn ds-btn" href="tel:+351968012330"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></svg><span data-l="pt">Reservar mesa</span><span data-l="en">Book a table</span> 968 012 330</a>
+      <a class="btn ds-btn-ghost" href="#folha"><span data-l="pt">Fazer a folha</span><span data-l="en">Fill in the sheet</span></a>
+    </div>
   </div>
 </div></header>
 
@@ -581,10 +597,12 @@ a,button{touch-action:manipulation}/* ---------- Dim Sum: a folha do yum cha ---
 
 <section class="sec ds-visit" id="visitar" aria-labelledby="visit-title">
   <div class="wrap ds-visit-grid">
-    <div>
+    <div class="ds-slip">
       <h2 class="sec-title display" id="visit-title"><span data-l="pt">Horário</span><span data-l="en">Opening hours</span></h2>
-      <p class="status status-lg" data-hours='["Mo-Su 12:00-15:00", "Mo-Su 18:30-23:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
+      <p class="status" data-hours='["Mo-Su 12:00-15:00", "Mo-Su 18:30-23:00"]' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p>
       <dl class="ds-hours"><dt><span data-l="pt">Todos os dias</span><span data-l="en">Every day</span></dt><dd>12h–15h e 18h30–23h</dd></dl>
+      <p class="ds-slip-foot" aria-hidden="true"><span data-l="pt">Obrigado e volte sempre</span><span data-l="en">Thank you, come again</span></p>
+      <span class="ds-slip-seal" aria-hidden="true">點心</span>
     </div>
     <div>
       <p class="ds-where display">Rua Coro de Santo Amaro de Oeiras, 8 D</p>
