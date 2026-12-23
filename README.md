@@ -1,3 +1,3 @@
 # Temporário
 
-Ramo já vazio, pode ser apagado.
+Ficheiros dos posts da xbase a caminho do agendamento. Este ramo é para apagar.
