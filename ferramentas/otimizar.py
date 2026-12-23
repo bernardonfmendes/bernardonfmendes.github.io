@@ -29,6 +29,7 @@ CHROME = "/usr/bin/google-chrome"
 OG_W, OG_H, OG_MAX = 1200, 630, 280_000
 
 DATA_URI = re.compile(r'data:(image/(?:jpeg|png|webp)|font/woff2);base64,([A-Za-z0-9+/=]+)')
+SVG_URI = re.compile(r'data:image/svg\+xml;base64,([A-Za-z0-9+/=]{8000,})')  # logótipos em vetor grandes
 IMG_TAG = re.compile(r'<img\b[^>]*>', re.S)
 CSS_AR = '<style>:where(img){aspect-ratio:var(--ar,auto)}</style>'
 MIN_IMG = 2048  # imagens mais pequenas (ícones) ficam no HTML
@@ -76,7 +77,14 @@ def extrair(site: pathlib.Path, s: str):
         cache[h] = rel
         return rel
 
-    return DATA_URI.sub(troca, s), dims, fontes
+    def troca_svg(m):
+        bruto = base64.b64decode(m.group(1))
+        rel = f'img/{hashlib.sha1(bruto).hexdigest()[:10]}.svg'
+        (site / 'img').mkdir(exist_ok=True)
+        (site / rel).write_bytes(bruto)
+        return rel
+
+    return SVG_URI.sub(troca_svg, DATA_URI.sub(troca, s)), dims, fontes
 
 
 # ---------- 2/3. espaço reservado + carregamento diferido ----------
@@ -196,7 +204,7 @@ def gerar_og(site: pathlib.Path, porta: int):
         # Na imagem: sem a faixa de "proposta de demonstração" (o site continua a mostrá-la)
         # e sem o estado "aberto/fechado", que ficaria congelado na pré-visualização.
         # O aviso de cookies também não entra na imagem.
-        pg.add_style_tag(content='.demo-note{display:none!important}.hero{min-height:100vh!important}'
+        pg.add_style_tag(content='.demo-note,.aviso[role=note]{display:none!important}.hero{min-height:100vh!important}'
                                  '.status,[data-now]{visibility:hidden!important}'
                                  '#cookies,.cookies{display:none!important}')
         pg.wait_for_timeout(2500)
