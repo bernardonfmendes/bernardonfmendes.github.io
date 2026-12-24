@@ -22,6 +22,7 @@ from PIL import Image
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from selo_xbase import selo_xbase
 from estatisticas_xbase import estatisticas_xbase
+from csp_pagina import csp_pagina
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 URL_BASE = "https://bernardonfmendes.github.io"
@@ -270,6 +271,7 @@ def otimizar(site: pathlib.Path, porta: int):
     s = selo_xbase(s)
     s = estatisticas_xbase(s, site.name)
     limpar_orfaos(site, s)
+    s = csp_pagina(s, site.name)                       # no fim: a impressão de cada script depende do texto final
     pagina.write_text(s, encoding='utf-8')
     og = gerar_og(site, porta) if not (site / 'og.jpg').exists() or s != s0 else (site / 'og.jpg').stat().st_size
     print(f'{site.name:12} {len(s0)//1024:5} KB -> {len(s)//1024:4} KB | {len(dims)} imagens, '

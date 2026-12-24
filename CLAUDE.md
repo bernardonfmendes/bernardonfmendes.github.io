@@ -34,6 +34,14 @@ preciso. Uma proposta nova só conta visitas depois de ter a sua linha em `xbase
 `sql/dados-estatisticas.sql`). O `og.jpg` do site da xbase é feito à parte: se o `otimizar.py` o refizer,
 repõe-no com `git checkout -- xbase/og.jpg`.
 
+## Política de segurança (CSP)
+
+O `otimizar.py` põe também em cada página uma política que só deixa correr os scripts que lá vêm, cada um com a sua
+impressão digital (passo `ferramentas/csp_pagina.py`). Quem mudar um script à mão no `index.html` tem de voltar a
+correr o `otimizar.py`; sem isso o navegador recusa o script. As páginas que carregam coisas de fora (as reservas da
+UMAI no Focus, o Buk na barbearia) ou que têm `onclick` no HTML ficam sem política automática, e o script avisa:
+essas precisam de uma escrita à medida, como a da `xbase/`.
+
 ## robots.txt
 
 O `robots.txt` deixa as propostas fora do Google mas permite as pré-visualizações nas

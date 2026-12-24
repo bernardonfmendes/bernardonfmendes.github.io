@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-PT" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<!-- xbase-csp --><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-gpZbVq2xPN1eOUMV4sMDk89cvxLGCweWUc1dXxf6G7w=' 'sha256-tFAvhDiomSRbPY3O62HkGt3Ux9IB5vhjpWxRebp/49c=' 'sha256-fv00zJjz9PP7doApZ7qYUHUoAmfzTmwRgbLuR/b5TLQ=' https://xbase-gestao.xbase.workers.dev; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://cckgrpmspyurgmbgtjdu.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zé da Tasca · As bifanas do Boa-Hora</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zé da Tasca">
+<meta property="og:title" content="Zé da Tasca">
+<meta property="og:description" content="As bifanas são tão boas que deveriam ser ilegais. Em pão de Mafra, com molho secreto, no Boa-Hora Futebol Clube, em Lisboa.">
+<meta property="og:url" content="https://bernardonfmendes.github.io/zedatasca/">
+<meta property="og:image" content="https://bernardonfmendes.github.io/zedatasca/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zé da Tasca: página inicial do site">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="As bifanas são tão boas que deveriam ser ilegais. Em pão de Mafra, com molho secreto, no Boa-Hora Futebol Clube, em Lisboa.">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#14110E">
+<style>:where(img){aspect-ratio:var(--ar,auto)}</style>
+<style>
+@font-face{font-family:"Rye";src:url(fonts/0de1abd1e2.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Special Elite";src:url(fonts/f6a504bc19.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Permanent Marker";src:url(fonts/f5617a0f08.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Arimo";src:url(fonts/0e286cdcc8.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+html[data-lang="pt"] [data-l="en"],html[data-lang="en"] [data-l="pt"]{display:none}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0}
+:where(img){width:auto;height:auto}img,svg{display:block;max-width:100%}
+.skip{position:absolute;left:-999px;top:0;padding:.6rem 1rem;z-index:30;background:#fff;color:#000}
+.skip:focus{left:1rem;top:1rem}
+.mbar{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Zé da Tasca", "servesCuisine": "Portuguese sandwiches", "priceRange": "€", "telephone": "+351926102795", "address": {"@type": "PostalAddress", "streetAddress": "R. Aliança Operária 41C", "postalCode": "1300-044", "addressLocality": "Lisboa", "addressCountry": "PT"}, "openingHours": ["Mo 16:00-00:00", "Tu-Fr 11:00-00:00", "Sa-Su 11:00-22:00"], "sameAs": ["https://www.instagram.com/zedatasca_oficial/"]}</script>
+
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* Base comum: só o que não se vê (o aspeto é de cada casa) */
+:root{--gut:clamp(1.15rem,4.6vw,4rem);--sai:cubic-bezier(.22,1,.36,1)}
+body{font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3{font-weight:inherit;text-wrap:balance}p{text-wrap:pretty}address{font-style:normal}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:2px}
+section{scroll-margin-top:3.5rem}
+.aviso{position:relative;z-index:40;margin:0;padding:.3rem 1rem;background:#0b0b0b;color:rgba(255,255,255,.78);font:500 .72rem/1.35 system-ui,sans-serif;text-align:center;letter-spacing:.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lang{display:inline-flex;font-size:.85rem;font-weight:600}.lang button{padding:.7rem .5rem;opacity:.55}.lang button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+.status{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;opacity:0;transition:opacity .4s}.status.is-ready{opacity:1}
+.status i{width:.55rem;height:.55rem;border-radius:50%;background:#D8493B;flex:none}.status.is-open i{background:#35B374;position:relative}.status.is-open i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#35B374;animation:pulso 2.2s infinite}
+@keyframes pulso{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.9);opacity:0}}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.25rem;padding:.8rem 1.5rem;font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap}.bt svg{width:1.15em;height:1.15em;flex:none}
+/* cenas presas ao ecrã: um canvas e legendas que entram e saem com o scroll */
+.cena{position:relative}.cena-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}.cena canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* entra ao aparecer */
+.js [data-ver]{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s var(--sai),transform .9s var(--sai);transition-delay:calc(var(--i,0)*70ms)}.js [data-ver].visto{opacity:1;transform:none}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none}
+@media (max-width:760px),(max-aspect-ratio:19/20){html{scroll-padding-bottom:6rem}.barra{display:flex}body{padding-bottom:var(--barra,4.6rem)}}
+@media (prefers-reduced-motion:reduce){.js [data-ver]{opacity:1;transform:none}.status.is-open i::after{animation:none;opacity:0}}
+.creditos{font-size:.8rem;line-height:1.5;opacity:.7;max-width:62ch}
+/* o selo xbase fica sempre ao centro da largura, seja o rodapé flex ou grelha */
+.fim .xbase-linha{flex:0 0 100%;grid-column:1/-1;justify-self:stretch;width:100%}
+.calmo .cena{height:auto}.calmo .cena-in{position:relative}.calmo .fora{position:static;padding:2.6rem var(--gut);display:grid;gap:1.7rem}.calmo .fora>*{position:static!important;opacity:1!important;transform:none!important;clip-path:none!important;width:auto!important;max-width:44rem!important;text-align:left!important}/* Zé da Tasca: o couro preto, o dourado e o creme da placa, o branco do letreiro da fachada, a relva e o vermelho do fio */
+:root{--pr:#14110E;--cr:#F3E3BE;--ou:#C8963E;--ve:#C8141E;--pa:#F1EAD8;--ti:#1B1815;--ry:"Rye",Georgia,serif;--ma:"Special Elite","Courier New",monospace;--mk:"Permanent Marker",cursive;--le:"Arimo","Helvetica Neue",Arial,sans-serif;--ac:var(--ve);--at:#fff;--b2:var(--ou);--b2t:var(--pr);--rd:0;--fio:1px dashed rgba(243,227,190,.4)}
+/* estrutura das peças comuns: --ac (cor do botão), --at (texto do botão), --cp (fundo do campo), --ct (texto do campo), --fio (linha), --rd (cantos) */
+.bt{background:none;border-radius:var(--rd,0)}.bt-1{background:var(--ac);color:var(--at)}
+.res{display:grid;grid-template-columns:.8fr 1.5fr 1fr;gap:.8rem .7rem;max-width:34rem}.res label{display:grid;gap:.3rem;min-width:0}.res .et{font-size:.92rem;font-weight:600}
+.res select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;min-height:3.25rem;padding:.6rem 1.9rem .6rem .85rem;font:inherit;font-size:1.0625rem;line-height:1.2;color:var(--ct,#111);background-color:var(--cp,#fff);background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 1.12rem) 52%,calc(100% - .78rem) 52%;background-size:.36rem .36rem;background-repeat:no-repeat;border:var(--cb,0);border-radius:var(--rd,0);text-overflow:ellipsis}
+.res .bt{grid-column:1/-1}.js .res:not(.pronta) label{opacity:0}
+.horas>div{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:var(--fio,1px solid currentColor)}.horas>div:last-child{border-bottom:var(--fio,1px solid currentColor)}.horas dd{text-align:right}.horas .turno{display:block}.horas .hoje{font-weight:700}
+.morada{line-height:1.6}.morada a{display:inline-block;padding:.65rem 0;text-underline-offset:.25em}
+.fim-l{display:flex;flex-wrap:wrap;gap:0 1.4rem}.fim-l a{display:inline-block;padding:.7rem 0;text-underline-offset:.25em}
+/* a página acaba onde a barra começa */
+:root{--barra:calc(3.6rem + env(safe-area-inset-bottom))}
+.barra a{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.6rem;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));font-weight:700;text-decoration:none}.barra svg{width:1.25rem;height:1.25rem}.ba-1{flex:1;background:var(--ac);color:var(--at)}.ba-2{flex:0 0 4.4rem;background:var(--b2,#111);color:var(--b2t,#fff)}
+@media (min-width:761px) and (min-aspect-ratio:19/20){.res{gap:1rem .8rem}}body{background:var(--pr);color:var(--cr);font-family:var(--ma);font-size:1.125rem;line-height:1.5}h1,h2{font-weight:400;line-height:1.04;text-wrap:balance}
+.topo{position:absolute;z-index:20;right:0;padding:.7rem var(--gut)}.topo .lang{background:var(--pr);padding:0 .5rem;font-family:var(--le)}
+.quadro{height:720svh;background:#1d4a1c}.quadro .cena-in{overflow:hidden}.relva{position:absolute;inset:-22rem;background:url("img/accb9c5981.webp") 0 0/20rem 20rem;will-change:transform}.quadro .cena-in::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 45%,rgba(8,22,6,.18),rgba(5,16,4,.66));pointer-events:none}
+.mundo{position:absolute;inset:0;z-index:2;transform-origin:0 0;will-change:transform}.quadro canvas{z-index:3;pointer-events:none}
+.p{position:absolute;width:100%;height:100%;display:grid;align-content:center;justify-items:center;padding:4rem var(--gut)}
+.p0{left:0;top:0}.p1{left:88%;top:38%}.p2{left:176%;top:112%}.p3{left:98%;top:182%}.p4{left:6%;top:220%}.p5{left:-66%;top:300%}.p6{left:26%;top:366%}
+.campo i{position:absolute;border:.6rem solid rgba(255,255,255,.66)}.l-meio{left:-140%;top:204%;width:420%;height:0;border-width:.6rem 0 0!important}.l-circ{left:112%;top:150%;width:min(108vh,72vw);height:min(108vh,72vw);border-radius:50%}.l-area{left:-34%;top:-30%;width:150%;height:88%}.l-peq{left:0;top:-30%;width:82%;height:46%}.l-area2{left:-46%;top:350%;width:150%;height:110%}
+.placa{width:min(62vw,96svh);height:auto;filter:drop-shadow(0 1.2rem 1.4rem rgba(0,0,0,.5))}
+.letreiro{position:relative;margin-top:2.4svh;background:#F5F5F2;color:#121212;font:700 min(2.5vw,4.6svh)/1.16 var(--le);text-transform:uppercase;letter-spacing:-.005em;padding:1.1em 1.4em 1em;max-width:25em;text-align:center;box-shadow:0 .7rem 1.4rem rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.12);background-image:radial-gradient(circle at .55em .55em,#8b8b86 0 .13em,transparent .15em),radial-gradient(circle at calc(100% - .55em) .55em,#8b8b86 0 .13em,transparent .15em),radial-gradient(circle at .55em calc(100% - .55em),#8b8b86 0 .13em,transparent .15em),radial-gradient(circle at calc(100% - .55em) calc(100% - .55em),#8b8b86 0 .13em,transparent .15em)}
+.alfin{position:absolute;left:50%;top:.55rem;width:2px;height:2px}
+.fita{font:400 min(2.6vw,5svh)/1 var(--mk);color:#1a1208;background:#EFD98A;padding:.45em .9em .4em;transform:rotate(-2deg);box-shadow:0 .3rem .6rem rgba(0,0,0,.3);margin-bottom:1.6svh;position:relative;z-index:1}
+.foto{position:relative;background:#FBFAF5;padding:.8rem .8rem 0;box-shadow:0 .9rem 1.8rem rgba(0,0,0,.45)}.foto img{display:block;width:100%;height:auto;object-fit:cover}.regua img{height:100%!important}.foto figcaption{font:400 1.35rem/1.1 var(--mk);color:#1c1c1c;padding:.75rem .2rem .9rem;text-align:center}
+.fichas{display:flex;align-items:flex-start;gap:min(1.6vw,2rem)}.fr{transform:rotate(-1.6deg);width:min(35vw,60svh)}.dig{transform:rotate(2.6deg);width:min(20vw,35svh);margin-top:1svh;background:#F7F2E2}.dig img{padding:.3rem .6rem 0}.dig figcaption{font-size:1.15rem;text-wrap:balance}.regua{position:relative;aspect-ratio:1.42;overflow:hidden}.regua img{filter:grayscale(1) contrast(1.16);transition:filter .9s .2s}.p1.revelada .regua img{filter:none}
+.letras{margin-top:.5rem;position:relative;z-index:2;background:#101010 repeating-linear-gradient(to bottom,transparent 0 .5rem,rgba(255,255,255,.07) .5rem calc(.5rem + 1px));color:#fff;font:400 min(1.7vw,3.1svh)/1.35 var(--ma);text-transform:uppercase;letter-spacing:.12em;text-align:center;padding:.8em 1.6em .6em;border:.4rem solid #3a2a1a;box-shadow:0 .6rem 1.2rem rgba(0,0,0,.5)}
+.mo{width:min(34vw,56svh);transform:rotate(1.4deg);margin-left:-14vw}.folha{position:relative;background:var(--pa);color:var(--ti);box-shadow:0 .8rem 1.6rem rgba(0,0,0,.42)}blockquote.folha{margin:-25svh 0 8svh min(37vw,69svh);transform:rotate(-2.4deg);max-width:27rem;padding:1.7rem 1.8rem 1.4rem;z-index:2}.folha p{font-size:1.6rem;line-height:1.24}.folha cite{display:block;font-style:normal;margin-top:.9rem;font-size:1rem}
+.dois{display:flex;gap:min(2.6vw,3rem);align-items:flex-start}.sa{width:min(34vw,58svh);transform:rotate(-2.4deg);margin-top:7svh}.ta{position:relative;margin:0;width:min(33vw,60svh);transform:rotate(4deg)}.ta img{display:block;width:100%;height:auto;filter:drop-shadow(0 .8rem 1.1rem rgba(0,0,0,.45))}.ta .alfin{top:3.4%}
+.test{padding:2.6rem 2.6rem 2.2rem;max-width:34rem;transform:rotate(-1.4deg);text-align:center}.test h2{font:400 min(4.6vw,8.4svh)/1.02 var(--ma);letter-spacing:-.03em}.test p{margin-top:1rem;font-size:1.35rem}
+.po{width:min(54vw,88svh);transform:rotate(-1.2deg)}.po img{aspect-ratio:1.333}
+.sent{padding:2.4rem 2.8rem 4.6rem;max-width:40rem;transform:rotate(1.2deg)}.sent h2{font:400 1.5rem/1 var(--ma);text-transform:uppercase;letter-spacing:.1em}.sent p{font:400 min(4.4vw,8svh)/1.08 var(--mk);margin-top:1.4rem}.carimbo{position:absolute;right:1.4rem;bottom:1.1rem;font:400 min(3.2vw,5.6svh)/1 var(--ry);color:var(--ve);border:.32rem solid;padding:.35em .5em .28em;border-radius:.3rem;transform:rotate(-9deg);text-transform:uppercase;transition:transform .28s cubic-bezier(.3,0,.2,1),opacity .12s}.js:not(.calmo) .p6:not(.carimbada) .carimbo{transform:rotate(-20deg) scale(2.8);opacity:0}
+/* preços e visita */
+.auto{background:var(--pr);padding:clamp(4rem,8vw,8rem) var(--gut)}.papel{position:relative;max-width:46rem;margin:0 auto;background:var(--pa);color:var(--ti);padding:clamp(1.8rem,4vw,3.6rem);transform:rotate(-.6deg)}.papel h2{font:400 clamp(2rem,4.4vw,3.6rem)/1 var(--ry);padding-bottom:1rem;border-bottom:4px double currentColor}.papel dl{margin:0}.papel dl>div{display:flex;align-items:baseline;gap:.6rem;padding:.85rem 0 .5rem;font-size:1.25rem}.papel dt{flex:1;display:flex;gap:.6rem;align-items:baseline}.papel dt::after{content:"";flex:1;border-bottom:2px dotted currentColor;opacity:.5}.papel dd{margin:0}
+.visita{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem clamp(2rem,6vw,7rem);padding:0 var(--gut) clamp(4rem,8vw,8rem)}.visita h2{grid-column:1/-1;font:400 clamp(2.6rem,6.4vw,6.4rem)/1.02 var(--ry);color:var(--cr);max-width:14ch}.vi-a{display:grid;gap:1.1rem;align-content:start}.bts{display:flex;flex-wrap:wrap;gap:.7rem}.bt{font-family:var(--le);font-weight:700}.bt-2{border:2px solid var(--ou);color:var(--cr)}
+.fim{padding:clamp(3rem,6vw,5rem) var(--gut) 2rem;display:grid;gap:1.3rem;justify-items:start;border-top:3px double var(--ou)}.placa-g{width:min(22rem,78vw);height:auto}.nota{max-width:64ch;font-size:.95rem;color:#CDBE9C}.barra{font-family:var(--le)}
+@media (max-width:760px),(max-aspect-ratio:19/20){.topo{padding:.6rem .8rem}.p{padding:3.4rem 1rem 5rem}
+.p1{left:14%;top:96%}.p2{left:100%;top:158%}.p3{left:104%;top:254%}.p4{left:14%;top:322%}.p5{left:0;top:416%}.p6{left:88%;top:484%}
+.l-circ{left:52%;top:226%;width:104vw;height:104vw}.l-meio{top:282%;left:-60%;width:320%}.l-area{left:-10%;top:-20%;width:120%;height:82%}.l-peq{left:18%;top:-20%;width:64%;height:42%}.l-area2{left:20%;top:468%;width:140%;height:90%}.campo i{border-width:.42rem}
+.placa{width:94vw}.letreiro{font-size:min(6vw,3.9svh);max-width:86vw;padding:1.05em 1em .95em}.fita{font-size:min(7.4vw,5svh)}
+.fichas{display:grid;width:100%;justify-items:center;gap:0}.fr{width:min(74vw,46svh);justify-self:start}.dig{width:min(41vw,25svh);justify-self:end;margin-top:-5svh;z-index:1}.foto.dig figcaption{font-size:.98rem;text-align:center;line-height:1.15}.foto{padding:.55rem .55rem 0}.foto figcaption{font-size:1.05rem;padding:.5rem .3rem .6rem}.fr figcaption{text-align:left}.letras{font-size:min(4vw,2.5svh);margin-top:max(-17svh,-8.4rem);justify-self:start;margin-left:0;padding:.7em .9em .5em;letter-spacing:.06em}
+.mo{width:min(68vw,41svh);margin-left:-8vw}blockquote.folha{margin:-.5rem 0 0 14vw;padding:1.2rem 1.3rem 1rem;max-width:80vw}.folha p{font-size:min(6vw,3.5svh)}.folha cite{font-size:.95rem}
+.dois{display:grid;gap:0;width:100%}.sa{width:min(82vw,50svh);margin:0;justify-self:start}.ta{width:min(78vw,45svh);justify-self:end;margin:-2.4svh -2vw 0 0}
+.test{padding:1.9rem 1.3rem 1.6rem;max-width:80vw}.test h2{font-size:min(11.6vw,7.4svh)}.test p{font-size:1.2rem}.po{width:88vw}.sent{padding:1.7rem 1.4rem 5.2rem;max-width:86vw}.sent p{font-size:min(11.4vw,7svh)}.carimbo{font-size:min(8.4vw,5svh)}
+.auto{padding:3.4rem 1rem}.papel dl>div{font-size:1.1rem}.visita{grid-template-columns:minmax(0,1fr);padding:0 1.1rem 3.6rem}.visita h2{font-size:clamp(2.4rem,12vw,4.4rem)}.fim{padding:3rem 1.1rem 6rem}}
+.calmo .quadro,html:not(.js) .quadro{height:auto;overflow:clip}.calmo .quadro .cena-in,html:not(.js) .quadro .cena-in{position:relative!important;height:auto!important;padding:0!important;display:block!important}.calmo .mundo,html:not(.js) .mundo{position:relative!important;inset:auto;transform:none!important;display:grid;gap:2rem;padding:4.6rem 0 3rem!important;width:100%}.calmo .p,html:not(.js) .p{position:static;height:auto;padding:1rem}.calmo .campo,.calmo .quadro canvas,html:not(.js) .campo{display:none}
+/* o que vale para todas as cenas quando não há movimento ou não há JavaScript: o título fica à vista e os textos leem-se em fila */
+.calmo .cena h1{opacity:1!important;transform:none!important}
+html:not(.js) .cena{height:auto!important}
+html:not(.js) .cena-in{position:relative!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column;align-items:flex-start;gap:1.1rem;padding:11rem 6vw 3rem!important}
+html:not(.js) .cena-in>*{position:static!important;opacity:1!important;transform:none!important;margin:0!important;max-width:100%}
+html:not(.js) .cena canvas{display:none!important}
+html:not(.js) .cena [data-fora]{display:grid!important;gap:.6rem;padding:0!important;margin:0!important;list-style:none}
+html:not(.js) .cena [data-fora]>*,html:not(.js) .cena [data-de]{position:static!important;opacity:1!important;transform:none!important;visibility:visible!important}
+html:not(.js) .cena [data-fora]>*{font-size:1.7rem!important;margin:0!important;padding:0!important}html:not(.js) .quadro .cena-in>.mundo{position:relative!important;z-index:2}html:not(.js) .quadro .cena-in>.relva{position:absolute!important}</style>
+<noscript><style>.cena{height:auto!important}.cena-in{position:relative!important;height:auto!important;min-height:100svh;overflow:visible!important}.cena [data-de="0"]{opacity:1!important;pointer-events:auto!important}[data-fora]{padding:102svh 1.2rem 6rem!important;position:relative!important;display:grid;gap:1.4rem}[data-fora]>*{position:static!important;opacity:1!important;transform:none!important;clip-path:none!important;width:auto!important;max-width:44rem!important;text-align:left!important}.status{opacity:1}</style></noscript>
+</head>
+<body class="l-zetasca">
+<a class="skip" href="#menu"><span data-l="pt">Saltar para o menu</span><span data-l="en">Skip to menu</span></a>
+<p class="aviso" role="note"><span data-l="pt">Proposta de demonstração, não é o site oficial</span><span data-l="en">Demo proposal, not the official website</span></p><header class="topo"><div class="lang" role="group" aria-label="Idioma / Language">
+  <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+  <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+</div>
+</header>
+<main>
+<section class="cena quadro" id="top" data-quadro aria-labelledby="h1"><div class="cena-in"><div class="relva" aria-hidden="true"></div>
+  <div class="mundo" data-mundo><div class="campo" aria-hidden="true"><i class="l-meio"></i><i class="l-circ"></i><i class="l-area"></i><i class="l-peq"></i><i class="l-area2"></i></div>
+    <div class="p p0"><img style="--ar:1134/506" class="placa" src="img/d95c01a277.webp" alt="Zé da Tasca, Lisboa, Portugal" width="1134" height="506"><h1 id="h1" class="letreiro"><span data-l="pt">As bifanas são tão boas que deveriam ser ilegais</span><span data-l="en">The bifanas are so good they should be illegal</span><i class="alfin" data-pin aria-hidden="true"></i></h1></div>
+    <article class="p p1"><h2 class="fita"><span data-l="pt">A suspeita</span><span data-l="en">The suspect</span></h2><div class="fichas"><figure class="foto fr"><div class="regua"><img decoding="async" loading="lazy" style="--ar:1200/845" width="1200" height="845" src="img/ab332d1b2f.webp" alt="A bifana do autocolante da casa, com as fatias de carne a sair do pão"></div><figcaption><span data-l="pt">de frente</span><span data-l="en">front view</span></figcaption><i class="alfin" data-pin aria-hidden="true"></i></figure><figure class="foto dig"><img decoding="async" loading="lazy" style="--ar:520/650" src="img/a1a16ef3ef.webp" alt="" width="520" height="650"><figcaption><span data-l="pt">impressão digital, em molho</span><span data-l="en">fingerprint, in sauce</span></figcaption></figure></div><p class="letras"><span data-l="pt">Bifana<br>em pão de Mafra<br>4,50 €</span><span data-l="en">Bifana<br>on Mafra bread<br>€4.50</span></p></article>
+    <article class="p p2"><figure class="foto mo"><img decoding="async" style="--ar:900/1200" src="img/3ec384cb03.webp" alt="Cartaz da casa: o Zé mexe um caldeirão onde se lê A receita secreta da melhor bifana do mundo e arredores" loading="lazy" width="900" height="1200"><figcaption><span data-l="pt">Prova A: a receita</span><span data-l="en">Exhibit A: the recipe</span></figcaption><i class="alfin" data-pin aria-hidden="true"></i></figure><blockquote class="folha"><p><span data-l="pt">“Não vou entregar o ouro ao bandido, vou?”</span><span data-l="en">“I&#39;m not going to hand the gold to the thief, am I?”</span></p><cite><span data-l="pt">Zé, quando lhe perguntam pela receita</span><span data-l="en">Zé, when asked for the recipe</span></cite></blockquote></article>
+    <article class="p p3"><h2 class="fita"><span data-l="pt">As pistas</span><span data-l="en">The clues</span></h2><div class="dois"><figure class="foto sa"><img decoding="async" style="--ar:1000/610" src="img/6e4c1a7da6.webp" alt="Cartaz da casa: Amanhã a dieta acaba" loading="lazy" width="1000" height="656"><figcaption><span data-l="pt">o aviso</span><span data-l="en">the warning</span></figcaption><i class="alfin" data-pin aria-hidden="true"></i></figure><figure class="ta"><img decoding="async" style="--ar:860/860" src="img/192cb2d880.webp" alt="Autocolante da casa: I survive, com o Zé de braços cruzados, o elétrico 18, a ponte e a bifana" loading="lazy" width="860" height="860"><i class="alfin" data-pin aria-hidden="true"></i></figure></div></article>
+    <article class="p p4"><div class="folha test"><h2><span data-l="pt">3201 testemunhas</span><span data-l="en">3,201 witnesses</span></h2><p><span data-l="pt">Todas no Google, todas de acordo. Nota média: 5,0.</span><span data-l="en">All on Google, all in agreement. Average rating: 5.0.</span></p><i class="alfin" data-pin aria-hidden="true"></i></div></article>
+    <article class="p p5"><h2 class="fita"><span data-l="pt">O local do crime</span><span data-l="en">The crime scene</span></h2><figure class="foto po"><img decoding="async" style="--ar:1200/900" src="img/48e36ebeb9.webp" alt="O balcão de madeira do Zé da Tasca, com o cachecol do Liverpool, a parede de relva e as mesas vermelhas" loading="lazy" width="1200" height="900"><figcaption><span data-l="pt">Boa-Hora Futebol Clube</span><span data-l="en">Boa-Hora Futebol Clube</span></figcaption><i class="alfin" data-pin aria-hidden="true"></i></figure></article>
+    <article class="p p6"><div class="folha sent"><h2><span data-l="pt">Sentença</span><span data-l="en">The verdict</span></h2><p><span data-l="pt">“Se não for a melhor, não paga!”</span><span data-l="en">“If it isn&#39;t the best, you don&#39;t pay!”</span></p><b class="carimbo"><span data-l="pt">Culpada</span><span data-l="en">Guilty</span></b><i class="alfin" data-pin aria-hidden="true"></i></div></article>
+  </div><canvas aria-hidden="true"></canvas></div>
+</section>
+
+<section class="auto" id="menu" aria-labelledby="au"><div class="papel"><h2 id="au"><span data-l="pt">Auto de apreensão</span><span data-l="en">Seized goods</span></h2><dl><div><dt><span data-l="pt">Bifana em pão de Mafra</span><span data-l="en">Bifana on Mafra bread</span></dt><dd><span data-l="pt">4,50 €</span><span data-l="en">€4.50</span></dd></div><div><dt><span data-l="pt">Prego no pão</span><span data-l="en">Steak sandwich</span></dt><dd><span data-l="pt">10 €</span><span data-l="en">€10</span></dd></div><div><dt><span data-l="pt">Hambúrguer</span><span data-l="en">Burger</span></dt><dd><span data-l="pt">8,50 €</span><span data-l="en">€8.50</span></dd></div><div><dt><span data-l="pt">Tosta de atum</span><span data-l="en">Tuna toastie</span></dt><dd><span data-l="pt">6 €</span><span data-l="en">€6</span></dd></div><div><dt><span data-l="pt">Tosta mista</span><span data-l="en">Ham and cheese toastie</span></dt><dd><span data-l="pt">5 €</span><span data-l="en">€5</span></dd></div><div><dt><span data-l="pt">Imperial</span><span data-l="en">Draught beer</span></dt><dd><span data-l="pt">2 €</span><span data-l="en">€2</span></dd></div></dl></div></section>
+
+<section class="visita" id="visitar" aria-labelledby="vi"><h2 id="vi"><span data-l="pt">Apareça sem advogado</span><span data-l="en">Come without a lawyer</span></h2><div class="vi-a"><p class="status" data-hours='["Mo 16:00-24:00", "Tu-Fr 11:00-24:00", "Sa-Su 11:00-22:00"]' data-ex='{"2026-12-24": null, "2026-12-25": null, "2026-12-26": null, "2026-12-27": null, "2027-01-01": null}' aria-live="polite"><i aria-hidden="true"></i><span class="status-t"><span data-l="pt">Ver horário</span><span data-l="en">See opening hours</span></span></p><address class="morada">R. Aliança Operária 41C<br>1300-044 Lisboa<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Z%C3%A9%20da%20Tasca%2C%20Rua%20Alian%C3%A7a%20Oper%C3%A1ria%2041C%2C%20Lisboa" target="_blank" rel="noopener"><span data-l="pt">Como chegar</span><span data-l="en">Directions</span></a></address><div class="bts"><a class="bt bt-1" href="tel:+351926102795"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></svg><span data-l="pt">Ligar</span><span data-l="en">Call</span></a><a class="bt bt-2" href="https://www.google.com/maps/search/?api=1&amp;query=Z%C3%A9%20da%20Tasca%2C%20Rua%20Alian%C3%A7a%20Oper%C3%A1ria%2041C%2C%20Lisboa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-l="pt">Como chegar</span><span data-l="en">Directions</span></a></div></div><div class="vi-h"><dl class="horas" data-g="1,4,2"><div><dt><span data-l="pt">Segunda</span><span data-l="en">Monday</span></dt><dd><span class="turno"><span data-l="pt">16h às 0h</span><span data-l="en">16:00–00:00</span></span></dd></div><div><dt><span data-l="pt">Terça a sexta</span><span data-l="en">Tuesday to Friday</span></dt><dd><span class="turno"><span data-l="pt">11h às 0h</span><span data-l="en">11:00–00:00</span></span></dd></div><div><dt><span data-l="pt">Sábado e domingo</span><span data-l="en">Saturday and Sunday</span></dt><dd><span class="turno"><span data-l="pt">11h às 22h</span><span data-l="en">11:00–22:00</span></span></dd></div></dl></div></section>
+</main>
+<footer class="fim"><img decoding="async" style="--ar:1134/506" class="placa-g" src="img/d95c01a277.webp" alt="Zé da Tasca" loading="lazy" width="1134" height="506"><p class="fim-l"><a href="tel:+351926102795">926 102 795</a><a href="https://www.instagram.com/zedatasca_oficial/" target="_blank" rel="noopener">Instagram</a></p><p class="nota"><span data-l="pt">Site de demonstração feito pela xbase para o Zé da Tasca. A placa, o autocolante, os cartazes e a fotografia da sala são da própria casa (Instagram e Facebook) e foram recortados e tratados. As frases são da fachada e do Instagram. A impressão digital é um desenho. Os preços são os que a NiT publicou em maio de 2026.</span><span data-l="en">Demo site made by xbase for Zé da Tasca. The plaque, sticker, posters and dining room photo are the house&#39;s own (Instagram and Facebook) and have been cropped and retouched. The phrases are from its front and Instagram. The fingerprint is a drawing. Prices are those NiT published in May 2026.</span></p><!-- xbase-selo --><style>.xbase-selo{display:inline-flex;align-items:center;gap:.4em;font-size:13px;line-height:1;opacity:.75;text-decoration:none;color:inherit;white-space:nowrap}.xbase-selo .xb-s{height:1.05em;width:auto}.xbase-selo .xb-w{height:1.05em;width:auto;margin-left:-.05em}.xbase-linha{display:flex;justify-content:center;padding:14px 0 6px}</style><div class="xbase-linha"><span class="xbase-selo" role="img" aria-label="Powered by xbase">Powered by <svg class="xb-s" viewBox="0 0 300 250" aria-hidden="true"><mask id="xbm"><rect x="-20" y="-20" width="340" height="290" fill="#fff"/><path d="M6,0 L110,0 L300,250 L196,250 Z" fill="#000" stroke="#000" stroke-width="26"/></mask><path d="M196,0 L300,0 L110,250 L6,250 Z" fill="#FF6B35" mask="url(#xbm)"/><path d="M6,0 L110,0 L300,250 L196,250 Z" fill="#3FA9F5"/></svg><svg class="xb-w" viewBox="0 0 989 253" aria-hidden="true"><path transform="translate(-3.38,250) scale(0.33784)" d="M311 -279 489 0H360L241 -187L129 0H10L188 -271L10 -551H139L258 -364L370 -551H489ZM872 -560Q945 -560 1004.0 -525.0Q1063 -490 1097.0 -425.5Q1131 -361 1131 -278Q1131 -195 1097.0 -129.5Q1063 -64 1003.5 -27.5Q944 9 872 9Q808 9 758.5 -16.0Q709 -41 680 -80V0H566V-740H680V-469Q709 -509 759.5 -534.5Q810 -560 872 -560ZM847 -461Q804 -461 765.5 -439.0Q727 -417 703.5 -375.0Q680 -333 680 -276Q680 -219 703.5 -176.5Q727 -134 765.5 -112.0Q804 -90 847 -90Q891 -90 929.5 -112.5Q968 -135 991.5 -178.0Q1015 -221 1015 -278Q1015 -335 991.5 -376.5Q968 -418 929.5 -439.5Q891 -461 847 -461ZM1458 -560Q1523 -560 1571.5 -534.5Q1620 -509 1649 -471V-551H1764V0H1649V-82Q1620 -43 1570.0 -17.0Q1520 9 1456 9Q1385 9 1326.0 -27.5Q1267 -64 1232.5 -129.5Q1198 -195 1198 -278Q1198 -361 1232.5 -425.0Q1267 -489 1326.5 -524.5Q1386 -560 1458 -560ZM1482 -461Q1438 -461 1400.0 -439.5Q1362 -418 1338.5 -376.5Q1315 -335 1315 -278Q1315 -221 1338.5 -178.0Q1362 -135 1400.5 -112.5Q1439 -90 1482 -90Q1526 -90 1564.0 -112.0Q1602 -134 1625.5 -176.5Q1649 -219 1649 -276Q1649 -333 1625.5 -375.0Q1602 -417 1564.0 -439.0Q1526 -461 1482 -461ZM1876 -169H1994Q1997 -134 2027.5 -110.5Q2058 -87 2104 -87Q2152 -87 2178.5 -105.5Q2205 -124 2205 -153Q2205 -184 2175.5 -199.0Q2146 -214 2082 -232Q2020 -249 1981.0 -265.0Q1942 -281 1913.5 -314.0Q1885 -347 1885 -401Q1885 -445 1911.0 -481.5Q1937 -518 1985.5 -539.0Q2034 -560 2097 -560Q2191 -560 2248.5 -512.5Q2306 -465 2310 -383H2196Q2193 -420 2166.0 -442.0Q2139 -464 2093 -464Q2048 -464 2024.0 -447.0Q2000 -430 2000 -402Q2000 -380 2016.0 -365.0Q2032 -350 2055.0 -341.5Q2078 -333 2123 -320Q2183 -304 2221.5 -287.5Q2260 -271 2288.0 -239.0Q2316 -207 2317 -154Q2317 -107 2291.0 -70.0Q2265 -33 2217.5 -12.0Q2170 9 2106 9Q2041 9 1989.5 -14.5Q1938 -38 1908.0 -78.5Q1878 -119 1876 -169ZM2933 -233H2512Q2517 -167 2561.0 -127.0Q2605 -87 2669 -87Q2761 -87 2799 -164H2922Q2897 -88 2831.5 -39.5Q2766 9 2669 9Q2590 9 2527.5 -26.5Q2465 -62 2429.5 -126.5Q2394 -191 2394 -276Q2394 -361 2428.5 -425.5Q2463 -490 2525.5 -525.0Q2588 -560 2669 -560Q2747 -560 2808.0 -526.0Q2869 -492 2903.0 -430.5Q2937 -369 2937 -289Q2937 -258 2933 -233ZM2818 -325Q2817 -388 2773.0 -426.0Q2729 -464 2664 -464Q2605 -464 2563.0 -426.5Q2521 -389 2513 -325Z" fill="currentColor"/></svg></span></div><!-- /xbase-selo --></footer>
+<div class="barra"><a class="ba-1" href="tel:+351926102795"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></svg><span data-l="pt">Ligar</span><span data-l="en">Call</span></a><a class="ba-2" href="https://www.google.com/maps/search/?api=1&amp;query=Z%C3%A9%20da%20Tasca%2C%20Rua%20Alian%C3%A7a%20Oper%C3%A1ria%2041C%2C%20Lisboa" target="_blank" rel="noopener" aria-label="Como chegar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></a></div><script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){
+    root.setAttribute("data-lang",l);
+    root.setAttribute("lang",l==="pt"?"pt-PT":"en");
+    document.querySelectorAll("[data-set-lang]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-set-lang")===l));});
+    document.querySelectorAll(".js-wa").forEach(function(a){var u=a.getAttribute("data-wa-"+l);if(u)a.href=u;});
+    try{localStorage.setItem("lang",l);}catch(e){}
+    try{document.dispatchEvent(new Event("langchange"));}catch(e){}
+  }
+  var saved=null;try{saved=localStorage.getItem("lang");}catch(e){}
+  var nav=(navigator.language||"pt").toLowerCase();
+  setLang(saved||(nav.indexOf("pt")===0?"pt":"en"));
+  document.querySelectorAll("[data-set-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-set-lang"));});});
+})();
+</script>
+
+<script>/* Kit "autor": hora de Lisboa, aberto/fechado, entradas, paralaxe e cenas em canvas ligadas ao scroll. Sem bibliotecas. */
+(function(){
+  var raiz=document.documentElement,D=["Su","Mo","Tu","We","Th","Fr","Sa"],PT=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],EN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches; if(calmo){raiz.classList.add("calmo");q("[data-fora]").forEach(function(e){var c=e.closest(".cena");if(c){c.appendChild(e);e.classList.add("fora");}});}  /* movimento reduzido: a cena fica parada num ecrã e os textos passam para baixo */
+  function q(s,c){return [].slice.call((c||document).querySelectorAll(s));}
+  function lisboa(){try{var o={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value;});return{dia:D.indexOf(o.weekday.slice(0,2)),min:+o.hour*60+ +o.minute};}catch(e){var d=new Date();return{dia:d.getDay(),min:d.getHours()*60+d.getMinutes()};}}
+  function m(s){var p=s.split(":");return +p[0]*60+ +p[1];}
+  function passa(s){var h=+s.split(":")[0];return h<24?s:("0"+(h-24)).slice(-2)+s.slice(2);}  /* 24:30 = meia-noite e meia */
+  function semana(l){var w=[[],[],[],[],[],[],[]];(l||[]).forEach(function(x){var r=x.match(/^([A-Z][a-z])(?:-([A-Z][a-z]))?\s+(\d\d:\d\d)-(\d\d:\d\d)$/);if(!r)return;var i=D.indexOf(r[1]),z=r[2]?D.indexOf(r[2]):i;for(var n=0;n<7;n++){w[i].push([m(r[3]),m(r[4]),r[3],passa(r[4])]);if(i===z)break;i=(i+1)%7;}});w.forEach(function(d){d.sort(function(a,b){return a[0]-b[0];});});return w;}
+  function dois(a,b){return '<span data-l="pt">'+a+'</span><span data-l="en">'+b+"</span>";}
+  function hc(s){var p=s.split(":");return +p[0]+"h"+(p[1]==="00"?"":p[1]);}
+  function estado(l){var a=lisboa(),w=semana(l),h=w[a.dia],o=w[(a.dia+6)%7].filter(function(x){return x[1]-1440>a.min;})[0];if(o)return{aberto:true,html:dois("Aberto agora, até às "+hc(o[3]),"Open now until "+o[3])};for(var i=0;i<h.length;i++)if(a.min>=h[i][0]&&a.min<h[i][1])return{aberto:true,html:dois("Aberto agora, até às "+hc(h[i][3]),"Open now until "+h[i][3])};
+    var d=h.filter(function(x){return x[0]>a.min;})[0];if(d)return{aberto:false,html:dois("Abre hoje às "+hc(d[2]),"Opens today at "+d[2])};
+    for(var k=1;k<8;k++){var y=(a.dia+k)%7;if(w[y].length){var t=w[y][0][2];return{aberto:false,html:k===1?dois("Abre amanhã às "+hc(t),"Opens tomorrow at "+t):dois("Abre "+PT[y]+" às "+hc(t),"Opens "+EN[y]+" at "+t)};}}return null;}
+  q("[data-hours]").forEach(function(el){var s=estado(JSON.parse(el.getAttribute("data-hours")));if(!s)return;el.querySelector(".status-t").innerHTML=s.html;el.classList.toggle("is-open",s.aberto);el.classList.add("is-ready");raiz.setAttribute("data-aberto",s.aberto?"1":"0");});
+  var hoje=lisboa();q("[data-week] [data-day]").forEach(function(c){if(+c.getAttribute("data-day")===hoje.dia){c.classList.add("is-today");c.setAttribute("aria-current","date");}});
+  /* entradas */
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visto");io.unobserve(e.target);}});},{rootMargin:"0px 0px -10% 0px",threshold:.08});q("[data-ver]").forEach(function(e){io.observe(e);});}
+  else q("[data-ver]").forEach(function(e){e.classList.add("visto");});
+  function lim(v,a,b){a=a===undefined?0:a;b=b===undefined?1:b;return v<a?a:v>b?b:v;}
+  function suave(x){x=lim(x);return x*x*(3-2*x);}
+  /* valor entre pontos: k(p,[[0,1],[.4,3]]) */
+  function k(p,l){if(p<=l[0][0])return l[0][1];for(var i=1;i<l.length;i++)if(p<=l[i][0]){var a=l[i-1],b=l[i],u=suave((p-a[0])/(b[0]-a[0]));return a[1]+(b[1]-a[1])*u;}return l[l.length-1][1];}
+  var cenas=[],par=[];
+  function palco(sec,desenha,o){o=o||{};var cv=sec.querySelector("canvas"),dentro=sec.querySelector(".cena-in"),c=cv&&cv.getContext("2d"),z={sec:sec,ativo:false,p:0,alvo:0,suja:true,t:0},leg=q("[data-de]",sec);
+    function medir(){var r=(cv&&cv.offsetHeight?cv:dentro).getBoundingClientRect();z.W=r.width;z.H=r.height;z.R=Math.min(devicePixelRatio||1,o.dpr||(sec.hasAttribute("data-leve")?1.75:2));if(cv){cv.width=Math.round(z.W*z.R);cv.height=Math.round(z.H*z.R);}z.suja=true;}
+    z.quadro=function(dt,agora,forca){var r=sec.getBoundingClientRect(),tot=r.height-z.H;z.alvo=calmo?(o.quieto||0):tot>4?lim(-r.top/tot):0;var a=z.p;z.p=calmo||forca?z.alvo:z.p+(z.alvo-z.p)*(1-Math.pow(.0009,dt));if(Math.abs(z.alvo-z.p)<.0004)z.p=z.alvo;
+      if(z.suja||a!==z.p||(!calmo&&(typeof o.vivo==="function"?o.vivo(z.p):o.vivo))){z.suja=false;if(c){c.setTransform(z.R,0,0,z.R,0,0);c.clearRect(0,0,z.W,z.H);}desenha(c,z.p,z.W,z.H,agora/1000,z);leg.forEach(function(e){e.classList.toggle("on",z.p>=+e.getAttribute("data-de")&&z.p<=+(e.getAttribute("data-ate")||2));});}};
+    medir();z.medir=medir;addEventListener("resize",medir);if("ResizeObserver" in window)new ResizeObserver(medir).observe(dentro);
+    if("IntersectionObserver" in window)new IntersectionObserver(function(e){z.ativo=e[0].isIntersecting;z.suja=true;},{rootMargin:"20% 0px"}).observe(sec);else z.ativo=true;
+    cenas.push(z);z.quadro(0,0,true);return z;}
+  if(!calmo)q("[data-par]").forEach(function(e){par.push({e:e,f:+e.getAttribute("data-par"),r:+e.getAttribute("data-rot")||0});});
+  var ant=0;(function volta(t){var dt=Math.min(.05,(t-ant)/1000||0);ant=t;cenas.forEach(function(z){if(z.ativo)z.quadro(dt,t);});
+    var H=innerHeight;par.forEach(function(x){var r=x.e.parentNode.getBoundingClientRect();if(r.bottom<-H*.4||r.top>H*1.4)return;var u=(r.top+r.height/2-H/2)/H;x.e.style.transform="translate3d(0,"+(u*x.f*100).toFixed(2)+"px,0)"+(x.r?" rotate("+(u*x.r).toFixed(2)+"deg)":"");});
+    requestAnimationFrame(volta);})(0);
+  function img(src,cb){var i=new Image();i.decoding="async";i.onload=function(){(i.decode?i.decode().catch(function(){}):Promise.resolve()).then(function(){cb&&cb(i);cenas.forEach(function(z){z.suja=true;});});};i.src=src;return i;}
+  function fim(e){return e?e.offsetTop+e.offsetHeight:0;}
+  window.autor={fim:fim,q:q,calmo:calmo,lisboa:lisboa,palco:palco,lim:lim,suave:suave,k:k,img:img,estado:estado};
+})();</script>
+<script>/* Dias especiais no "aberto/fechado". data-ex='{"2026-12-25":[],"2026-12-24":["12:00-15:00"],"2027-01-01":null}': lista vazia = fechado, null = por confirmar (diz para ligar antes). */
+(function(){var A=autor,D=["Su","Mo","Tu","We","Th","Fr","Sa"],PT=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],EN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function m(s){var p=s.split(":");return +p[0]*60+ +p[1];}function h(s){var p=s.split(":");return +p[0]+"h"+(p[1]==="00"?"":p[1]);}
+  function dois(a,b){return '<span data-l="pt">'+a+'</span><span data-l="en">'+b+"</span>";}
+  function par(x){var p=x.split("-");var H=+p[1].split(":")[0];return[m(p[0]),m(p[1]),p[0],H<24?p[1]:("0"+(H-24)).slice(-2)+p[1].slice(2)];}
+  function semana(l){var w=[[],[],[],[],[],[],[]];l.forEach(function(x){var r=x.match(/^([A-Z][a-z])(?:-([A-Z][a-z]))?\s+(\d\d:\d\d-\d\d:\d\d)$/);if(!r)return;var i=D.indexOf(r[1]),z=r[2]?D.indexOf(r[2]):i;for(var n=0;n<7;n++){w[i].push(par(r[3]));if(i===z)break;i=(i+1)%7;}});w.forEach(function(d){d.sort(function(a,b){return a[0]-b[0];});});return w;}
+  function data(k){var o={};new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(Date.now()+k*864e5)).forEach(function(p){o[p.type]=p.value;});return o.year+"-"+o.month+"-"+o.day;}
+  function dia(k,w,ex,hoje){var d=data(k);return ex.hasOwnProperty(d)?(ex[d]===null?null:ex[d].map(par)):w[(hoje+k+7)%7];}
+  A.dia=function(k,horas,ex){try{return dia(k,semana(horas),ex||{},A.lisboa().dia);}catch(e){return [];}};A.data=data;
+  A.q("[data-ex]").forEach(function(el){try{var ex=JSON.parse(el.getAttribute("data-ex")),w=semana(JSON.parse(el.getAttribute("data-hours"))),a=A.lisboa(),t=dia(0,w,ex,a.dia),r=null,i,k,o=(dia(-1,w,ex,a.dia)||[]).filter(function(x){return x[1]-1440>a.min;})[0];
+    if(o)r=[1,dois("Aberto agora, até às "+h(o[3]),"Open now until "+o[3])];else   /* fecha depois da meia-noite */
+    if(t===null)r=[0,dois("Hoje o horário pode mudar: ligue antes de vir","Hours may differ today: call before you come")];
+    else{for(i=0;i<t.length&&!r;i++){if(a.min>=t[i][0]&&a.min<t[i][1])r=[1,dois("Aberto agora, até às "+h(t[i][3]),"Open now until "+t[i][3])];else if(t[i][0]>a.min)r=[0,dois("Abre hoje às "+h(t[i][2]),"Opens today at "+t[i][2])];}
+      for(k=1;k<9&&!r;k++){t=dia(k,w,ex,a.dia);if(t===null)r=[0,k===1?dois("Fechado agora. Amanhã o horário pode mudar: ligue antes","Closed now. Hours may differ tomorrow: call first"):dois("Fechado agora","Closed now")];else if(t.length){i=(a.dia+k)%7;r=[0,k===1?dois("Abre amanhã às "+h(t[0][2]),"Opens tomorrow at "+t[0][2]):dois("Abre "+PT[i]+" às "+h(t[0][2]),"Opens "+EN[i]+" at "+t[0][2])];}}}
+    if(!r)return;el.querySelector(".status-t").innerHTML=r[1];el.classList.toggle("is-open",!!r[0]);el.classList.add("is-ready");}catch(e){}});
+})();/* marca no horário a linha de hoje */
+(function(){var A=autor,d=(A.lisboa().dia+6)%7,G=document.querySelectorAll(".horas>div"),i=0,S=G.length&&G[0].parentNode.getAttribute("data-g");if(S)S.split(",").forEach(function(n,k){n=+n;if(d>=i&&d<i+n){G[k].classList.add("hoje");G[k].setAttribute("aria-current","date");}i+=n;});})();(function(){
+  /* o quadro é HTML normal, dentro de um "mundo" que se desloca (só transform); o fio, os alfinetes e as estrelas são desenhados por cima, nas mesmas coordenadas */
+  var A=autor,k=A.k,lim=A.lim,su=A.suave,sec=document.querySelector("[data-quadro]"),mu=sec.querySelector("[data-mundo]"),re=sec.querySelector(".relva"),PS=A.q(".p",mu),C=[],PI=[],ES=[],G={},sem=11,RO=[0,-1.3,1.5,-1,1.2,-1.1,0];
+  if(A.calmo)return;
+  function al(){sem=(sem*16807)%2147483647;return sem/2147483647;}
+  function mede(W,H){mu.style.transform="none";var o=mu.getBoundingClientRect();G={W:W,H:H};C=PS.map(function(e){return[e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight/2];});PI=[];
+    PS.forEach(function(e,i){var l=A.q("[data-pin]",e);l.forEach(function(x,j){var r=x.getBoundingClientRect();PI.push({x:r.left-o.left,y:r.top-o.top,v:i+j/l.length*.22-.16,p:i});});});
+    /* estrelas à volta do depoimento, sem tapar o papel */
+    var f=mu.querySelector(".test").getBoundingClientRect(),fx=f.left-o.left,fy=f.top-o.top,n=W<H*.95?70:110,t=0;ES=[];sem=11;while(ES.length<n&&t++<1500){var x=C[4][0]+(al()-.5)*W*1.02,y=C[4][1]+(al()-.5)*H*.96,m=W*.012;if(x>fx-m&&x<fx+f.width+m&&y>fy-m&&y<fy+f.height+m)continue;ES.push({x:x,y:y,r:(W<H*.95?11:15)*(.7+al()*.8),a:al()*6.28,v:3.45+ES.length/n*.75});}}
+  var estrela=new Path2D();(function(){for(var i=0;i<10;i++){var r=i%2?.44:1,a=-Math.PI/2+i*Math.PI/5;estrela[i?"lineTo":"moveTo"](Math.cos(a)*r,Math.sin(a)*r);}estrela.closePath();})();
+  function alfinete(c,x,y,r,cor){c.fillStyle="rgba(0,0,0,.34)";c.beginPath();c.ellipse(x+r*.75,y+r*1.05,r*1.05,r*.72,.6,0,7);c.fill();var g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,"#fff");g.addColorStop(.25,cor[0]);g.addColorStop(1,cor[1]);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();}
+  A.palco(sec,function(c,p,W,H,t,z){
+    if(G.W!==W||G.H!==H)mede(W,H);
+    var n=C.length-1,s=p*n,i=Math.min(n-1,Math.floor(s)),e=su(lim((s-i-.20)/.60)),S=i+e,a=C[i],b=C[i+1],x=a[0]+(b[0]-a[0])*e,y=a[1]+(b[1]-a[1])*e,r=(RO[i]+(RO[i+1]-RO[i])*e)*.01745,zo=1-.11*Math.sin(Math.PI*e),co=Math.cos(r)*zo,si=Math.sin(r)*zo,tx=W/2-(co*x-si*y),ty=H/2-(si*x+co*y),j,q;
+    mu.style.transform="matrix("+co.toFixed(5)+","+si.toFixed(5)+","+(-si).toFixed(5)+","+co.toFixed(5)+","+tx.toFixed(2)+","+ty.toFixed(2)+")";
+    var T=20*parseFloat(getComputedStyle(document.documentElement).fontSize);re.style.transform="translate3d("+(((tx%T)+T)%T-T/2).toFixed(1)+"px,"+(((ty%T)+T)%T-T/2).toFixed(1)+"px,0)";
+    PS[1].classList.toggle("revelada",S>.93);PS[6].classList.toggle("carimbada",S>5.9);
+    c.save();c.transform(co,si,-si,co,tx,ty);
+    for(j=0;j<ES.length;j++){q=lim((S-ES[j].v)/.05);if(q<=0)continue;var u=ES[j],es=u.r*(q<1?2.4-1.4*q:1);c.save();c.globalAlpha=q;c.translate(u.x+2,u.y+3);c.rotate(u.a);c.scale(es,es);c.fillStyle="rgba(0,0,0,.35)";c.fill(estrela);c.restore();c.save();c.globalAlpha=q;c.translate(u.x,u.y);c.rotate(u.a);c.scale(es,es);c.fillStyle=j%5?"#F5C13B":"#FFDB6E";c.fill(estrela);c.restore();}
+    /* o fio vai à frente da câmara, de alfinete em alfinete */
+    var F=S,grosso=W<H*.95?3.2:4;function troco(cor,dx,dy,lw){c.strokeStyle=cor;c.lineWidth=lw;c.lineCap="round";c.lineJoin="round";c.beginPath();c.moveTo(PI[0].x+dx,PI[0].y+dy);for(j=1;j<PI.length;j++){var A0=PI[j-1],B0=PI[j],de=B0.p>A0.p?A0.p+.03:A0.v,f=lim((F-de)/(B0.v-de));if(f<=0)break;var d=Math.hypot(B0.x-A0.x,B0.y-A0.y),mx=(A0.x+B0.x)/2,my=(A0.y+B0.y)/2+d*.055,N=22,h;for(h=1;h<=N;h++){var w=h/N*f,v=1-w;c.lineTo(v*v*A0.x+2*v*w*mx+w*w*B0.x+dx,v*v*A0.y+2*v*w*my+w*w*B0.y+dy);}if(f<1)break;}c.stroke();}
+    if(PI.length){troco("rgba(0,0,0,.30)",5,8,grosso);troco("#8E0A12",0,0,grosso+.8);troco("#E3202B",-.6,-.8,grosso*.55);}
+    var rp=W<H*.95?8:10;for(j=0;j<PI.length;j++){q=lim((F-PI[j].v+.12)/.06);if(q>0)alfinete(c,PI[j].x,PI[j].y-(1-q)*60,rp*(1+(1-q)*.8),j%3===1?["#F4D27A","#A9761B"]:["#F0525B","#9E0C14"]);}
+    c.restore();
+    var fl=k(S,[[.80,0],[.915,.92],[1,0]]);if(fl>0&&S<1){c.fillStyle="rgba(255,255,255,"+fl.toFixed(3)+")";c.fillRect(0,0,W,H);}
+  },{dpr:2});
+  var refaz=function(){G={};dispatchEvent(new Event("resize"));};if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refaz);document.addEventListener("langchange",refaz);A.q("img",mu).forEach(function(i){if(!i.complete)i.addEventListener("load",refaz);});
+})();</script>
+<!-- xbase-estatisticas --><script src="https://xbase-gestao.xbase.workers.dev/x.js" data-site="zedatasca" defer></script><!-- /xbase-estatisticas -->
+</body>
+</html>
